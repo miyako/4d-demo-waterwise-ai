@@ -22,6 +22,14 @@
 	"policy": {
 		"bootstrapTested": true,
 		"bootstrapSafe": true,
+		"crossProcessGuard": {
+			"workerStarted": true,
+			"workerHeldGuard": true,
+			"approvalRejectedWhileBusy": true,
+			"noPolicyWritten": true,
+			"workerReleasedGuard": true,
+			"allPassed": true
+		},
 		"deniedUnauthorized": true,
 		"firstApproved": true,
 		"duplicateIdempotent": true,

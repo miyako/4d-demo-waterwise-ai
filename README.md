@@ -85,6 +85,9 @@ the original allocation snapshot remains unchanged. The live weather request and
 were exercised separately. Native PDF output was opened and inspected; a
 42-line pagination check with a 100-character unbroken value produced two
 pages with all numbered lines and characters present.
+One additional 4D process held the shared guard while an approval was
+attempted; the approval was rejected without writing a policy. This is not a
+comprehensive concurrency test.
 
 Sample native PDFs generated from synthetic persisted records:
 [allocation certificate](docs/evidence/sample-pdfs/allocation-certificate.pdf),

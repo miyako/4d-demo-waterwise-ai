@@ -5,7 +5,7 @@ var $firstPolicy : cs.PolicyVersionsEntity
 var $baselineLine; $oldLine; $newLine : cs.AllocationLinesEntity
 var $observation : cs.SupplyObservationsEntity
 var $calculator : cs.AllocationScenario
-var $firstPreview; $proportionalPreview; $secondPreview; $first; $repeat; $second; $stale; $denied; $status; $bootstrap; $secondBootstrap; $inspection : Object
+var $firstPreview; $proportionalPreview; $secondPreview; $first; $repeat; $second; $stale; $denied; $status; $bootstrap; $secondBootstrap; $inspection; $guard : Object
 var $accountName; $password; $firstKey; $secondKey : Text
 var $baseRevision; $beforePolicies; $beforeLines; $beforeSimulationPolicies; $beforeSimulationLines : Integer
 var $baselineAllocation : Real
@@ -39,6 +39,7 @@ $beforePolicies:=ds.PolicyVersions.all().length
 $beforeLines:=ds.AllocationLines.all().length
 $calculator:=cs.AllocationScenario.new()
 $firstPreview:=$calculator.calculate(1000; 100; "proportional")
+$guard:=TEST_Guard($season.ID; $baseRevision; $firstPreview; $accountName; $password)
 $denied:=Policy_Commit($season.ID; $baseRevision; Generate UUID; $firstPreview; $accountName; "not-the-test-password")
 $guardReleasedAfterDenied:=Not(Test semaphore("WaterwiseAllocation"))
 $first:=Policy_Commit($season.ID; $baseRevision; $firstKey; $firstPreview; $accountName; $password)
@@ -78,6 +79,7 @@ $newLine:=ds.AllocationLines.query("policyID = :1 and memberID = :2"; $second.po
 $report:=New object()
 $report.bootstrapTested:=$bootstrapTested
 $report.bootstrapSafe:=$bootstrapSafe
+$report.crossProcessGuard:=$guard
 $report.deniedUnauthorized:=Not($denied.ok)
 $report.firstApproved:=($first.ok & ($first.revision=($baseRevision+1)))
 $report.duplicateIdempotent:=($repeat.ok & $repeat.alreadyCommitted & ($repeat.policyID=$first.policyID))
@@ -104,4 +106,4 @@ $status:=$account.save()
 $transactionRolledBack:=$status.success
 ds.cancelTransaction()
 $report.transactionRollback:=($transactionRolledBack & (ds.Approvers.query("accountName = :1"; $account.accountName).length=0))
-$report.allPassed:=$report.bootstrapSafe & $report.deniedUnauthorized & $report.firstApproved & $report.duplicateIdempotent & $report.staleRejected & $report.secondApproved & $report.previousVersionRetained & $report.reducedInspectionCompared & $report.scenariosReadOnly & $report.priorAllocationUnchanged & $report.exactWriteCounts & $report.guardReleasedAfterEveryOutcome & $report.transactionRollback
+$report.allPassed:=$report.bootstrapSafe & $guard.allPassed & $report.deniedUnauthorized & $report.firstApproved & $report.duplicateIdempotent & $report.staleRejected & $report.secondApproved & $report.previousVersionRetained & $report.reducedInspectionCompared & $report.scenariosReadOnly & $report.priorAllocationUnchanged & $report.exactWriteCounts & $report.guardReleasedAfterEveryOutcome & $report.transactionRollback
