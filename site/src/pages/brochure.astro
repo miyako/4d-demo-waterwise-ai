@@ -1,0 +1,42 @@
+---
+const base = import.meta.env.BASE_URL;
+---
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Waterwise — Illustrated overview</title>
+  <style>
+    *{box-sizing:border-box} body{margin:0;background:#e6eadf;color:#163c38;font-family:"Helvetica Neue",Arial,sans-serif}
+    .sheet{max-width:900px;margin:35px auto;background:#f6f5ea;box-shadow:0 10px 40px #163c3822}
+    .top{padding:30px 44px;display:flex;justify-content:space-between;font-size:12px;font-weight:bold;letter-spacing:.1em}
+    .hero{height:310px;background-size:cover;background-position:center}
+    .content{padding:42px 44px 50px}.eyebrow{font-size:10px;font-weight:bold;letter-spacing:.15em}
+    h1{font:400 60px/1 Georgia,serif;letter-spacing:-.05em;margin:15px 0 22px}
+    .lead{font-size:18px;line-height:1.5;max-width:640px}.columns{display:grid;grid-template-columns:repeat(3,1fr);gap:30px;border-top:1px solid #adc0ae;margin-top:35px;padding-top:25px}
+    h2{font:400 22px Georgia,serif;margin:0 0 10px}p{line-height:1.5;font-size:13px;color:#506b60;margin:0}
+    .note{border-top:1px solid #adc0ae;margin-top:28px;padding-top:20px;font-size:11px;line-height:1.5;color:#506b60}
+    .actions{max-width:900px;margin:0 auto 30px;display:flex;gap:20px;font-size:13px}a{color:inherit}
+    @media(max-width:600px){.sheet{margin:0}.top,.content{padding:24px}.hero{height:220px}h1{font-size:45px}.columns{grid-template-columns:1fr;gap:20px}.actions{padding:20px}}
+    @media print{@page{size:A4;margin:0}body{background:white;-webkit-print-color-adjust:exact;print-color-adjust:exact}.sheet{margin:0;box-shadow:none;max-width:none}.actions{display:none}.hero{height:255px}.content{padding:30px 44px}.top{padding:20px 44px}h1{font-size:50px}.columns{margin-top:25px}}
+  </style>
+</head>
+<body>
+  <div class="sheet">
+    <div class="top"><span>WATERWISE</span><span>VALLEY WATER COOPERATIVE / 01</span></div>
+    <div class="hero" style={`background-image:url('${base}images/valley-illustration.png')`} role="img" aria-label="Original illustration of a reservoir, canal and irrigated fields"></div>
+    <div class="content">
+      <div class="eyebrow">A SHARED RESOURCE, SEEN CLEARLY</div>
+      <h1>A clearer view of water.</h1>
+      <div class="lead">A native 4D prototype exploring transparent seasonal water allocation for an irrigation cooperative.</div>
+      <div class="columns">
+        <div><h2>Supply</h2><p>Understand the relationship between available source water and the reserve.</p></div>
+        <div><h2>Members</h2><p>Bring persisted member entitlements into a common seasonal picture.</p></div>
+        <div><h2>Scenario</h2><p>Explore a proportional shortage calculation without approving or saving allocations.</p></div>
+      </div>
+      <div class="note"><strong>Prototype, not operational software.</strong> Uses synthetic data. Scheduling, policy approval, meter records, billing, reporting and integrations remain unimplemented. Illustration generated for this project.</div>
+    </div>
+  </div>
+  <div class="actions"><a href={base}>← Back to the site</a><a href={`${base}waterwise-brochure.pdf`}>Download PDF</a></div>
+</body>
+</html>

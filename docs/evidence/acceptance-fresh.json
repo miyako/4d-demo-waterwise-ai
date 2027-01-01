@@ -1,0 +1,11 @@
+{
+	"seeded": true,
+	"memberCount": 12,
+	"simulationOK": true,
+	"availableML": 600,
+	"entitlementML": 1260,
+	"invalidRejected": true,
+	"simulationDidNotChangeMemberCount": true,
+	"seedAgain": true,
+	"allPassed": true
+}

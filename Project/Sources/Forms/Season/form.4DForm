@@ -1,0 +1,24 @@
+{
+  "$4d": {"version": "1", "kind": "form"},
+  "windowSizingX": "fixed", "windowSizingY": "fixed",
+  "windowMinWidth": 940, "windowMinHeight": 670,
+  "rightMargin": 0, "bottomMargin": 0,
+  "windowTitle": "Waterwise - Season workspace",
+  "destination": "detailScreen",
+  "method": "method.4dm",
+  "events": ["onLoad"],
+  "pages": [
+    {"objects": {}},
+    {"objects": {
+      "brand": {"type":"text","text":"WATERWISE   /   VALLEY WATER COOPERATIVE","left":32,"top":25,"width":720,"height":24,"fontSize":12,"fontWeight":"bold"},
+      "title": {"type":"text","text":"A clearer view of water.","left":32,"top":62,"width":800,"height":46,"fontSize":30,"fontWeight":"bold"},
+      "subtitle": {"type":"text","text":"SEASON WORKSPACE  /  DEMONSTRATION DATA","left":32,"top":116,"width":700,"height":22,"fontSize":11,"fontWeight":"bold"},
+      "context": {"type":"input","dataSource":"Form.context","dataSourceTypeHint":"text","enterable":false,"borderStyle":"none","left":32,"top":153,"width":860,"height":54,"fontSize":15},
+      "heading": {"type":"text","text":"Member entitlements & proportional scenario","left":32,"top":226,"width":700,"height":28,"fontSize":18,"fontWeight":"bold"},
+      "details": {"type":"input","dataSource":"Form.details","dataSourceTypeHint":"text","enterable":false,"multiLine":true,"borderStyle":"none","left":32,"top":270,"width":860,"height":305,"fontSize":13},
+      "notice": {"type":"input","dataSource":"Form.notice","dataSourceTypeHint":"text","enterable":false,"borderStyle":"none","left":32,"top":590,"width":860,"height":24,"fontSize":12},
+      "simulate": {"type":"button","text":"Simulate reduced supply","left":32,"top":628,"width":210,"height":28,"method":"ObjectMethods/simulate.4dm","events":["onClick"]},
+      "close": {"type":"button","text":"Close","left":804,"top":628,"width":90,"height":28,"action":"cancel"}
+    }}
+  ]
+}

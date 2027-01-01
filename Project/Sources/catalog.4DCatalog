@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE base SYSTEM "http://www.4d.com/dtd/2007/base.dtd" >
+<base name="Waterwise" uuid="B0000000000000000000000000000000" collation_locale="en-gb">
+  <schema name="DEFAULT_SCHEMA"/>
+  <table name="Members" uuid="A0010000000000000000000000000000" id="1">
+    <field name="ID" uuid="F0010001000000000000000000000000" type="4" unique="true" autosequence="true" not_null="true" id="1"/>
+    <field name="memberCode" uuid="F0010002000000000000000000000000" type="10" limiting_length="30" unique="true" not_null="true" never_null="true" id="2"/>
+    <field name="memberName" uuid="F0010003000000000000000000000000" type="10" limiting_length="120" not_null="true" never_null="true" id="3"/>
+    <field name="entitlementML" uuid="F0010004000000000000000000000000" type="6" not_null="true" id="4"/>
+    <primary_key field_name="ID" field_uuid="F0010001000000000000000000000000"/>
+  </table>
+  <table name="Seasons" uuid="A0020000000000000000000000000000" id="2">
+    <field name="ID" uuid="F0020001000000000000000000000000" type="4" unique="true" autosequence="true" not_null="true" id="1"/>
+    <field name="seasonName" uuid="F0020002000000000000000000000000" type="10" limiting_length="80" not_null="true" never_null="true" id="2"/>
+    <field name="supplyML" uuid="F0020003000000000000000000000000" type="6" not_null="true" id="3"/>
+    <field name="reserveML" uuid="F0020004000000000000000000000000" type="6" not_null="true" id="4"/>
+    <primary_key field_name="ID" field_uuid="F0020001000000000000000000000000"/>
+  </table>
+  <index kind="regular" unique_keys="true" uuid="C0010001000000000000000000000000" type="7"><field_ref uuid="F0010001000000000000000000000000" name="ID"><table_ref uuid="A0010000000000000000000000000000" name="Members"/></field_ref></index>
+  <index kind="regular" unique_keys="true" uuid="C0010002000000000000000000000000" type="1"><field_ref uuid="F0010002000000000000000000000000" name="memberCode"><table_ref uuid="A0010000000000000000000000000000" name="Members"/></field_ref></index>
+  <index kind="regular" unique_keys="true" uuid="C0020001000000000000000000000000" type="7"><field_ref uuid="F0020001000000000000000000000000" name="ID"><table_ref uuid="A0020000000000000000000000000000" name="Seasons"/></field_ref></index>
+  <base_extra><journal_file journal_file_enabled="false"/></base_extra>
+</base>

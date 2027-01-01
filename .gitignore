@@ -1,0 +1,11 @@
+Data/
+DerivedData/
+Project/DerivedData/
+Libraries/
+userPreferences.*/
+compile.json
+test-report.json
+.DS_Store
+node_modules/
+site/dist/
+site/.astro/
