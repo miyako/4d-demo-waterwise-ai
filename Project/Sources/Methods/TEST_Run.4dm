@@ -27,6 +27,10 @@ var $pumpReport : Object
 var $cancelReport : Object
 var $rightsReport : Object
 var $fieldReport : Object
+var $memberSaveReport : Object
+var $propertyReport : Object
+var $farmReport : Object
+var $seedLinksReport : Object
 var $priorFieldEvent : cs.FieldEventsEntity
 var $priorFieldID : Integer
 $priorFieldEvent:=ds.FieldEvents.all().first()
@@ -35,6 +39,7 @@ If ($priorFieldEvent#Null)
 	$priorFieldID:=$priorFieldEvent.ID
 End if
 $ok:=Seed_Ensure()
+$seedLinksReport:=TEST_SeedLinks()
 $before:=ds.Members.all().length
 $result:=Simulation_Proportional(700; 100)
 $invalid:=Simulation_Proportional(10; 20)
@@ -54,6 +59,7 @@ For ($i; 0; $priority.rows.length-1)
 	End if
 End for
 $report:=New object("seeded"; $ok; "memberCount"; $before; "simulationOK"; $result.ok; "availableML"; $result.available; "entitlementML"; $result.entitlement; "invalidRejected"; Not($invalid.ok); "simulationDidNotChangeMemberCount"; (ds.Members.all().length=$before); "seedAgain"; Seed_Ensure())
+$report.seedLinks:=$seedLinksReport
 $report.proportionalExact:=($result.allocatedKL=600000)
 $report.priorityExact:=($priority.ok & ($priority.allocatedKL=600000) & ($sum=600000) & $rowsValid & ($priority.rows[0].allocationKL=50000) & ($priority.rows[8].allocationKL=0))
 $report.zeroAndAmple:=($zero.ok & ($zero.allocatedKL=0) & $ample.ok & ($ample.allocatedKL=1260000))
@@ -121,6 +127,12 @@ Else
 	$rightsReport:=New object("allPassed"; False; "error"; "Policy prerequisite failed.")
 End if
 $report.rights:=$rightsReport
-$report.allPassed:=$ok & ($before=12) & $result.ok & ($result.available=600) & ($result.entitlement=1260) & (Not($invalid.ok)) & $report.simulationDidNotChangeMemberCount & $report.seedAgain & $report.proportionalExact & $report.priorityExact & $report.zeroAndAmple & $report.invalidPoliciesRejected & $policyReport.allPassed & $bookingReport.allPassed & $fieldReport.allPassed & $report.priorFieldHistoryRetained & $deliveryReport.allPassed & $restrictionReport.allPassed & $pumpReport.allPassed & $cancelReport.allPassed & $documentReport.allPassed & $supplyReport.allPassed & $weatherReport.allPassed & $preferencesReport.allPassed & $searchReport.allPassed & $rightsReport.allPassed
+$memberSaveReport:=TEST_MemberSave()
+$report.memberMaintenance:=$memberSaveReport
+$propertyReport:=TEST_Property()
+$report.propertyRegistration:=$propertyReport
+$farmReport:=TEST_FarmRecords()
+$report.farmRecords:=$farmReport
+$report.allPassed:=$ok & $seedLinksReport.allPassed & ($before=12) & $result.ok & ($result.available=600) & ($result.entitlement=1260) & (Not($invalid.ok)) & $report.simulationDidNotChangeMemberCount & $report.seedAgain & $report.proportionalExact & $report.priorityExact & $report.zeroAndAmple & $report.invalidPoliciesRejected & $policyReport.allPassed & $bookingReport.allPassed & $fieldReport.allPassed & $report.priorFieldHistoryRetained & $deliveryReport.allPassed & $restrictionReport.allPassed & $pumpReport.allPassed & $cancelReport.allPassed & $documentReport.allPassed & $supplyReport.allPassed & $weatherReport.allPassed & $preferencesReport.allPassed & $searchReport.allPassed & $rightsReport.allPassed & $memberSaveReport.allPassed & $propertyReport.allPassed & $farmReport.allPassed
 File("/PACKAGE/test-report.json").setText(JSON Stringify($report; *))
 QUIT 4D

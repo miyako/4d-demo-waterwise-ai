@@ -1,0 +1,43 @@
+{
+  "$4d":{"version":"1","kind":"form"},
+  "windowSizingX":"fixed","windowSizingY":"fixed","windowMinWidth":900,"windowMinHeight":740,
+  "windowTitle":"Waterwise - crop plans and agreements","destination":"detailScreen",
+  "method":"method.4dm","events":["onLoad"],
+  "pages":[
+    {"objects":{}},
+    {"objects":{
+      "brand":{"type":"text","text":"WATERWISE   /   MEMBER SERVICES","left":30,"top":25,"width":820,"height":22,"fontSize":12,"fontWeight":"bold"},
+      "title":{"type":"text","text":"Crop plans & agreements","left":30,"top":62,"width":820,"height":38,"fontSize":27,"fontWeight":"bold"},
+      "property":{"type":"input","dataSource":"Form.propertyLabel","dataSourceTypeHint":"text","enterable":false,"borderStyle":"none","left":30,"top":110,"width":820,"height":24},
+      "cropHeading":{"type":"text","text":"Seasonal crop plans","left":30,"top":151,"width":500,"height":24,"fontSize":18,"fontWeight":"bold"},
+      "cropLabel":{"type":"text","text":"Crop","left":30,"top":191,"width":65,"height":22},
+      "crop":{"type":"input","dataSource":"Form.cropName","dataSourceTypeHint":"text","left":95,"top":186,"width":250,"height":28},
+      "areaLabel":{"type":"text","text":"Area ha","left":370,"top":191,"width":75,"height":22},
+      "area":{"type":"input","dataSource":"Form.areaHa","dataSourceTypeHint":"number","left":445,"top":186,"width":130,"height":28},
+      "addCrop":{"type":"button","text":"Add crop plan","left":690,"top":185,"width":160,"height":30,"method":"ObjectMethods/addCrop.4dm","events":["onClick"]},
+      "crops":{"type":"listbox","listboxType":"collection","dataSource":"Form.crops","selectionMode":"single","resizingMode":"legacy","rowHeight":"26px","verticalAlign":"middle","left":30,"top":230,"width":820,"height":110,"columns":[
+        {"name":"cropColumn","dataSource":"This.cropName","width":400,"minWidth":150,"enterable":false,"header":{"name":"cropHeader","text":"Crop"}},
+        {"name":"areaColumn","dataSource":"This.areaHa","width":180,"minWidth":100,"enterable":false,"header":{"name":"areaHeader","text":"Hectares"}},
+        {"name":"seasonColumn","dataSource":"This.season.seasonName","width":225,"minWidth":150,"enterable":false,"header":{"name":"seasonHeader","text":"Season"}}
+      ]},
+      "agreementHeading":{"type":"text","text":"Service agreements","left":30,"top":365,"width":500,"height":24,"fontSize":18,"fontWeight":"bold"},
+      "agreementLabel":{"type":"text","text":"Reference","left":30,"top":405,"width":100,"height":22},
+      "agreement":{"type":"input","dataSource":"Form.agreementCode","dataSourceTypeHint":"text","left":130,"top":400,"width":170,"height":28},
+      "startLabel":{"type":"text","text":"From","left":325,"top":405,"width":55,"height":22},
+      "start":{"type":"input","dataSource":"Form.startsOn","dataSourceTypeHint":"date","left":380,"top":400,"width":145,"height":28},
+      "endLabel":{"type":"text","text":"To","left":550,"top":405,"width":45,"height":22},
+      "end":{"type":"input","dataSource":"Form.endsOn","dataSourceTypeHint":"date","left":595,"top":400,"width":145,"height":28},
+      "termsLabel":{"type":"text","text":"Terms","left":30,"top":450,"width":100,"height":22},
+      "terms":{"type":"input","dataSource":"Form.terms","dataSourceTypeHint":"text","left":130,"top":445,"width":520,"height":28},
+      "addAgreement":{"type":"button","text":"Add agreement","left":690,"top":444,"width":160,"height":30,"method":"ObjectMethods/addAgreement.4dm","events":["onClick"]},
+      "agreements":{"type":"listbox","listboxType":"collection","dataSource":"Form.agreements","selectionMode":"single","resizingMode":"legacy","rowHeight":"26px","verticalAlign":"middle","left":30,"top":490,"width":820,"height":110,"columns":[
+        {"name":"agreementColumn","dataSource":"This.agreementCode","width":180,"minWidth":120,"enterable":false,"header":{"name":"agreementHeader","text":"Reference"}},
+        {"name":"startColumn","dataSource":"This.startsOn","width":140,"minWidth":100,"enterable":false,"header":{"name":"startHeader","text":"From"}},
+        {"name":"endColumn","dataSource":"This.endsOn","width":140,"minWidth":100,"enterable":false,"header":{"name":"endHeader","text":"To"}},
+        {"name":"termsColumn","dataSource":"This.terms","width":345,"minWidth":150,"enterable":false,"header":{"name":"termsHeader","text":"Terms"}}
+      ]},
+      "notice":{"type":"input","dataSource":"Form.notice","dataSourceTypeHint":"text","enterable":false,"borderStyle":"none","left":30,"top":620,"width":820,"height":40},
+      "close":{"type":"button","text":"Close","left":740,"top":685,"width":110,"height":28,"action":"cancel"}
+    }}
+  ]
+}

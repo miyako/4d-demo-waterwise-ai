@@ -3,8 +3,9 @@
 **Status: incomplete operational prototype. Do not use for real water decisions.**
 
 Waterwise is a native 4D desktop exploration of seasonal irrigation supply,
-allocation and delivery. A synthetic cooperative has 12 members, three
-channels and pumps, delivery points and effective-dated tariffs.
+allocation and delivery. A synthetic cooperative has 12 members and properties,
+crop plans and agreements, three channels and pumps, delivery points and
+effective-dated tariffs.
 
 ![Native 4D season workspace showing a priority allocation scenario](site/public/images/season-runtime.png)
 
@@ -12,7 +13,9 @@ The image is a real 4D form capture using synthetic test data, composited onto
 a light background. [Dark appearance](site/public/images/season-dark-runtime.png),
 [delivery schedule](site/public/images/schedule-runtime.png) and
 [meter desk](site/public/images/meterdesk-runtime.png) and
-[field log](site/public/images/fieldlog-runtime.png) captures are also
+[field log](site/public/images/fieldlog-runtime.png),
+[property desk](site/public/images/propertydesk-runtime.png) and
+[crop plans and agreements](site/public/images/farmdesk-runtime.png) captures are also
 available. They are not evidence of mouse-driven acceptance testing.
 
 ## Run and explore
@@ -36,8 +39,11 @@ are not implemented.
    correction at the desk. A tariff effective on the delivery date determines the charge.
    Restrictions snapshot affected members and scheduled bookings; cancellation
    requires a reason and retains both the booking and its impact history.
-4. Search the persisted **Members & reports** register, approve an audited
-   entitlement change, and export an
+4. Search the persisted **Members & reports** register, create or rename a
+   member, register properties and their delivery points, and record crop plans
+   or service agreements. A new member begins with zero entitlement; an
+   approver must change rights and approve a new allocation before booking.
+   Export an
    allocation certificate, member account or season reconciliation PDF to
    the user's Documents folder. **Appearance** saves light, dark or inherited
    settings outside business data.
@@ -58,7 +64,8 @@ endpoint is for non-commercial use under its [terms](https://open-meteo.com/en/t
 [reopened-data](docs/evidence/acceptance-reopened.json) tests cover
 calculations, approval and rollback, capacity, restrictions, meter correction,
 tariffs, supply observations, cancellation, entitlement changes, field-event
-transitions, report calculations, search and preference persistence. These are
+transitions, member and property registration, crop and agreement records,
+report calculations, search and preference persistence. These are
 **targeted automated tests**, not the full business acceptance suite. The live weather request and subsequent cache reuse
 were exercised separately. Native PDF output was opened and inspected; a
 42-line pagination check produced three pages with all lines present.
@@ -104,9 +111,8 @@ npm run build
 
 ## Limitations
 
-See [domain and architecture notes](docs/domain.md). Properties, crop plans,
-service agreements, full member/infrastructure maintenance, reservoir/channel
-loss measurement, comprehensive analytics,
+See [domain and architecture notes](docs/domain.md). Full member and
+infrastructure maintenance, reservoir/channel loss measurement, comprehensive analytics,
 issued-document snapshots and production security administration are not
 implemented. Pump outages overlapping scheduled deliveries are rejected until
 the commitments are reviewed and cancelled; channel restrictions instead
@@ -121,13 +127,18 @@ Field-event times are submission timestamps, not independently verified
 occurrence times. Dispatch retains the booking's full capacity and allocation
 reservation until the actual reading is posted; dispatched bookings cannot be
 cancelled. Operator names are self-reported, not authenticated.
+Crop plans and agreements are informational and do not enforce eligibility or
+change allocations. They cannot yet be amended or revoked; new agreements for
+the same property cannot overlap. Older unlinked points can be linked when
+registering a property, provided member and channel match. New properties
+currently have one point; member removal and property transfers are unavailable.
 
 ## Work measurement
 
-At 2027-01-01 16:32:03 JST, elapsed wall time since this session began at
-15:49:29 was 42 minutes 34 seconds. The local session usage log at that
-boundary recorded 32,915,223 input tokens (including 32,514,004 cache-read
-and 400,448 cache-write tokens) and 160,224 output tokens across 233 model
+At 2027-01-01 16:45:04 JST, elapsed wall time since this session began at
+15:49:29 was 55 minutes 35 seconds. The local session usage log at that
+boundary recorded 40,952,210 input tokens (including 40,435,575 cache-read
+and 515,579 cache-write tokens) and 213,924 output tokens across 304 model
 requests. These are cumulative request tokens, not unique context; later work
 and separate image-generation usage are excluded. This is a snapshot, not a
 complete final tally.

@@ -1,0 +1,20 @@
+{
+  "$4d":{"version":"1","kind":"form"},
+  "windowSizingX":"fixed","windowSizingY":"fixed","windowMinWidth":680,"windowMinHeight":370,
+  "windowTitle":"Waterwise - member details","destination":"detailScreen",
+  "method":"method.4dm","events":["onLoad"],
+  "pages":[
+    {"objects":{}},
+    {"objects":{
+      "brand":{"type":"text","text":"WATERWISE   /   MEMBER SERVICES","left":30,"top":25,"width":600,"height":22,"fontSize":12,"fontWeight":"bold"},
+      "title":{"type":"input","dataSource":"Form.title","dataSourceTypeHint":"text","enterable":false,"borderStyle":"none","left":30,"top":62,"width":600,"height":38,"fontSize":25,"fontWeight":"bold"},
+      "codeLabel":{"type":"text","text":"Member code","left":30,"top":130,"width":140,"height":22},
+      "code":{"type":"input","dataSource":"Form.memberCode","dataSourceTypeHint":"text","left":180,"top":125,"width":300,"height":28},
+      "nameLabel":{"type":"text","text":"Member name","left":30,"top":180,"width":140,"height":22},
+      "name":{"type":"input","dataSource":"Form.memberName","dataSourceTypeHint":"text","left":180,"top":175,"width":440,"height":28},
+      "notice":{"type":"input","dataSource":"Form.notice","dataSourceTypeHint":"text","enterable":false,"borderStyle":"none","left":30,"top":235,"width":600,"height":44},
+      "save":{"type":"button","text":"Save member","left":30,"top":310,"width":170,"height":28,"method":"ObjectMethods/save.4dm","events":["onClick"]},
+      "close":{"type":"button","text":"Close","left":510,"top":310,"width":110,"height":28,"action":"cancel"}
+    }}
+  ]
+}

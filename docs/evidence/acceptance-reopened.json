@@ -7,6 +7,14 @@
 	"invalidRejected": true,
 	"simulationDidNotChangeMemberCount": true,
 	"seedAgain": true,
+	"seedLinks": {
+		"twelvePoints": true,
+		"twelveProperties": true,
+		"twelveCropPlans": true,
+		"twelveAgreements": true,
+		"relatedToMembers": true,
+		"allPassed": true
+	},
 	"proportionalExact": true,
 	"priorityExact": true,
 	"zeroAndAmple": true,
@@ -145,6 +153,44 @@
 		"snapshotUnchanged": true,
 		"restored": true,
 		"auditCount": true,
+		"allPassed": true
+	},
+	"memberMaintenance": {
+		"blankRejected": true,
+		"zeroRights": true,
+		"creationIdempotent": true,
+		"keyMismatchRejected": true,
+		"duplicateCodeRejected": true,
+		"renamed": true,
+		"renameIdempotent": true,
+		"staleRejected": true,
+		"auditRetained": true,
+		"fixtureRemoved": true,
+		"allPassed": true
+	},
+	"propertyRegistration": {
+		"missingChannelRejected": true,
+		"duplicatePointRejected": true,
+		"onePairOnly": true,
+		"linkedToMemberAndChannel": true,
+		"idempotent": true,
+		"keyMismatchRejected": true,
+		"wrongChannelRejected": true,
+		"existingPointLinked": true,
+		"fixtureRemoved": true,
+		"allPassed": true
+	},
+	"farmRecords": {
+		"invalidAreaRejected": true,
+		"cropPersisted": true,
+		"cropIdempotent": true,
+		"cropKeyMismatchRejected": true,
+		"invalidDatesRejected": true,
+		"agreementPersisted": true,
+		"agreementIdempotent": true,
+		"inclusiveOverlapRejected": true,
+		"nextDayAllowed": true,
+		"fixtureRemoved": true,
 		"allPassed": true
 	},
 	"allPassed": true

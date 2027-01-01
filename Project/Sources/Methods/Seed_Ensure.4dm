@@ -7,10 +7,13 @@ var $channels : Collection
 var $channel : cs.ChannelsEntity
 var $pump : cs.PumpsEntity
 var $point : cs.DeliveryPointsEntity
+var $property : cs.PropertiesEntity
+var $crop : cs.CropPlansEntity
+var $agreement : cs.ServiceAgreementsEntity
 var $tariff : cs.TariffsEntity
 var $i : Integer
 $ok:=False
-If ((ds.Members.all().length>0) | (ds.Seasons.all().length>0) | (ds.Approvers.all().length>0) | (ds.PolicyVersions.all().length>0) | (ds.AllocationLines.all().length>0) | (ds.Channels.all().length>0) | (ds.DeliveryPoints.all().length>0) | (ds.Bookings.all().length>0) | (ds.Tariffs.all().length>0) | (ds.DeliveryReadings.all().length>0) | (ds.MeterCorrections.all().length>0) | (ds.Restrictions.all().length>0) | (ds.RestrictionMembers.all().length>0) | (ds.RestrictionBookings.all().length>0) | (ds.SupplyObservations.all().length>0) | (ds.Pumps.all().length>0) | (ds.PumpOutages.all().length>0) | (ds.BookingCancellations.all().length>0) | (ds.EntitlementChanges.all().length>0) | (ds.FieldEvents.all().length>0))
+If ((ds.Members.all().length>0) | (ds.Seasons.all().length>0) | (ds.Approvers.all().length>0) | (ds.PolicyVersions.all().length>0) | (ds.AllocationLines.all().length>0) | (ds.Channels.all().length>0) | (ds.DeliveryPoints.all().length>0) | (ds.Bookings.all().length>0) | (ds.Tariffs.all().length>0) | (ds.DeliveryReadings.all().length>0) | (ds.MeterCorrections.all().length>0) | (ds.Restrictions.all().length>0) | (ds.RestrictionMembers.all().length>0) | (ds.RestrictionBookings.all().length>0) | (ds.SupplyObservations.all().length>0) | (ds.Pumps.all().length>0) | (ds.PumpOutages.all().length>0) | (ds.BookingCancellations.all().length>0) | (ds.EntitlementChanges.all().length>0) | (ds.FieldEvents.all().length>0) | (ds.MemberChanges.all().length>0) | (ds.Properties.all().length>0) | (ds.CropPlans.all().length>0) | (ds.ServiceAgreements.all().length>0))
 	$ok:=((ds.Members.all().length>0) & (ds.Seasons.all().length>0))
 Else
 	$names:=New collection("Acacia Farm"; "Bend Orchard"; "Cedar Flats"; "Dune Pastures"; "Eastbank Produce"; "Fern Hill"; "Grove Fields"; "Highwater Farm"; "Iris Orchard"; "Juniper Acres"; "Kingfisher Farm"; "Lowland Growers")
@@ -72,9 +75,41 @@ Else
 			If (Not($status.success))
 				throw(1002; "Could not save demonstration member")
 			End if
+			$property:=ds.Properties.new()
+			$property.propertyCode:="FARM-"+String($i+101)
+			$property.propertyName:=$names[$i]
+			$property.member:=$member
+			$property.operationKey:="seed-property-"+String($i+101)
+			$status:=$property.save()
+			If (Not($status.success))
+				throw(1008; "Could not save demonstration property")
+			End if
+			$crop:=ds.CropPlans.new()
+			$crop.property:=$property
+			$crop.season:=$season
+			$crop.cropName:="Irrigated crop"
+			$crop.areaHa:=20+($i*5)
+			$crop.operationKey:="seed-crop-"+String($i+101)
+			$status:=$crop.save()
+			If (Not($status.success))
+				throw(1009; "Could not save demonstration crop plan")
+			End if
+			$agreement:=ds.ServiceAgreements.new()
+			$agreement.property:=$property
+			$agreement.agreementCode:="AGR-"+String($i+101)
+			$agreement.startsOn:=!2026/01/01!
+			$agreement.endsOn:=!2028/12/31!
+			$agreement.terms:="Synthetic demonstration agreement"
+			$agreement.operationKey:="seed-agreement-"+String($i+101)
+			$agreement.recordedAt:=Timestamp
+			$status:=$agreement.save()
+			If (Not($status.success))
+				throw(1010; "Could not save demonstration agreement")
+			End if
 			$point:=ds.DeliveryPoints.new()
 			$point.pointCode:="DP-"+String($i+101)
 			$point.member:=$member
+			$point.property:=$property
 			$point.channel:=$channels[$i\4]
 			$status:=$point.save()
 			If (Not($status.success))

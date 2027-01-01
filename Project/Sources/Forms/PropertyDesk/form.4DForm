@@ -1,0 +1,33 @@
+{
+  "$4d":{"version":"1","kind":"form"},
+  "windowSizingX":"fixed","windowSizingY":"fixed","windowMinWidth":900,"windowMinHeight":590,
+  "windowTitle":"Waterwise - properties and points","destination":"detailScreen",
+  "method":"method.4dm","events":["onLoad"],
+  "pages":[
+    {"objects":{}},
+    {"objects":{
+      "brand":{"type":"text","text":"WATERWISE   /   MEMBER SERVICES","left":30,"top":25,"width":820,"height":22,"fontSize":12,"fontWeight":"bold"},
+      "title":{"type":"text","text":"Properties & delivery points","left":30,"top":62,"width":820,"height":38,"fontSize":27,"fontWeight":"bold"},
+      "member":{"type":"input","dataSource":"Form.memberLabel","dataSourceTypeHint":"text","enterable":false,"borderStyle":"none","left":30,"top":112,"width":820,"height":24},
+      "propertyCodeLabel":{"type":"text","text":"Property code","left":30,"top":157,"width":130,"height":22},
+      "propertyCode":{"type":"input","dataSource":"Form.propertyCode","dataSourceTypeHint":"text","left":160,"top":152,"width":200,"height":28},
+      "propertyNameLabel":{"type":"text","text":"Property name","left":395,"top":157,"width":130,"height":22},
+      "propertyName":{"type":"input","dataSource":"Form.propertyName","dataSourceTypeHint":"text","left":525,"top":152,"width":325,"height":28},
+      "pointLabel":{"type":"text","text":"Point code","left":30,"top":202,"width":130,"height":22},
+      "point":{"type":"input","dataSource":"Form.pointCode","dataSourceTypeHint":"text","left":160,"top":197,"width":200,"height":28},
+      "channelLabel":{"type":"text","text":"Channel code","left":395,"top":202,"width":130,"height":22},
+      "channel":{"type":"input","dataSource":"Form.channelCode","dataSourceTypeHint":"text","left":525,"top":197,"width":160,"height":28},
+      "add":{"type":"button","text":"Add property & point","left":700,"top":196,"width":150,"height":30,"method":"ObjectMethods/add.4dm","events":["onClick"]},
+      "hint":{"type":"text","text":"Register a new point or link an existing unlinked point owned by this member and channel.","left":30,"top":243,"width":820,"height":22,"fontSize":12},
+      "points":{"type":"listbox","listboxType":"collection","dataSource":"Form.points","currentItemSource":"Form.selectedPoint","selectionMode":"single","resizingMode":"legacy","rowHeight":"28px","verticalAlign":"middle","left":30,"top":280,"width":820,"height":205,"columns":[
+        {"name":"propertyCodeColumn","dataSource":"This.propertyCode","width":150,"minWidth":100,"enterable":false,"header":{"name":"propertyCodeHeader","text":"Property code"}},
+        {"name":"propertyNameColumn","dataSource":"This.propertyName","width":300,"minWidth":160,"enterable":false,"header":{"name":"propertyNameHeader","text":"Property"}},
+        {"name":"pointColumn","dataSource":"This.pointCode","width":180,"minWidth":100,"enterable":false,"header":{"name":"pointHeader","text":"Point"}},
+        {"name":"channelColumn","dataSource":"This.channelCode","width":170,"minWidth":100,"enterable":false,"header":{"name":"channelHeader","text":"Channel"}}
+      ]},
+      "notice":{"type":"input","dataSource":"Form.notice","dataSourceTypeHint":"text","enterable":false,"borderStyle":"none","left":30,"top":502,"width":820,"height":34},
+      "farmRecords":{"type":"button","text":"Crop plans & agreements","left":30,"top":545,"width":210,"height":28,"method":"ObjectMethods/farmRecords.4dm","events":["onClick"]},
+      "close":{"type":"button","text":"Close","left":740,"top":545,"width":110,"height":28,"action":"cancel"}
+    }}
+  ]
+}

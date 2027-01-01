@@ -34,7 +34,9 @@ complement, rather than replace, the operational ledger.
 
 ## Implemented model and services
 
-`Members` have many `DeliveryPoints`; each point belongs to a `Channel`, and
+`Members` have many `Properties` and `DeliveryPoints`; each new property is
+registered with a point owned by the same member. Existing unlinked points may
+be linked explicitly. Each point belongs to a `Channel`, and
 channels can share a `Pump`. A `Season` has many `PolicyVersions`, each with
 immutable `AllocationLines` snapshotting entitlement, priority and allocated
 volume. `Bookings` connect a point to a season and time window. `Tariffs` are
@@ -47,6 +49,10 @@ rows for potentially affected members and scheduled bookings.
 and approver; changes affect future simulations, not approved snapshots.
 `FieldEvents` append dispatch, interruption and resumption entries to a
 booking, recording the operator, note and submission time.
+`MemberChanges` retain names before and after registration or rename;
+new members have zero rights until separately approved. `CropPlans` relate a
+property to a season; `ServiceAgreements` retain non-overlapping effective
+periods and terms. These latter records are informational, not booking gates.
 `SupplyObservations` are historical total supply measurements, not additive
 reservoir inventories. `PumpOutages` record unavailable windows. `WeatherCache`
 contains contextual external model data, not business supply.

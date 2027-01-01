@@ -24,7 +24,10 @@
       "certificate":{"type":"button","text":"Allocation certificate PDF","left":30,"top":540,"width":220,"height":28,"method":"ObjectMethods/certificate.4dm","events":["onClick"]},
       "statement":{"type":"button","text":"Member account PDF","left":260,"top":540,"width":200,"height":28,"method":"ObjectMethods/statement.4dm","events":["onClick"]},
       "reconciliation":{"type":"button","text":"Season reconciliation PDF","left":470,"top":540,"width":230,"height":28,"method":"ObjectMethods/reconciliation.4dm","events":["onClick"]},
-      "status":{"type":"input","dataSource":"Form.status","dataSourceTypeHint":"text","enterable":false,"borderStyle":"none","left":30,"top":590,"width":780,"height":24},
+      "status":{"type":"input","dataSource":"Form.status","dataSourceTypeHint":"text","enterable":false,"borderStyle":"none","left":30,"top":590,"width":405,"height":36},
+      "newMember":{"type":"button","text":"New member","left":450,"top":590,"width":135,"height":28,"method":"ObjectMethods/newMember.4dm","events":["onClick"]},
+      "renameMember":{"type":"button","text":"Rename member","left":600,"top":590,"width":145,"height":28,"method":"ObjectMethods/renameMember.4dm","events":["onClick"]},
+      "properties":{"type":"button","text":"Properties","left":755,"top":590,"width":100,"height":28,"method":"ObjectMethods/properties.4dm","events":["onClick"]},
       "close":{"type":"button","text":"Close","left":865,"top":590,"width":110,"height":28,"action":"cancel"}
     }}
   ]
