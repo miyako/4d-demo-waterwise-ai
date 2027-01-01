@@ -75,7 +75,10 @@ transitions, member and property registration, crop and agreement records,
 measured channel balances and latest-revision delivery totals,
 issued-document snapshots and reprints, report calculations, search and
 preference persistence. These are
-**targeted automated tests**, not the full business acceptance suite. The live weather request and subsequent cache reuse
+**targeted automated tests**, not the full business acceptance suite. They
+include a reduced-inspection scenario: approve a baseline, record reduced
+supply, compare both read-only policies, approve the new policy and verify
+the original allocation snapshot remains unchanged. The live weather request and subsequent cache reuse
 were exercised separately. Native PDF output was opened and inspected; a
 42-line pagination check with a 100-character unbroken value produced two
 pages with all numbered lines and characters present.
@@ -153,10 +156,10 @@ per channel and date is supported; corrections and removal are not yet available
 
 ## Work measurement
 
-At 2027-01-01 16:58:59 JST, elapsed wall time since this session began at
-15:49:29 was 1 hour 9 minutes 30 seconds. The local session usage log at that
-boundary recorded 52,821,755 input tokens (including 52,199,826 cache-read
-and 620,786 cache-write tokens) and 261,575 output tokens across 381 model
+At 2027-01-01 17:02:01 JST, elapsed wall time since this session began at
+15:49:29 was 1 hour 12 minutes 32 seconds. The local session usage log at that
+boundary recorded 55,517,122 input tokens (including 54,848,621 cache-read
+and 667,271 cache-write tokens) and 271,308 output tokens across 410 model
 requests. These are cumulative request tokens, not unique context; later work
 and separate image-generation usage are excluded. This is a snapshot, not a
 complete final tally.
