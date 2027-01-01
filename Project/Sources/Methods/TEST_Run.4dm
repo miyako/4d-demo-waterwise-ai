@@ -23,6 +23,7 @@ var $documentReport : Object
 var $supplyReport : Object
 var $reservoirReport : Object
 var $seasonReport : Object
+var $approverReport : Object
 var $preferencesReport : Object
 var $searchReport : Object
 var $pumpReport : Object
@@ -47,6 +48,7 @@ var $priorAgreementChange : cs.AgreementChangesEntity
 var $priorChannelCorrection : cs.ChannelMeasurementCorrectionsEntity
 var $priorReservoirReading : cs.ReservoirReadingsEntity
 var $priorSeasonRegistration : cs.SeasonRegistrationsEntity
+var $priorApproverEvent : cs.ApproverEventsEntity
 var $priorFieldID : Integer
 var $priorDocumentID : Integer
 var $priorSnapshot : Text
@@ -64,6 +66,15 @@ var $priorReservoirReadingID : Integer
 var $priorReservoirStorage : Real
 var $priorSeasonRegistrationID : Integer
 var $priorSeasonName : Text
+var $priorApproverEventID : Integer
+var $priorApproverEventType : Text
+$priorApproverEvent:=ds.ApproverEvents.all().first()
+$priorApproverEventID:=0
+$priorApproverEventType:=""
+If ($priorApproverEvent#Null)
+	$priorApproverEventID:=$priorApproverEvent.ID
+	$priorApproverEventType:=$priorApproverEvent.eventType
+End if
 $priorSeasonRegistration:=ds.SeasonRegistrations.all().first()
 $priorSeasonRegistrationID:=0
 $priorSeasonName:=""
@@ -331,6 +342,18 @@ If ($priorSeasonRegistrationID>0)
 	End if
 End if
 $report.allPassed:=$ok & $seedLinksReport.allPassed & ($before=12) & $result.ok & ($result.available=600) & ($result.entitlement=1260) & (Not($invalid.ok)) & $report.simulationDidNotChangeMemberCount & $report.seedAgain & $report.proportionalExact & $report.priorityExact & $report.zeroAndAmple & $report.invalidPoliciesRejected & $policyReport.allPassed & $bookingReport.allPassed & $fieldReport.allPassed & $report.priorFieldHistoryRetained & $deliveryReport.allPassed & $usageReport.allPassed & $restrictionReport.allPassed & $pumpReport.allPassed & $cancelReport.allPassed & $documentReport.allPassed & $wrapReport.allPassed & $issuanceReport.allPassed & $report.priorDocumentRetained & $supplyReport.allPassed & $weatherReport.allPassed & $preferencesReport.allPassed & $searchReport.allPassed & $rightsReport.allPassed & $memberSaveReport.allPassed & $propertyReport.allPassed & $report.priorPropertyChangeRetained & $farmReport.allPassed & $report.priorCropChangeRetained & $report.priorAgreementChangeRetained & $tariffReport.allPassed & $report.priorTariffRetained
-$report.allPassed:=$report.allPassed & $report.priorChannelCorrectionRetained & $capacityReport.allPassed & $reservoirReport.allPassed & $report.priorReservoirReadingRetained & $seasonReport.allPassed & $report.priorSeasonRegistrationRetained
+$approverReport:=TEST_Approver()
+$report.approverManagement:=$approverReport
+$report.priorApproverEventObserved:=($priorApproverEventID>0)
+$report.priorApproverEventRetained:=True
+If ($priorApproverEventID>0)
+	$priorApproverEvent:=ds.ApproverEvents.get($priorApproverEventID)
+	If ($priorApproverEvent=Null)
+		$report.priorApproverEventRetained:=False
+	Else
+		$report.priorApproverEventRetained:=($priorApproverEvent.eventType=$priorApproverEventType)
+	End if
+End if
+$report.allPassed:=$report.allPassed & $report.priorChannelCorrectionRetained & $capacityReport.allPassed & $reservoirReport.allPassed & $report.priorReservoirReadingRetained & $seasonReport.allPassed & $report.priorSeasonRegistrationRetained & $approverReport.allPassed & $report.priorApproverEventRetained
 File("/PACKAGE/test-report.json").setText(JSON Stringify($report; *))
 QUIT 4D

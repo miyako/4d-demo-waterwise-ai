@@ -85,6 +85,10 @@ from the saved content snapshot; the original PDF bytes are not retained.
 `TariffApprovals` link new future-effective rates to an approver and timestamp.
 `SeasonRegistrations` link newly created seasons to their approver and operation
 identifier; the seeded legacy season predates this audit.
+`ApproverEvents` retain the actor, target, action, reason and timestamp for
+account changes, never passwords. All enabled approvers have equal authority;
+the last enabled account cannot be disabled and password changes are
+self-service. The initial bootstrap predates this audit.
 The synthetic starting tariffs predate that audit and are explicitly labeled.
 To avoid retroactively changing posted charges, a new tariff is rejected if
 any delivery is already posted on or after its effective date.
@@ -112,8 +116,10 @@ cancel the booking; interruptions require a reason and may be resumed.
 Services use a common global semaphore and entity locks to serialize
 cooperating operations; they do not prevent arbitrary direct database writes.
 Operation identifiers protect retries, and transactions protect multi-record
-state changes. A local bootstrap approver uses 4D password hashing, but there
-is no role administration, recovery or production security assessment.
+state changes. Account operation identifiers instead reject duplicates and
+require the user to verify the resulting state. Local approvers use 4D password
+hashing, but there is no role segregation, recovery or production security
+assessment.
 Season reconciliation and water-use reports are generated from current records;
 loss is explicitly unavailable without upstream measurements.
 

@@ -36,6 +36,7 @@
       "appearance": {"type":"button","text":"Appearance","left":32,"top":660,"width":140,"height":22,"method":"ObjectMethods/appearance.4dm","events":["onClick"]},
       "guide": {"type":"button","text":"Walkthrough","left":182,"top":660,"width":140,"height":22,"method":"ObjectMethods/guide.4dm","events":["onClick"]},
       "history": {"type":"button","text":"Policy history","left":332,"top":660,"width":140,"height":22,"method":"ObjectMethods/history.4dm","events":["onClick"]},
+      "accounts": {"type":"button","text":"Accounts","left":480,"top":660,"width":75,"height":22,"method":"ObjectMethods/accounts.4dm","events":["onClick"]},
       "close": {"type":"button","text":"Close","left":804,"top":686,"width":90,"height":28,"action":"cancel"}
     }}
   ]

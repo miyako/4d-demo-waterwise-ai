@@ -1,0 +1,45 @@
+{
+  "$4d":{"version":"1","kind":"form"},
+  "windowSizingX":"fixed","windowSizingY":"fixed","windowMinWidth":1020,"windowMinHeight":790,
+  "windowTitle":"Waterwise - approver accounts","destination":"detailScreen",
+  "method":"method.4dm","events":["onLoad"],
+  "pages":[
+    {"objects":{}},
+    {"objects":{
+      "brand":{"type":"text","text":"WATERWISE   /   CONFIGURATION","left":30,"top":25,"width":940,"height":22,"fontSize":12,"fontWeight":"bold"},
+      "title":{"type":"text","text":"Approver accounts","left":30,"top":62,"width":940,"height":38,"fontSize":27,"fontWeight":"bold"},
+      "intro":{"type":"text","text":"Every enabled approver can manage accounts. The last enabled approver cannot be disabled.","left":30,"top":110,"width":940,"height":22,"fontSize":12},
+      "accounts":{"type":"listbox","listboxType":"collection","dataSource":"Form.accounts","selectionMode":"single","resizingMode":"legacy","rowHeight":"26px","verticalAlign":"middle","left":30,"top":150,"width":940,"height":120,"columns":[
+        {"name":"accountColumn","dataSource":"This.accountName","width":400,"minWidth":200,"enterable":false,"header":{"name":"accountHeader","text":"Approver"}},
+        {"name":"enabledColumn","dataSource":"This.state","width":160,"minWidth":100,"enterable":false,"header":{"name":"enabledHeader","text":"Status"}}
+      ]},
+      "actorLabel":{"type":"text","text":"Your account","left":30,"top":295,"width":150,"height":20},
+      "actor":{"type":"input","dataSource":"Form.actorName","dataSourceTypeHint":"text","left":30,"top":320,"width":200,"height":28},
+      "passwordLabel":{"type":"text","text":"Your password","left":245,"top":295,"width":150,"height":20},
+      "password":{"type":"input","dataSource":"Form.password","dataSourceTypeHint":"text","fontFamily":"%password","left":245,"top":320,"width":200,"height":28},
+      "targetLabel":{"type":"text","text":"Target account","left":460,"top":295,"width":150,"height":20},
+      "target":{"type":"input","dataSource":"Form.targetName","dataSourceTypeHint":"text","left":460,"top":320,"width":200,"height":28},
+      "reasonLabel":{"type":"text","text":"Reason","left":675,"top":295,"width":150,"height":20},
+      "reason":{"type":"input","dataSource":"Form.reason","dataSourceTypeHint":"text","left":675,"top":320,"width":295,"height":28},
+      "newPasswordLabel":{"type":"text","text":"New password","left":30,"top":365,"width":150,"height":20},
+      "newPassword":{"type":"input","dataSource":"Form.newPassword","dataSourceTypeHint":"text","fontFamily":"%password","left":30,"top":390,"width":200,"height":28},
+      "confirmLabel":{"type":"text","text":"Confirm new password","left":245,"top":365,"width":200,"height":20},
+      "confirm":{"type":"input","dataSource":"Form.confirmPassword","dataSourceTypeHint":"text","fontFamily":"%password","left":245,"top":390,"width":200,"height":28},
+      "create":{"type":"button","text":"Create","left":465,"top":389,"width":105,"height":30,"method":"ObjectMethods/create.4dm","events":["onClick"]},
+      "disable":{"type":"button","text":"Disable","left":580,"top":389,"width":105,"height":30,"method":"ObjectMethods/disable.4dm","events":["onClick"]},
+      "enable":{"type":"button","text":"Enable","left":695,"top":389,"width":105,"height":30,"method":"ObjectMethods/enable.4dm","events":["onClick"]},
+      "changePassword":{"type":"button","text":"Change my password","left":810,"top":389,"width":160,"height":30,"method":"ObjectMethods/password.4dm","events":["onClick"]},
+      "heading":{"type":"text","text":"Account change history","left":30,"top":455,"width":700,"height":24,"fontSize":18,"fontWeight":"bold"},
+      "events":{"type":"listbox","listboxType":"collection","dataSource":"Form.events","selectionMode":"single","resizingMode":"legacy","rowHeight":"26px","verticalAlign":"middle","left":30,"top":490,"width":940,"height":150,"columns":[
+        {"name":"actorColumn","dataSource":"This.actor.accountName","width":180,"minWidth":120,"enterable":false,"header":{"name":"actorHeader","text":"Actor"}},
+        {"name":"targetColumn","dataSource":"This.target.accountName","width":180,"minWidth":120,"enterable":false,"header":{"name":"targetHeader","text":"Target"}},
+        {"name":"actionColumn","dataSource":"This.eventType","width":110,"minWidth":80,"enterable":false,"header":{"name":"actionHeader","text":"Action"}},
+        {"name":"reasonColumn","dataSource":"This.eventReason","width":240,"minWidth":120,"enterable":false,"header":{"name":"reasonHeader","text":"Reason"}},
+        {"name":"timeColumn","dataSource":"This.recordedAt","width":200,"minWidth":150,"enterable":false,"header":{"name":"timeHeader","text":"Recorded at"}}
+      ]},
+      "notice":{"type":"input","dataSource":"Form.notice","dataSourceTypeHint":"text","enterable":false,"borderStyle":"none","left":30,"top":665,"width":940,"height":35},
+      "refresh":{"type":"button","text":"Refresh","left":30,"top":740,"width":110,"height":28,"method":"ObjectMethods/refresh.4dm","events":["onClick"]},
+      "close":{"type":"button","text":"Close","left":860,"top":740,"width":110,"height":28,"action":"cancel"}
+    }}
+  ]
+}

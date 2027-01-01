@@ -15,6 +15,7 @@ a light background. [Dark appearance](site/public/images/season-dark-runtime.png
 [channel capacity plan](site/public/images/capacityplan-runtime.png),
 [reservoir desk](site/public/images/reservoir-runtime.png),
 [season selector](site/public/images/seasonpicker-runtime.png),
+[approver accounts](site/public/images/approverdesk-runtime.png),
 [meter desk](site/public/images/meterdesk-runtime.png) and
 [field log](site/public/images/fieldlog-runtime.png),
 [property desk](site/public/images/propertydesk-runtime.png),
@@ -33,8 +34,10 @@ captures are also available. They are not evidence of mouse-driven acceptance te
 Open `Project/Waterwise.4DProject` in 4D 21.3 LTS and create a **new data
 file**. On first launch the app seeds synthetic data only when business tables
 are empty; it never resets an existing store. Create the first local approver
-when prompted and retain the credentials: account recovery and administration
-are not implemented.
+when prompted and retain the credentials: account recovery is not implemented.
+**Accounts** lets an enabled approver create, disable or re-enable accounts and
+change their own password; each change requires a reason. Every enabled
+approver has the same account-management authority.
 
 1. Use **Change season** to select a season or register one with approver
    credentials and inclusive dates. New seasons require an approved policy
@@ -93,7 +96,7 @@ tariff approval and effective dates, supply and reservoir observations, cancella
 transitions, member and property registration and rename history, crop and
 agreement amendments and their retained histories,
 measured channel balances, channel corrections and latest-revision delivery totals,
-issued-document snapshots and reprints, report calculations, search and
+issued-document snapshots and reprints, approver changes, report calculations, search and
 preference persistence. These are
 **targeted automated tests**, not the full business acceptance suite. They
 include a reduced-inspection scenario: approve a baseline, record reduced
@@ -107,6 +110,8 @@ attempted; the approval was rejected without writing a policy. This is not a
 comprehensive concurrency test.
 An existing pre-season-schema test data file was also opened with the new
 schema and retained its reservoir readings.
+[A separate fresh-data check](docs/evidence/approver-last.json) confirms that
+the last enabled approver cannot be disabled.
 
 Sample native PDFs generated from synthetic persisted records:
 [allocation certificate](docs/evidence/sample-pdfs/allocation-certificate.pdf),
@@ -130,9 +135,12 @@ mkdir -p Data
 "$TOOL4D" --project "$PWD/Project/Waterwise.4DProject" \
   --startup-method=TEST_Run --data "$PWD/Data/Acceptance.4DD" \
   --create-data --skip-onstartup
+"$TOOL4D" --project "$PWD/Project/Waterwise.4DProject" \
+  --startup-method=TEST_ApproverLast --data "$PWD/Data/ApproverLast.4DD" \
+  --create-data --skip-onstartup
 ```
 
-Inspect `compile.json` and `test-report.json`; a zero process exit alone is
+Inspect `compile.json`, `test-report.json` and `approver-last-report.json`; a zero process exit alone is
 not proof. Repeat the test command without `--create-data` to exercise the
 same persisted records. Tests run interpreted by tool4d; compilation is
 separate. No compiled-mode execution or GUI click test is claimed.
@@ -154,7 +162,7 @@ npm run build
 
 See [domain and architecture notes](docs/domain.md). Full member and
 infrastructure maintenance, reservoir loss measurement, comprehensive analytics,
-and production security administration are not
+and production-grade identity and security controls are not
 implemented. Pump outages overlapping scheduled deliveries are rejected until
 the commitments are reviewed and cancelled; channel restrictions instead
 retain an impact snapshot. Bookings and restrictions are same-day windows.
@@ -163,6 +171,13 @@ walkthrough are limited, and full interaction, concurrency, security and
 cross-platform validation remain outstanding. Semaphores protect cooperating
 services, not direct writes that bypass them. Appearance depends on the
 platform's 4D theme support.
+
+Approver administration is local and single-role: all enabled approvers can
+create, disable and re-enable accounts. Password changes require the account's
+current password and are self-service only. There is no account recovery,
+rate limiting, separation of duties or security assessment. If all usable
+credentials are lost, the application cannot recover access. Duplicate account
+operation identifiers are rejected rather than replayed; refresh to verify state.
 
 The capacity plan includes scheduled and posted bookings across seasons, as
 the booking check does. Shared-pump flow includes other channels, while the
@@ -199,10 +214,10 @@ rate would supersede it. Tariffs cannot yet be amended or withdrawn.
 
 ## Work measurement
 
-At 2027-01-01 17:32:46 JST, elapsed wall time since this session began at
-15:49:29 was 1 hour 43 minutes 17 seconds. The local session usage log at that
-boundary recorded 81,904,902 input tokens (including 80,991,118 cache-read
-and 912,002 cache-write tokens) and 386,609 output tokens across 594 model
+At 2027-01-01 17:37:54 JST, elapsed wall time since this session began at
+15:49:29 was 1 hour 48 minutes 25 seconds. The local session usage log at that
+boundary recorded 86,476,663 input tokens (including 85,537,162 cache-read
+and 937,650 cache-write tokens) and 405,780 output tokens across 617 model
 requests. These are cumulative request tokens, not unique context; later work
 and separate image-generation usage are excluded. This is a snapshot, not a
 complete final tally.

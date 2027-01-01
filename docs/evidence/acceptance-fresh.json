@@ -340,5 +340,25 @@
 	},
 	"priorSeasonRegistrationObserved": false,
 	"priorSeasonRegistrationRetained": true,
-	"allPassed": true
+	"allPassed": true,
+	"approverManagement": {
+		"unauthorizedRejected": true,
+		"shortPasswordRejected": true,
+		"created": true,
+		"duplicateOperationRejected": true,
+		"disabled": true,
+		"disabledStateVisible": true,
+		"disabledActorRejected": true,
+		"reenabled": true,
+		"otherPasswordChangeRejected": true,
+		"samePasswordRejected": true,
+		"passwordChanged": true,
+		"oldPasswordRejected": true,
+		"newPasswordAccepted": true,
+		"targetEnabled": true,
+		"auditCount": true,
+		"allPassed": true
+	},
+	"priorApproverEventObserved": false,
+	"priorApproverEventRetained": true
 }
