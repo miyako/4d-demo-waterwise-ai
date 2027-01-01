@@ -1,0 +1,22 @@
+{
+  "$4d": {"version":"1","kind":"form"},
+  "windowSizingX":"fixed","windowSizingY":"fixed","windowMinWidth":520,"windowMinHeight":320,
+  "windowTitle":"Waterwise - initial approver","destination":"detailScreen",
+  "method":"method.4dm","events":["onLoad"],
+  "pages":[
+    {"objects":{}},
+    {"objects":{
+      "title":{"type":"text","text":"Set up an allocation approver","left":25,"top":24,"width":470,"height":30,"fontSize":20,"fontWeight":"bold"},
+      "intro":{"type":"text","text":"Optional for this prototype. Keep these credentials private.","left":25,"top":62,"width":470,"height":22},
+      "nameLabel":{"type":"text","text":"Account name","left":25,"top":106,"width":140,"height":22},
+      "account":{"type":"input","dataSource":"Form.accountName","dataSourceTypeHint":"text","left":180,"top":102,"width":280,"height":26},
+      "passwordLabel":{"type":"text","text":"Password","left":25,"top":149,"width":140,"height":22},
+      "password":{"type":"input","dataSource":"Form.password","dataSourceTypeHint":"text","fontFamily":"%password","fontSize":13,"left":180,"top":145,"width":280,"height":26},
+      "confirmLabel":{"type":"text","text":"Confirm password","left":25,"top":192,"width":140,"height":22},
+      "confirm":{"type":"input","dataSource":"Form.confirmPassword","dataSourceTypeHint":"text","fontFamily":"%password","fontSize":13,"left":180,"top":188,"width":280,"height":26},
+      "hint":{"type":"text","text":"Use 12 to 72 characters. Setup is allowed only once.","left":25,"top":233,"width":460,"height":22},
+      "create":{"type":"button","text":"Create approver","left":25,"top":275,"width":155,"height":28,"method":"ObjectMethods/create.4dm","events":["onClick"]},
+      "skip":{"type":"button","text":"Continue read-only","left":295,"top":275,"width":165,"height":28,"action":"cancel"}
+    }}
+  ]
+}

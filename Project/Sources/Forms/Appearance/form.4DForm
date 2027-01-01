@@ -1,0 +1,18 @@
+{
+  "$4d":{"version":"1","kind":"form"},
+  "windowSizingX":"fixed","windowSizingY":"fixed","windowMinWidth":620,"windowMinHeight":300,
+  "windowTitle":"Waterwise - appearance","destination":"detailScreen",
+  "method":"method.4dm","events":["onLoad"],
+  "pages":[
+    {"objects":{}},
+    {"objects":{
+      "brand":{"type":"text","text":"WATERWISE   /   PREFERENCES","left":30,"top":25,"width":500,"height":22,"fontSize":12,"fontWeight":"bold"},
+      "title":{"type":"text","text":"Choose your appearance","left":30,"top":62,"width":560,"height":38,"fontSize":24,"fontWeight":"bold"},
+      "light":{"type":"button","text":"Light","left":30,"top":130,"width":150,"height":32,"method":"ObjectMethods/light.4dm","events":["onClick"]},
+      "dark":{"type":"button","text":"Dark","left":195,"top":130,"width":150,"height":32,"method":"ObjectMethods/dark.4dm","events":["onClick"]},
+      "system":{"type":"button","text":"System","left":360,"top":130,"width":150,"height":32,"method":"ObjectMethods/system.4dm","events":["onClick"]},
+      "status":{"type":"input","dataSource":"Form.status","dataSourceTypeHint":"text","enterable":false,"borderStyle":"none","left":30,"top":195,"width":560,"height":24},
+      "close":{"type":"button","text":"Close","left":480,"top":248,"width":110,"height":28,"action":"cancel"}
+    }}
+  ]
+}

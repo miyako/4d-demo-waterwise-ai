@@ -1,0 +1,25 @@
+{
+  "$4d":{"version":"1","kind":"form"},
+  "windowSizingX":"fixed","windowSizingY":"fixed","windowMinWidth":950,"windowMinHeight":650,
+  "windowTitle":"Waterwise - policy history","destination":"detailScreen",
+  "method":"method.4dm","events":["onLoad"],
+  "pages":[
+    {"objects":{}},
+    {"objects":{
+      "brand":{"type":"text","text":"WATERWISE   /   ALLOCATION HISTORY","left":30,"top":25,"width":750,"height":22,"fontSize":12,"fontWeight":"bold"},
+      "title":{"type":"text","text":"Approved policy history","left":30,"top":62,"width":750,"height":38,"fontSize":28,"fontWeight":"bold"},
+      "intro":{"type":"text","text":"Each approval retains its supply basis and member allocation snapshots.","left":30,"top":112,"width":850,"height":22,"fontSize":13},
+      "policies":{"type":"listbox","listboxType":"collection","dataSource":"Form.policies","currentItemSource":"Form.selectedPolicy","selectionMode":"single","resizingMode":"legacy","rowHeight":"28px","verticalAlign":"middle","left":30,"top":155,"width":890,"height":180,"columns":[
+        {"name":"revisionColumn","dataSource":"This.revision","width":100,"minWidth":70,"enterable":false,"header":{"name":"revisionHeader","text":"Revision"}},
+        {"name":"policyColumn","dataSource":"This.policyName","width":160,"minWidth":100,"enterable":false,"header":{"name":"policyHeader","text":"Policy"}},
+        {"name":"sourceColumn","dataSource":"This.sourceKL","width":140,"minWidth":100,"enterable":false,"header":{"name":"sourceHeader","text":"Source kL"}},
+        {"name":"reserveColumn","dataSource":"This.reserveKL","width":140,"minWidth":100,"enterable":false,"header":{"name":"reserveHeader","text":"Reserve kL"}},
+        {"name":"approvedColumn","dataSource":"This.approvedAt","width":280,"minWidth":200,"enterable":false,"header":{"name":"approvedHeader","text":"Approved at"}}
+      ]},
+      "show":{"type":"button","text":"Show allocations","left":30,"top":350,"width":180,"height":28,"method":"ObjectMethods/show.4dm","events":["onClick"]},
+      "lines":{"type":"input","dataSource":"Form.lines","dataSourceTypeHint":"text","enterable":false,"multiLine":true,"borderStyle":"none","left":30,"top":395,"width":890,"height":160},
+      "notice":{"type":"input","dataSource":"Form.notice","dataSourceTypeHint":"text","enterable":false,"borderStyle":"none","left":30,"top":568,"width":890,"height":24},
+      "close":{"type":"button","text":"Close","left":810,"top":605,"width":110,"height":28,"action":"cancel"}
+    }}
+  ]
+}

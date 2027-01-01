@@ -1,0 +1,24 @@
+{
+  "$4d":{"version":"1","kind":"form"},
+  "windowSizingX":"fixed","windowSizingY":"fixed","windowMinWidth":820,"windowMinHeight":650,
+  "windowTitle":"Waterwise - walkthrough","destination":"detailScreen",
+  "pages":[
+    {"objects":{}},
+    {"objects":{
+      "brand":{"type":"text","text":"WATERWISE   /   GUIDED DEMONSTRATION","left":30,"top":25,"width":700,"height":22,"fontSize":12,"fontWeight":"bold"},
+      "title":{"type":"text","text":"From inspection to allocation","left":30,"top":62,"width":720,"height":38,"fontSize":27,"fontWeight":"bold"},
+      "intro":{"type":"text","text":"Use a fresh demonstration data file. This guide changes data only when you perform an action.","left":30,"top":113,"width":750,"height":22,"fontSize":13},
+      "step1":{"type":"text","text":"01   Establish the baseline","left":30,"top":160,"width":600,"height":24,"fontSize":17,"fontWeight":"bold"},
+      "detail1":{"type":"text","text":"On the season screen enter 1000 ML source and 100 ML reserve. Preview proportional, then approve with the approver created on first launch.","left":30,"top":190,"width":740,"height":45,"fontSize":13},
+      "step2":{"type":"text","text":"02   Record a reduced supply","left":30,"top":245,"width":600,"height":24,"fontSize":17,"fontWeight":"bold"},
+      "detail2":{"type":"text","text":"Open Supply ledger; record 700000 kL for the reservoir inspection. Select it and choose Use in scenario. Keep the 100 ML reserve.","left":30,"top":275,"width":740,"height":45,"fontSize":13},
+      "step3":{"type":"text","text":"03   Compare and approve","left":30,"top":330,"width":600,"height":24,"fontSize":17,"fontWeight":"bold"},
+      "detail3":{"type":"text","text":"Preview proportional and priority scenarios. Each distributes 600 ML. Approve one, then open Policy history to inspect both retained versions.","left":30,"top":360,"width":740,"height":45,"fontSize":13},
+      "step4":{"type":"text","text":"04   Book, measure and review","left":30,"top":415,"width":600,"height":24,"fontSize":17,"fontWeight":"bold"},
+      "detail4":{"type":"text","text":"In Delivery schedule book DP-101 from minute 600 to 660 at 800 kL/hour for 800 kL. Select it and open the meter desk to post 10000 to 10800 kL. A correction needs an approver and a reason.","left":30,"top":445,"width":740,"height":60,"fontSize":13},
+      "step5":{"type":"text","text":"05   Inspect impacts and documents","left":30,"top":515,"width":600,"height":24,"fontSize":17,"fontWeight":"bold"},
+      "detail5":{"type":"text","text":"Record a restriction against another scheduled delivery; review its impact without deleting it. Search members and export the allocation certificate, account and season reconciliation PDFs.","left":30,"top":545,"width":740,"height":50,"fontSize":13},
+      "close":{"type":"button","text":"Close","left":660,"top":605,"width":110,"height":28,"action":"cancel"}
+    }}
+  ]
+}

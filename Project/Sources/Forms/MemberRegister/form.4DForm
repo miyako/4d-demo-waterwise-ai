@@ -1,0 +1,35 @@
+{
+  "$4d":{"version":"1","kind":"form"},
+  "windowSizingX":"fixed","windowSizingY":"fixed","windowMinWidth":1020,"windowMinHeight":650,
+  "windowTitle":"Waterwise - member register","destination":"detailScreen",
+  "method":"method.4dm","events":["onLoad"],
+  "pages":[
+    {"objects":{}},
+    {"objects":{
+      "brand":{"type":"text","text":"WATERWISE   /   MEMBER SERVICES","left":30,"top":25,"width":750,"height":22,"fontSize":12,"fontWeight":"bold"},
+      "title":{"type":"text","text":"Members & water accounts","left":30,"top":62,"width":750,"height":38,"fontSize":28,"fontWeight":"bold"},
+      "intro":{"type":"text","text":"Search the persisted member register by name or code, then inspect an allocation.","left":30,"top":112,"width":900,"height":22,"fontSize":13},
+      "searchLabel":{"type":"text","text":"Name or code","left":30,"top":160,"width":130,"height":20},
+      "search":{"type":"input","dataSource":"Form.search","dataSourceTypeHint":"text","left":160,"top":155,"width":350,"height":26},
+      "searchButton":{"type":"button","text":"Search","left":525,"top":154,"width":120,"height":28,"method":"ObjectMethods/search.4dm","events":["onClick"]},
+      "members":{"type":"listbox","listboxType":"collection","dataSource":"Form.members","currentItemSource":"Form.selectedMember","selectionMode":"single","resizingMode":"legacy","rowHeight":"28px","verticalAlign":"middle","left":30,"top":210,"width":945,"height":240,"columns":[
+        {"name":"codeColumn","dataSource":"This.memberCode","width":150,"minWidth":100,"enterable":false,"header":{"name":"codeHeader","text":"Member code"}},
+        {"name":"nameColumn","dataSource":"This.memberName","width":420,"minWidth":200,"enterable":false,"header":{"name":"nameHeader","text":"Member"}},
+        {"name":"entitlementColumn","dataSource":"This.entitlementML","width":180,"minWidth":130,"enterable":false,"header":{"name":"entitlementHeader","text":"Entitlement ML"}},
+        {"name":"priorityColumn","dataSource":"This.priorityRank","width":130,"minWidth":100,"enterable":false,"header":{"name":"priorityHeader","text":"Priority"}}
+      ]},
+      "inspect":{"type":"button","text":"Inspect","left":30,"top":467,"width":120,"height":28,"method":"ObjectMethods/inspect.4dm","events":["onClick"]},
+      "rights":{"type":"button","text":"Change entitlement","left":720,"top":540,"width":190,"height":28,"method":"ObjectMethods/rights.4dm","events":["onClick"]},
+      "history":{"type":"button","text":"Issued documents","left":165,"top":467,"width":160,"height":28,"method":"ObjectMethods/history.4dm","events":["onClick"]},
+      "detail":{"type":"input","dataSource":"Form.detail","dataSourceTypeHint":"text","enterable":false,"borderStyle":"none","left":340,"top":471,"width":635,"height":45},
+      "certificate":{"type":"button","text":"Issue allocation certificate","left":30,"top":540,"width":220,"height":28,"method":"ObjectMethods/certificate.4dm","events":["onClick"]},
+      "statement":{"type":"button","text":"Issue member account","left":260,"top":540,"width":200,"height":28,"method":"ObjectMethods/statement.4dm","events":["onClick"]},
+      "reconciliation":{"type":"button","text":"Season reconciliation PDF","left":470,"top":540,"width":230,"height":28,"method":"ObjectMethods/reconciliation.4dm","events":["onClick"]},
+      "status":{"type":"input","dataSource":"Form.status","dataSourceTypeHint":"text","enterable":false,"borderStyle":"none","left":30,"top":590,"width":405,"height":36},
+      "newMember":{"type":"button","text":"New member","left":450,"top":590,"width":135,"height":28,"method":"ObjectMethods/newMember.4dm","events":["onClick"]},
+      "renameMember":{"type":"button","text":"Rename member","left":600,"top":590,"width":145,"height":28,"method":"ObjectMethods/renameMember.4dm","events":["onClick"]},
+      "properties":{"type":"button","text":"Properties","left":755,"top":590,"width":100,"height":28,"method":"ObjectMethods/properties.4dm","events":["onClick"]},
+      "close":{"type":"button","text":"Close","left":865,"top":590,"width":110,"height":28,"action":"cancel"}
+    }}
+  ]
+}

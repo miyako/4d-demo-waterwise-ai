@@ -1,0 +1,41 @@
+{
+  "$4d":{"version":"1","kind":"form"},
+  "windowSizingX":"fixed","windowSizingY":"fixed","windowMinWidth":1020,"windowMinHeight":740,
+  "windowTitle":"Waterwise - channel capacity plan","destination":"detailScreen",
+  "method":"method.4dm","events":["onLoad"],
+  "pages":[
+    {"objects":{}},
+    {"objects":{
+      "brand":{"type":"text","text":"WATERWISE   /   NETWORK OPERATIONS","left":30,"top":25,"width":940,"height":22,"fontSize":12,"fontWeight":"bold"},
+      "title":{"type":"text","text":"Channel capacity plan","left":30,"top":62,"width":940,"height":38,"fontSize":27,"fontWeight":"bold"},
+      "intro":{"type":"text","text":"Intervals change at booking, restriction and shared-pump outage boundaries. End minutes are exclusive.","left":30,"top":110,"width":940,"height":22,"fontSize":12},
+      "channelLabel":{"type":"text","text":"Channel","left":30,"top":160,"width":90,"height":22},
+      "channel":{"type":"input","dataSource":"Form.channelCode","dataSourceTypeHint":"text","left":120,"top":155,"width":130,"height":28},
+      "dateLabel":{"type":"text","text":"Date","left":280,"top":160,"width":60,"height":22},
+      "date":{"type":"input","dataSource":"Form.serviceDate","dataSourceTypeHint":"date","left":340,"top":155,"width":150,"height":28},
+      "calculate":{"type":"button","text":"Calculate","left":510,"top":154,"width":150,"height":30,"method":"ObjectMethods/calculate.4dm","events":["onClick"]},
+      "pump":{"type":"input","dataSource":"Form.pumpLabel","dataSourceTypeHint":"text","enterable":false,"borderStyle":"none","left":690,"top":160,"width":280,"height":22},
+      "rows":{"type":"listbox","listboxType":"collection","dataSource":"Form.rows","selectionMode":"single","resizingMode":"legacy","rowHeight":"26px","verticalAlign":"middle","left":30,"top":215,"width":940,"height":210,"columns":[
+        {"name":"startColumn","dataSource":"This.startMinute","width":85,"minWidth":65,"enterable":false,"header":{"name":"startHeader","text":"Start"}},
+        {"name":"endColumn","dataSource":"This.endMinute","width":85,"minWidth":65,"enterable":false,"header":{"name":"endHeader","text":"End"}},
+        {"name":"channelFlowColumn","dataSource":"This.channelFlow","width":120,"minWidth":90,"enterable":false,"header":{"name":"channelFlowHeader","text":"Channel kL/h"}},
+        {"name":"channelLimitColumn","dataSource":"This.channelLimit","width":120,"minWidth":90,"enterable":false,"header":{"name":"channelLimitHeader","text":"Channel limit"}},
+        {"name":"pumpFlowColumn","dataSource":"This.pumpFlowText","width":120,"minWidth":90,"enterable":false,"header":{"name":"pumpFlowHeader","text":"Pump kL/h"}},
+        {"name":"pumpLimitColumn","dataSource":"This.pumpLimitText","width":110,"minWidth":90,"enterable":false,"header":{"name":"pumpLimitHeader","text":"Pump limit"}},
+        {"name":"additionalColumn","dataSource":"This.additionalFlow","width":130,"minWidth":100,"enterable":false,"header":{"name":"additionalHeader","text":"Additional kL/h"}},
+        {"name":"statusColumn","dataSource":"This.status","width":150,"minWidth":110,"enterable":false,"header":{"name":"statusHeader","text":"Status"}}
+      ]},
+      "heading":{"type":"text","text":"Channel bookings","left":30,"top":450,"width":500,"height":24,"fontSize":18,"fontWeight":"bold"},
+      "bookings":{"type":"listbox","listboxType":"collection","dataSource":"Form.bookings","selectionMode":"single","resizingMode":"legacy","rowHeight":"26px","verticalAlign":"middle","left":30,"top":485,"width":940,"height":130,"columns":[
+        {"name":"pointColumn","dataSource":"This.pointCode","width":150,"minWidth":100,"enterable":false,"header":{"name":"pointHeader","text":"Point"}},
+        {"name":"memberColumn","dataSource":"This.memberName","width":220,"minWidth":150,"enterable":false,"header":{"name":"memberHeader","text":"Member"}},
+        {"name":"bookingStartColumn","dataSource":"This.startMinute","width":100,"minWidth":80,"enterable":false,"header":{"name":"bookingStartHeader","text":"Start"}},
+        {"name":"bookingEndColumn","dataSource":"This.endMinute","width":100,"minWidth":80,"enterable":false,"header":{"name":"bookingEndHeader","text":"End"}},
+        {"name":"bookingFlowColumn","dataSource":"This.flowKLHour","width":130,"minWidth":100,"enterable":false,"header":{"name":"bookingFlowHeader","text":"kL/hour"}},
+        {"name":"bookingStateColumn","dataSource":"This.bookingState","width":180,"minWidth":120,"enterable":false,"header":{"name":"bookingStateHeader","text":"State"}}
+      ]},
+      "notice":{"type":"input","dataSource":"Form.notice","dataSourceTypeHint":"text","enterable":false,"borderStyle":"none","left":30,"top":640,"width":940,"height":24},
+      "close":{"type":"button","text":"Close","left":860,"top":690,"width":110,"height":28,"action":"cancel"}
+    }}
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "$4d":{"version":"1","kind":"form"},
+  "windowSizingX":"fixed","windowSizingY":"fixed","windowMinWidth":620,"windowMinHeight":320,
+  "windowTitle":"Waterwise - rename property","destination":"detailScreen",
+  "method":"method.4dm","events":["onLoad"],
+  "pages":[
+    {"objects":{}},
+    {"objects":{
+      "brand":{"type":"text","text":"WATERWISE   /   MEMBER SERVICES","left":30,"top":25,"width":550,"height":22,"fontSize":12,"fontWeight":"bold"},
+      "title":{"type":"text","text":"Rename property","left":30,"top":62,"width":550,"height":38,"fontSize":27,"fontWeight":"bold"},
+      "current":{"type":"input","dataSource":"Form.currentLabel","dataSourceTypeHint":"text","enterable":false,"borderStyle":"none","left":30,"top":115,"width":550,"height":24},
+      "label":{"type":"text","text":"New name","left":30,"top":165,"width":110,"height":22},
+      "name":{"type":"input","dataSource":"Form.newName","dataSourceTypeHint":"text","left":140,"top":160,"width":440,"height":28},
+      "notice":{"type":"text","text":"The previous name is retained in property change history.","left":30,"top":215,"width":550,"height":22,"fontSize":12},
+      "save":{"type":"button","text":"Save name","left":30,"top":270,"width":140,"height":28,"method":"ObjectMethods/save.4dm","events":["onClick"]},
+      "close":{"type":"button","text":"Cancel","left":470,"top":270,"width":110,"height":28,"action":"cancel"}
+    }}
+  ]
+}

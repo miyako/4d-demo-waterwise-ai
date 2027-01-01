@@ -1,0 +1,18 @@
+{
+  "$4d":{"version":"1","kind":"form"},
+  "windowSizingX":"fixed","windowSizingY":"fixed","windowMinWidth":620,"windowMinHeight":320,
+  "windowTitle":"Waterwise - cancel delivery","destination":"detailScreen",
+  "method":"method.4dm","events":["onLoad"],
+  "pages":[
+    {"objects":{}},
+    {"objects":{
+      "brand":{"type":"text","text":"WATERWISE   /   OPERATIONS","left":30,"top":25,"width":500,"height":22,"fontSize":12,"fontWeight":"bold"},
+      "title":{"type":"text","text":"Cancel a delivery","left":30,"top":62,"width":560,"height":38,"fontSize":24,"fontWeight":"bold"},
+      "info":{"type":"input","dataSource":"Form.info","dataSourceTypeHint":"text","enterable":false,"borderStyle":"none","left":30,"top":120,"width":560,"height":45},
+      "reasonLabel":{"type":"text","text":"Reason","left":30,"top":185,"width":100,"height":22},
+      "reason":{"type":"input","dataSource":"Form.reason","dataSourceTypeHint":"text","left":140,"top":180,"width":450,"height":28},
+      "confirm":{"type":"button","text":"Confirm cancellation","left":30,"top":260,"width":200,"height":28,"method":"ObjectMethods/confirm.4dm","events":["onClick"]},
+      "close":{"type":"button","text":"Keep booking","left":450,"top":260,"width":140,"height":28,"action":"cancel"}
+    }}
+  ]
+}

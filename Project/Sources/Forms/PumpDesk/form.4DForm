@@ -1,0 +1,35 @@
+{
+  "$4d":{"version":"1","kind":"form"},
+  "windowSizingX":"fixed","windowSizingY":"fixed","windowMinWidth":950,"windowMinHeight":620,
+  "windowTitle":"Waterwise - pump availability","destination":"detailScreen",
+  "method":"method.4dm","events":["onLoad"],
+  "pages":[
+    {"objects":{}},
+    {"objects":{
+      "brand":{"type":"text","text":"WATERWISE   /   INFRASTRUCTURE","left":30,"top":25,"width":750,"height":22,"fontSize":12,"fontWeight":"bold"},
+      "title":{"type":"text","text":"Pump availability","left":30,"top":62,"width":750,"height":38,"fontSize":28,"fontWeight":"bold"},
+      "intro":{"type":"text","text":"Outages block new bookings. Existing scheduled deliveries must be reviewed separately.","left":30,"top":112,"width":850,"height":22,"fontSize":13},
+      "pumpLabel":{"type":"text","text":"Pump","left":30,"top":157,"width":100,"height":20},
+      "pump":{"type":"input","dataSource":"Form.pumpCode","dataSourceTypeHint":"text","left":30,"top":180,"width":110,"height":26},
+      "dateLabel":{"type":"text","text":"Date","left":155,"top":157,"width":100,"height":20},
+      "date":{"type":"input","dataSource":"Form.serviceDate","dataSourceTypeHint":"date","left":155,"top":180,"width":130,"height":26},
+      "startLabel":{"type":"text","text":"Start minute","left":300,"top":157,"width":100,"height":20},
+      "start":{"type":"input","dataSource":"Form.startMinute","dataSourceTypeHint":"number","left":300,"top":180,"width":100,"height":26},
+      "endLabel":{"type":"text","text":"End minute","left":415,"top":157,"width":100,"height":20},
+      "end":{"type":"input","dataSource":"Form.endMinute","dataSourceTypeHint":"number","left":415,"top":180,"width":100,"height":26},
+      "reasonLabel":{"type":"text","text":"Reason","left":530,"top":157,"width":100,"height":20},
+      "reason":{"type":"input","dataSource":"Form.reason","dataSourceTypeHint":"text","left":530,"top":180,"width":220,"height":26},
+      "record":{"type":"button","text":"Record outage","left":765,"top":179,"width":155,"height":28,"method":"ObjectMethods/record.4dm","events":["onClick"]},
+      "outages":{"type":"listbox","listboxType":"collection","dataSource":"Form.outages","selectionMode":"single","resizingMode":"legacy","rowHeight":"28px","verticalAlign":"middle","left":30,"top":250,"width":890,"height":230,"columns":[
+        {"name":"pumpColumn","dataSource":"This.pump.pumpCode","width":120,"minWidth":90,"enterable":false,"header":{"name":"pumpHeader","text":"Pump"}},
+        {"name":"dateColumn","dataSource":"This.serviceDate","width":150,"minWidth":100,"enterable":false,"header":{"name":"dateHeader","text":"Date"}},
+        {"name":"startColumn","dataSource":"This.startMinute","width":110,"minWidth":80,"enterable":false,"header":{"name":"startHeader","text":"Start"}},
+        {"name":"endColumn","dataSource":"This.endMinute","width":110,"minWidth":80,"enterable":false,"header":{"name":"endHeader","text":"End"}},
+        {"name":"reasonColumn","dataSource":"This.outageReason","width":350,"minWidth":150,"enterable":false,"header":{"name":"reasonHeader","text":"Reason"}}
+      ]},
+      "status":{"type":"input","dataSource":"Form.status","dataSourceTypeHint":"text","enterable":false,"borderStyle":"none","left":30,"top":505,"width":890,"height":24},
+      "new":{"type":"button","text":"New outage","left":30,"top":560,"width":150,"height":28,"method":"ObjectMethods/newOutage.4dm","events":["onClick"]},
+      "close":{"type":"button","text":"Close","left":810,"top":560,"width":110,"height":28,"action":"cancel"}
+    }}
+  ]
+}

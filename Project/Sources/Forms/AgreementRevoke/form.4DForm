@@ -1,0 +1,30 @@
+{
+  "$4d":{"version":"1","kind":"form"},
+  "windowSizingX":"fixed","windowSizingY":"fixed","windowMinWidth":800,"windowMinHeight":555,
+  "windowTitle":"Waterwise - agreement revocation","destination":"detailScreen",
+  "method":"method.4dm","events":["onLoad"],
+  "pages":[
+    {"objects":{}},
+    {"objects":{
+      "brand":{"type":"text","text":"WATERWISE   /   MEMBER SERVICES","left":30,"top":25,"width":740,"height":22,"fontSize":12,"fontWeight":"bold"},
+      "title":{"type":"text","text":"Agreement revocation","left":30,"top":62,"width":740,"height":38,"fontSize":27,"fontWeight":"bold"},
+      "context":{"type":"input","dataSource":"Form.context","dataSourceTypeHint":"text","enterable":false,"borderStyle":"none","left":30,"top":112,"width":740,"height":24},
+      "effectiveLabel":{"type":"text","text":"Effective from","left":30,"top":160,"width":125,"height":22},
+      "effective":{"type":"input","dataSource":"Form.effectiveOn","dataSourceTypeHint":"date","left":165,"top":155,"width":150,"height":28},
+      "operatorLabel":{"type":"text","text":"Operator","left":30,"top":205,"width":125,"height":22},
+      "operator":{"type":"input","dataSource":"Form.operatorName","dataSourceTypeHint":"text","left":165,"top":200,"width":350,"height":28},
+      "reasonLabel":{"type":"text","text":"Reason","left":30,"top":250,"width":125,"height":22},
+      "reason":{"type":"input","dataSource":"Form.revocationReason","dataSourceTypeHint":"text","left":165,"top":245,"width":570,"height":28},
+      "save":{"type":"button","text":"Record revocation","left":575,"top":294,"width":160,"height":30,"method":"ObjectMethods/save.4dm","events":["onClick"]},
+      "historyHeading":{"type":"text","text":"Recorded revocation","left":30,"top":345,"width":650,"height":24,"fontSize":18,"fontWeight":"bold"},
+      "history":{"type":"listbox","listboxType":"collection","dataSource":"Form.history","selectionMode":"single","resizingMode":"legacy","rowHeight":"28px","verticalAlign":"middle","left":30,"top":380,"width":705,"height":65,"columns":[
+        {"name":"effectiveColumn","dataSource":"This.effectiveOn","width":125,"minWidth":100,"enterable":false,"header":{"name":"effectiveHeader","text":"Effective from"}},
+        {"name":"operatorColumn","dataSource":"This.operatorName","width":145,"minWidth":100,"enterable":false,"header":{"name":"operatorHeader","text":"Operator"}},
+        {"name":"reasonColumn","dataSource":"This.revocationReason","width":225,"minWidth":120,"enterable":false,"header":{"name":"reasonHeader","text":"Reason"}},
+        {"name":"timeColumn","dataSource":"This.recordedAt","width":190,"minWidth":150,"enterable":false,"header":{"name":"timeHeader","text":"Recorded at"}}
+      ]},
+      "notice":{"type":"text","text":"Coverage ends before this date. Revocation is permanent; operator names are self-reported.","left":30,"top":465,"width":710,"height":30,"fontSize":12},
+      "close":{"type":"button","text":"Close","left":625,"top":510,"width":110,"height":28,"action":"cancel"}
+    }}
+  ]
+}

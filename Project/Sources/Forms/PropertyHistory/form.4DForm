@@ -1,0 +1,20 @@
+{
+  "$4d":{"version":"1","kind":"form"},
+  "windowSizingX":"fixed","windowSizingY":"fixed","windowMinWidth":850,"windowMinHeight":440,
+  "windowTitle":"Waterwise - property name history","destination":"detailScreen",
+  "method":"method.4dm","events":["onLoad"],
+  "pages":[
+    {"objects":{}},
+    {"objects":{
+      "brand":{"type":"text","text":"WATERWISE   /   MEMBER SERVICES","left":30,"top":25,"width":780,"height":22,"fontSize":12,"fontWeight":"bold"},
+      "title":{"type":"text","text":"Property name history","left":30,"top":62,"width":780,"height":38,"fontSize":27,"fontWeight":"bold"},
+      "property":{"type":"input","dataSource":"Form.propertyLabel","dataSourceTypeHint":"text","enterable":false,"borderStyle":"none","left":30,"top":112,"width":780,"height":24},
+      "changes":{"type":"listbox","listboxType":"collection","dataSource":"Form.changes","selectionMode":"single","resizingMode":"legacy","rowHeight":"28px","verticalAlign":"middle","left":30,"top":155,"width":780,"height":200,"columns":[
+        {"name":"oldColumn","dataSource":"This.previousName","width":260,"minWidth":150,"enterable":false,"header":{"name":"oldHeader","text":"Previous name"}},
+        {"name":"newColumn","dataSource":"This.newName","width":260,"minWidth":150,"enterable":false,"header":{"name":"newHeader","text":"New name"}},
+        {"name":"timeColumn","dataSource":"This.changedAt","width":245,"minWidth":150,"enterable":false,"header":{"name":"timeHeader","text":"Recorded at"}}
+      ]},
+      "close":{"type":"button","text":"Close","left":700,"top":390,"width":110,"height":28,"action":"cancel"}
+    }}
+  ]
+}

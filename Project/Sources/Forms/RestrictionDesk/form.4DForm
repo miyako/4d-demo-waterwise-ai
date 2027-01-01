@@ -1,0 +1,45 @@
+{
+  "$4d":{"version":"1","kind":"form"},
+  "windowSizingX":"fixed","windowSizingY":"fixed","windowMinWidth":1020,"windowMinHeight":700,
+  "windowTitle":"Waterwise - restrictions","destination":"detailScreen",
+  "method":"method.4dm","events":["onLoad"],
+  "pages":[
+    {"objects":{}},
+    {"objects":{
+      "brand":{"type":"text","text":"WATERWISE   /   OPERATIONS","left":30,"top":25,"width":750,"height":22,"fontSize":12,"fontWeight":"bold"},
+      "title":{"type":"text","text":"Channel restrictions","left":30,"top":62,"width":700,"height":38,"fontSize":28,"fontWeight":"bold"},
+      "intro":{"type":"text","text":"Record reduced capacity and review commitments. Minutes are measured from midnight.","left":30,"top":112,"width":900,"height":22,"fontSize":13},
+      "channelLabel":{"type":"text","text":"Channel","left":30,"top":153,"width":120,"height":20},
+      "channel":{"type":"input","dataSource":"Form.channelCode","dataSourceTypeHint":"text","left":30,"top":176,"width":110,"height":26},
+      "dateLabel":{"type":"text","text":"Date","left":155,"top":153,"width":100,"height":20},
+      "date":{"type":"input","dataSource":"Form.serviceDate","dataSourceTypeHint":"date","left":155,"top":176,"width":130,"height":26},
+      "startLabel":{"type":"text","text":"Start minute","left":300,"top":153,"width":100,"height":20},
+      "start":{"type":"input","dataSource":"Form.startMinute","dataSourceTypeHint":"number","left":300,"top":176,"width":100,"height":26},
+      "endLabel":{"type":"text","text":"End minute","left":415,"top":153,"width":100,"height":20},
+      "end":{"type":"input","dataSource":"Form.endMinute","dataSourceTypeHint":"number","left":415,"top":176,"width":100,"height":26},
+      "capacityLabel":{"type":"text","text":"Limit kL/hour","left":530,"top":153,"width":115,"height":20},
+      "capacity":{"type":"input","dataSource":"Form.capacityKLHour","dataSourceTypeHint":"number","left":530,"top":176,"width":115,"height":26},
+      "reasonLabel":{"type":"text","text":"Reason","left":660,"top":153,"width":100,"height":20},
+      "reason":{"type":"input","dataSource":"Form.restrictionReason","dataSourceTypeHint":"text","left":660,"top":176,"width":315,"height":26},
+      "accountLabel":{"type":"text","text":"Approver","left":30,"top":224,"width":100,"height":20},
+      "account":{"type":"input","dataSource":"Form.accountName","dataSourceTypeHint":"text","left":130,"top":219,"width":160,"height":26},
+      "passwordLabel":{"type":"text","text":"Password","left":310,"top":224,"width":100,"height":20},
+      "password":{"type":"input","dataSource":"Form.password","dataSourceTypeHint":"text","fontFamily":"%password","left":410,"top":219,"width":160,"height":26},
+      "apply":{"type":"button","text":"Approve restriction","left":590,"top":218,"width":185,"height":28,"method":"ObjectMethods/apply.4dm","events":["onClick"]},
+      "new":{"type":"button","text":"New restriction","left":790,"top":218,"width":185,"height":28,"method":"ObjectMethods/newRestriction.4dm","events":["onClick"]},
+      "heading":{"type":"text","text":"Recorded restrictions","left":30,"top":279,"width":650,"height":26,"fontSize":18,"fontWeight":"bold"},
+      "restrictions":{"type":"listbox","listboxType":"collection","dataSource":"Form.restrictions","currentItemSource":"Form.selectedRestriction","selectionMode":"single","resizingMode":"legacy","rowHeight":"28px","verticalAlign":"middle","left":30,"top":315,"width":945,"height":205,"columns":[
+        {"name":"dateColumn","dataSource":"This.serviceDate","width":130,"minWidth":100,"enterable":false,"header":{"name":"dateHeader","text":"Date"}},
+        {"name":"channelColumn","dataSource":"This.channel.channelCode","width":110,"minWidth":90,"enterable":false,"header":{"name":"channelHeader","text":"Channel"}},
+        {"name":"startColumn","dataSource":"This.startMinute","width":85,"minWidth":70,"enterable":false,"header":{"name":"startHeader","text":"Start"}},
+        {"name":"endColumn","dataSource":"This.endMinute","width":85,"minWidth":70,"enterable":false,"header":{"name":"endHeader","text":"End"}},
+        {"name":"capacityColumn","dataSource":"This.capacityKLHour","width":140,"minWidth":100,"enterable":false,"header":{"name":"capacityHeader","text":"Limit kL/hour"}},
+        {"name":"reasonColumn","dataSource":"This.restrictionReason","width":330,"minWidth":150,"enterable":false,"header":{"name":"reasonHeader","text":"Reason"}}
+      ]},
+      "showImpact":{"type":"button","text":"Show impact","left":30,"top":535,"width":150,"height":28,"method":"ObjectMethods/impact.4dm","events":["onClick"]},
+      "impact":{"type":"input","dataSource":"Form.impact","dataSourceTypeHint":"text","enterable":false,"borderStyle":"none","left":195,"top":538,"width":780,"height":42},
+      "status":{"type":"input","dataSource":"Form.status","dataSourceTypeHint":"text","enterable":false,"borderStyle":"none","left":30,"top":600,"width":945,"height":24},
+      "close":{"type":"button","text":"Close","left":865,"top":650,"width":110,"height":28,"action":"cancel"}
+    }}
+  ]
+}

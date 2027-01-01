@@ -1,0 +1,23 @@
+{
+  "$4d":{"version":"1","kind":"form"},
+  "windowSizingX":"fixed","windowSizingY":"fixed","windowMinWidth":850,"windowMinHeight":500,
+  "windowTitle":"Waterwise - issued documents","destination":"detailScreen",
+  "method":"method.4dm","events":["onLoad"],
+  "pages":[
+    {"objects":{}},
+    {"objects":{
+      "brand":{"type":"text","text":"WATERWISE   /   MEMBER SERVICES","left":30,"top":25,"width":780,"height":22,"fontSize":12,"fontWeight":"bold"},
+      "title":{"type":"text","text":"Issued documents","left":30,"top":62,"width":780,"height":38,"fontSize":27,"fontWeight":"bold"},
+      "member":{"type":"input","dataSource":"Form.memberLabel","dataSourceTypeHint":"text","enterable":false,"borderStyle":"none","left":30,"top":115,"width":780,"height":24},
+      "documents":{"type":"listbox","listboxType":"collection","dataSource":"Form.documents","currentItemSource":"Form.selectedDocument","selectionMode":"single","resizingMode":"legacy","rowHeight":"28px","verticalAlign":"middle","left":30,"top":165,"width":780,"height":210,"columns":[
+        {"name":"codeColumn","dataSource":"This.documentCode","width":300,"minWidth":180,"enterable":false,"header":{"name":"codeHeader","text":"Document"}},
+        {"name":"kindColumn","dataSource":"This.documentKind","width":150,"minWidth":100,"enterable":false,"header":{"name":"kindHeader","text":"Type"}},
+        {"name":"dateColumn","dataSource":"This.issuedAt","width":180,"minWidth":150,"enterable":false,"header":{"name":"dateHeader","text":"Issued at"}},
+        {"name":"approverColumn","dataSource":"This.approver.accountName","width":140,"minWidth":100,"enterable":false,"header":{"name":"approverHeader","text":"Approver"}}
+      ]},
+      "notice":{"type":"text","text":"Reprints use the retained content snapshot, not today's member or allocation data.","left":30,"top":395,"width":780,"height":22,"fontSize":12},
+      "reprint":{"type":"button","text":"Reprint selected PDF","left":30,"top":450,"width":190,"height":28,"method":"ObjectMethods/reprint.4dm","events":["onClick"]},
+      "close":{"type":"button","text":"Close","left":700,"top":450,"width":110,"height":28,"action":"cancel"}
+    }}
+  ]
+}

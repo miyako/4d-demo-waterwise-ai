@@ -1,0 +1,32 @@
+{
+  "$4d":{"version":"1","kind":"form"},
+  "windowSizingX":"fixed","windowSizingY":"fixed","windowMinWidth":850,"windowMinHeight":640,
+  "windowTitle":"Waterwise - amend crop plan","destination":"detailScreen",
+  "method":"method.4dm","events":["onLoad"],
+  "pages":[
+    {"objects":{}},
+    {"objects":{
+      "brand":{"type":"text","text":"WATERWISE   /   MEMBER SERVICES","left":30,"top":25,"width":780,"height":22,"fontSize":12,"fontWeight":"bold"},
+      "title":{"type":"text","text":"Amend crop plan","left":30,"top":62,"width":780,"height":38,"fontSize":27,"fontWeight":"bold"},
+      "context":{"type":"input","dataSource":"Form.context","dataSourceTypeHint":"text","enterable":false,"borderStyle":"none","left":30,"top":112,"width":780,"height":24},
+      "nameLabel":{"type":"text","text":"Crop","left":30,"top":160,"width":100,"height":22},
+      "name":{"type":"input","dataSource":"Form.newName","dataSourceTypeHint":"text","left":130,"top":155,"width":250,"height":28},
+      "areaLabel":{"type":"text","text":"Area ha","left":410,"top":160,"width":90,"height":22},
+      "area":{"type":"input","dataSource":"Form.newArea","dataSourceTypeHint":"number","left":500,"top":155,"width":150,"height":28},
+      "reasonLabel":{"type":"text","text":"Reason","left":30,"top":205,"width":100,"height":22},
+      "reason":{"type":"input","dataSource":"Form.changeReason","dataSourceTypeHint":"text","left":130,"top":200,"width":520,"height":28},
+      "save":{"type":"button","text":"Save amendment","left":660,"top":199,"width":150,"height":30,"method":"ObjectMethods/save.4dm","events":["onClick"]},
+      "heading":{"type":"text","text":"Previous amendments","left":30,"top":260,"width":650,"height":24,"fontSize":18,"fontWeight":"bold"},
+      "history":{"type":"listbox","listboxType":"collection","dataSource":"Form.history","selectionMode":"single","resizingMode":"legacy","rowHeight":"28px","verticalAlign":"middle","left":30,"top":300,"width":780,"height":210,"columns":[
+        {"name":"oldNameColumn","dataSource":"This.previousName","width":125,"minWidth":100,"enterable":false,"header":{"name":"oldNameHeader","text":"Previous crop"}},
+        {"name":"oldAreaColumn","dataSource":"This.previousAreaHa","width":70,"minWidth":60,"enterable":false,"header":{"name":"oldAreaHeader","text":"Old ha"}},
+        {"name":"newNameColumn","dataSource":"This.newName","width":125,"minWidth":100,"enterable":false,"header":{"name":"newNameHeader","text":"New crop"}},
+        {"name":"newAreaColumn","dataSource":"This.newAreaHa","width":70,"minWidth":60,"enterable":false,"header":{"name":"newAreaHeader","text":"New ha"}},
+        {"name":"reasonColumn","dataSource":"This.changeReason","width":190,"minWidth":120,"enterable":false,"header":{"name":"reasonHeader","text":"Reason"}},
+        {"name":"timeColumn","dataSource":"This.changedAt","width":185,"minWidth":150,"enterable":false,"header":{"name":"timeHeader","text":"Recorded at"}}
+      ]},
+      "notice":{"type":"text","text":"Crop plans are informational and do not change allocations or booking eligibility.","left":30,"top":535,"width":780,"height":22,"fontSize":12},
+      "close":{"type":"button","text":"Close","left":700,"top":585,"width":110,"height":28,"action":"cancel"}
+    }}
+  ]
+}
