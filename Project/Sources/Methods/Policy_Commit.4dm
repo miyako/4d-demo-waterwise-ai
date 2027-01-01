@@ -115,9 +115,6 @@ Try
 				throw(2019; $reason)
 			End if
 		End for
-		If ($guardHeld)
-			CLEAR SEMAPHORE("WaterwiseAllocation")
-		End if
 		ds.startTransaction()
 		$transactionOpen:=True
 		$policy:=ds.PolicyVersions.new()
@@ -169,3 +166,6 @@ For ($i; 0; $locked.length-1)
 	$lockedEntity:=$locked[$i]
 	$lockedEntity.unlock()
 End for
+If ($guardHeld)
+	CLEAR SEMAPHORE("WaterwiseAllocation")
+End if

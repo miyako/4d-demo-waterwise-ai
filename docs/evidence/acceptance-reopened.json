@@ -29,6 +29,7 @@
 		"secondApproved": true,
 		"previousVersionRetained": true,
 		"exactWriteCounts": true,
+		"guardReleasedAfterEveryOutcome": true,
 		"transactionRollback": true,
 		"allPassed": true
 	},
