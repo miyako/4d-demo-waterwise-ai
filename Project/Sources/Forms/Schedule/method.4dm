@@ -7,6 +7,6 @@ If (FORM Event.code=On Load)
 	Form.flowKLHour:=800
 	Form.volumeKL:=800
 	Form.operationKey:=Generate UUID
-	Form.status:="Run and approve a season scenario before booking."
+	Form.status:="Bookings require an approved seasonal allocation."
 	Schedule_Refresh(Form)
 End if

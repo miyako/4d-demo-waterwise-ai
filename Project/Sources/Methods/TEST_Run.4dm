@@ -31,6 +31,7 @@ var $memberSaveReport : Object
 var $propertyReport : Object
 var $farmReport : Object
 var $seedLinksReport : Object
+var $usageReport : Object
 var $priorFieldEvent : cs.FieldEventsEntity
 var $priorFieldID : Integer
 $priorFieldEvent:=ds.FieldEvents.all().first()
@@ -90,6 +91,12 @@ Else
 End if
 $report.delivery:=$deliveryReport
 If ($deliveryReport.allPassed)
+	$usageReport:=TEST_Usage($bookingReport.firstBookingID)
+Else
+	$usageReport:=New object("allPassed"; False; "error"; "Delivery prerequisite failed.")
+End if
+$report.waterUse:=$usageReport
+If ($deliveryReport.allPassed)
 	$restrictionReport:=TEST_Restriction($bookingReport.firstBookingID)
 Else
 	$restrictionReport:=New object("allPassed"; False; "error"; "Delivery prerequisite failed.")
@@ -133,6 +140,6 @@ $propertyReport:=TEST_Property()
 $report.propertyRegistration:=$propertyReport
 $farmReport:=TEST_FarmRecords()
 $report.farmRecords:=$farmReport
-$report.allPassed:=$ok & $seedLinksReport.allPassed & ($before=12) & $result.ok & ($result.available=600) & ($result.entitlement=1260) & (Not($invalid.ok)) & $report.simulationDidNotChangeMemberCount & $report.seedAgain & $report.proportionalExact & $report.priorityExact & $report.zeroAndAmple & $report.invalidPoliciesRejected & $policyReport.allPassed & $bookingReport.allPassed & $fieldReport.allPassed & $report.priorFieldHistoryRetained & $deliveryReport.allPassed & $restrictionReport.allPassed & $pumpReport.allPassed & $cancelReport.allPassed & $documentReport.allPassed & $supplyReport.allPassed & $weatherReport.allPassed & $preferencesReport.allPassed & $searchReport.allPassed & $rightsReport.allPassed & $memberSaveReport.allPassed & $propertyReport.allPassed & $farmReport.allPassed
+$report.allPassed:=$ok & $seedLinksReport.allPassed & ($before=12) & $result.ok & ($result.available=600) & ($result.entitlement=1260) & (Not($invalid.ok)) & $report.simulationDidNotChangeMemberCount & $report.seedAgain & $report.proportionalExact & $report.priorityExact & $report.zeroAndAmple & $report.invalidPoliciesRejected & $policyReport.allPassed & $bookingReport.allPassed & $fieldReport.allPassed & $report.priorFieldHistoryRetained & $deliveryReport.allPassed & $usageReport.allPassed & $restrictionReport.allPassed & $pumpReport.allPassed & $cancelReport.allPassed & $documentReport.allPassed & $supplyReport.allPassed & $weatherReport.allPassed & $preferencesReport.allPassed & $searchReport.allPassed & $rightsReport.allPassed & $memberSaveReport.allPassed & $propertyReport.allPassed & $farmReport.allPassed
 File("/PACKAGE/test-report.json").setText(JSON Stringify($report; *))
 QUIT 4D

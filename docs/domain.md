@@ -54,7 +54,12 @@ new members have zero rights until separately approved. `CropPlans` relate a
 property to a season; `ServiceAgreements` retain non-overlapping effective
 periods and terms. These latter records are informational, not booking gates.
 `SupplyObservations` are historical total supply measurements, not additive
-reservoir inventories. `PumpOutages` record unavailable windows. `WeatherCache`
+reservoir inventories. `ChannelMeasurements` retain daily measured inflow,
+total outflow, observer and source note. Dated water-use reports show posted
+member deliveries separately from apparent inflow-minus-outflow balances,
+report measurement coverage and do not sum potentially connected channels.
+These balances are not verified leakage and can reflect storage change.
+`PumpOutages` record unavailable windows. `WeatherCache`
 contains contextual external model data, not business supply.
 
 The `AllocationScenario` class is read-only and calculates whole kL, with

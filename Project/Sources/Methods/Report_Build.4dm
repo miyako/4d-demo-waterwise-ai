@@ -120,7 +120,7 @@ Try
 			$lines.push("Posted deliveries: "+String($totalKL)+" kL")
 			$lines.push("Posted charges: "+String($totalCents)+" cents")
 			$lines.push("")
-			$lines.push("Channel loss is not calculated: upstream meter data is unavailable.")
+			$lines.push("For measured channel balances, use the dated water-use report.")
 		Else
 			$reason:="Unknown report type."
 			throw(2710; $reason)

@@ -1,0 +1,50 @@
+{
+  "$4d":{"version":"1","kind":"form"},
+  "windowSizingX":"fixed","windowSizingY":"fixed","windowMinWidth":1020,"windowMinHeight":780,
+  "windowTitle":"Waterwise - water use and channel balance","destination":"detailScreen",
+  "method":"method.4dm","events":["onLoad"],
+  "pages":[
+    {"objects":{}},
+    {"objects":{
+      "brand":{"type":"text","text":"WATERWISE   /   NETWORK OPERATIONS","left":30,"top":25,"width":945,"height":22,"fontSize":12,"fontWeight":"bold"},
+      "title":{"type":"text","text":"Water use & channel balance","left":30,"top":62,"width":945,"height":38,"fontSize":27,"fontWeight":"bold"},
+      "intro":{"type":"text","text":"Daily inflow and total outflow are measured independently of member deliveries.","left":30,"top":112,"width":945,"height":22,"fontSize":12},
+      "channelLabel":{"type":"text","text":"Channel","left":30,"top":155,"width":90,"height":20},
+      "channel":{"type":"input","dataSource":"Form.channelCode","dataSourceTypeHint":"text","left":30,"top":180,"width":120,"height":28},
+      "dateLabel":{"type":"text","text":"Date","left":165,"top":155,"width":130,"height":20},
+      "date":{"type":"input","dataSource":"Form.observedOn","dataSourceTypeHint":"date","left":165,"top":180,"width":135,"height":28},
+      "inLabel":{"type":"text","text":"Inflow kL","left":315,"top":155,"width":130,"height":20},
+      "inflow":{"type":"input","dataSource":"Form.inflowKL","dataSourceTypeHint":"number","left":315,"top":180,"width":120,"height":28},
+      "outLabel":{"type":"text","text":"Total outflow kL","left":450,"top":155,"width":145,"height":20},
+      "outflow":{"type":"input","dataSource":"Form.outflowKL","dataSourceTypeHint":"number","left":450,"top":180,"width":130,"height":28},
+      "observerLabel":{"type":"text","text":"Observer","left":595,"top":155,"width":130,"height":20},
+      "observer":{"type":"input","dataSource":"Form.observer","dataSourceTypeHint":"text","left":595,"top":180,"width":150,"height":28},
+      "noteLabel":{"type":"text","text":"Source / note","left":760,"top":155,"width":130,"height":20},
+      "note":{"type":"input","dataSource":"Form.note","dataSourceTypeHint":"text","left":760,"top":180,"width":210,"height":28},
+      "record":{"type":"button","text":"Record measurement","left":30,"top":220,"width":180,"height":28,"method":"ObjectMethods/record.4dm","events":["onClick"]},
+      "hint":{"type":"text","text":"Total outflow must include all exits, including member deliveries. Difference is apparent balance, not verified leakage.","left":225,"top":225,"width":745,"height":22,"fontSize":12},
+      "measurements":{"type":"listbox","listboxType":"collection","dataSource":"Form.measurements","selectionMode":"single","resizingMode":"legacy","rowHeight":"26px","verticalAlign":"middle","left":30,"top":265,"width":940,"height":155,"columns":[
+        {"name":"channelColumn","dataSource":"This.channel.channelCode","width":130,"minWidth":100,"enterable":false,"header":{"name":"channelHeader","text":"Channel"}},
+        {"name":"dateColumn","dataSource":"This.observedOn","width":130,"minWidth":100,"enterable":false,"header":{"name":"dateHeader","text":"Date"}},
+        {"name":"inColumn","dataSource":"This.inflowKL","width":130,"minWidth":100,"enterable":false,"header":{"name":"inHeader","text":"Inflow kL"}},
+        {"name":"outColumn","dataSource":"This.outflowKL","width":130,"minWidth":100,"enterable":false,"header":{"name":"outHeader","text":"Outflow kL"}},
+        {"name":"observerColumn","dataSource":"This.observer","width":170,"minWidth":100,"enterable":false,"header":{"name":"observerHeader","text":"Observer"}},
+        {"name":"noteColumn","dataSource":"This.measurementNote","width":235,"minWidth":120,"enterable":false,"header":{"name":"noteHeader","text":"Source / note"}}
+      ]},
+      "fromLabel":{"type":"text","text":"Report from","left":30,"top":454,"width":100,"height":20},
+      "from":{"type":"input","dataSource":"Form.startDate","dataSourceTypeHint":"date","left":130,"top":449,"width":140,"height":28},
+      "toLabel":{"type":"text","text":"to","left":290,"top":454,"width":35,"height":20},
+      "to":{"type":"input","dataSource":"Form.endDate","dataSourceTypeHint":"date","left":325,"top":449,"width":140,"height":28},
+      "preview":{"type":"button","text":"Calculate","left":485,"top":448,"width":140,"height":30,"method":"ObjectMethods/preview.4dm","events":["onClick"]},
+      "export":{"type":"button","text":"Export report PDF","left":640,"top":448,"width":175,"height":30,"method":"ObjectMethods/export.4dm","events":["onClick"]},
+      "results":{"type":"listbox","listboxType":"collection","dataSource":"Form.results","selectionMode":"single","resizingMode":"legacy","rowHeight":"26px","verticalAlign":"middle","left":30,"top":500,"width":940,"height":165,"columns":[
+        {"name":"resultChannel","dataSource":"This.channelCode","width":120,"minWidth":80,"enterable":false,"header":{"name":"resultChannelHeader","text":"Channel"}},
+        {"name":"resultDelivery","dataSource":"This.deliveredKL","width":160,"minWidth":120,"enterable":false,"header":{"name":"resultDeliveryHeader","text":"Member kL"}},
+        {"name":"resultDays","dataSource":"This.measuredDays","width":130,"minWidth":100,"enterable":false,"header":{"name":"resultDaysHeader","text":"Measured days"}},
+        {"name":"resultInfo","dataSource":"This.measurementText","width":510,"minWidth":250,"enterable":false,"header":{"name":"resultInfoHeader","text":"Measured channel balance"}}
+      ]},
+      "notice":{"type":"input","dataSource":"Form.notice","dataSourceTypeHint":"text","enterable":false,"borderStyle":"none","left":30,"top":680,"width":900,"height":35},
+      "close":{"type":"button","text":"Close","left":860,"top":730,"width":110,"height":28,"action":"cancel"}
+    }}
+  ]
+}

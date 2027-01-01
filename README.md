@@ -15,7 +15,8 @@ a light background. [Dark appearance](site/public/images/season-dark-runtime.png
 [meter desk](site/public/images/meterdesk-runtime.png) and
 [field log](site/public/images/fieldlog-runtime.png),
 [property desk](site/public/images/propertydesk-runtime.png) and
-[crop plans and agreements](site/public/images/farmdesk-runtime.png) captures are also
+[crop plans and agreements](site/public/images/farmdesk-runtime.png), and
+[water-use desk](site/public/images/channelbalance-runtime.png) captures are also
 available. They are not evidence of mouse-driven acceptance testing.
 
 ## Run and explore
@@ -39,6 +40,9 @@ are not implemented.
    correction at the desk. A tariff effective on the delivery date determines the charge.
    Restrictions snapshot affected members and scheduled bookings; cancellation
    requires a reason and retains both the booking and its impact history.
+   The schedule's **Water use & loss** desk records measured daily channel
+   inflow and total outflow, compares their apparent balance and exports a
+   dated report alongside actual member deliveries.
 4. Search the persisted **Members & reports** register, create or rename a
    member, register properties and their delivery points, and record crop plans
    or service agreements. A new member begins with zero entitlement; an
@@ -65,6 +69,7 @@ endpoint is for non-commercial use under its [terms](https://open-meteo.com/en/t
 calculations, approval and rollback, capacity, restrictions, meter correction,
 tariffs, supply observations, cancellation, entitlement changes, field-event
 transitions, member and property registration, crop and agreement records,
+measured channel balances and latest-revision delivery totals,
 report calculations, search and preference persistence. These are
 **targeted automated tests**, not the full business acceptance suite. The live weather request and subsequent cache reuse
 were exercised separately. Native PDF output was opened and inspected; a
@@ -73,7 +78,8 @@ were exercised separately. Native PDF output was opened and inspected; a
 Sample native PDFs generated from synthetic persisted records:
 [allocation certificate](docs/evidence/sample-pdfs/allocation-certificate.pdf),
 [member account](docs/evidence/sample-pdfs/member-account.pdf), and
-[season reconciliation](docs/evidence/sample-pdfs/season-reconciliation.pdf).
+[season reconciliation](docs/evidence/sample-pdfs/season-reconciliation.pdf),
+and [water use and channel balance](docs/evidence/sample-pdfs/water-use-channel-balance.pdf).
 They are live-data demonstration reports, not numbered, issued or historically
 preserved documents.
 
@@ -112,7 +118,7 @@ npm run build
 ## Limitations
 
 See [domain and architecture notes](docs/domain.md). Full member and
-infrastructure maintenance, reservoir/channel loss measurement, comprehensive analytics,
+infrastructure maintenance, reservoir loss measurement, comprehensive analytics,
 issued-document snapshots and production security administration are not
 implemented. Pump outages overlapping scheduled deliveries are rejected until
 the commitments are reviewed and cancelled; channel restrictions instead
@@ -132,13 +138,18 @@ change allocations. They cannot yet be amended or revoked; new agreements for
 the same property cannot overlap. Older unlinked points can be linked when
 registering a property, provided member and channel match. New properties
 currently have one point; member removal and property transfers are unavailable.
+Channel balances are apparent differences between operator-entered inflow and
+**total** outflow, not verified leakage: storage changes and incomplete
+measurements matter. Coverage is shown, missing data is not zero, and channel
+totals are not summed across a potentially connected network. One measurement
+per channel and date is supported; corrections and removal are not yet available.
 
 ## Work measurement
 
-At 2027-01-01 16:45:04 JST, elapsed wall time since this session began at
-15:49:29 was 55 minutes 35 seconds. The local session usage log at that
-boundary recorded 40,952,210 input tokens (including 40,435,575 cache-read
-and 515,579 cache-write tokens) and 213,924 output tokens across 304 model
+At 2027-01-01 16:51:18 JST, elapsed wall time since this session began at
+15:49:29 was 1 hour 1 minute 49 seconds. The local session usage log at that
+boundary recorded 47,223,127 input tokens (including 46,668,359 cache-read
+and 553,601 cache-write tokens) and 237,159 output tokens across 341 model
 requests. These are cumulative request tokens, not unique context; later work
 and separate image-generation usage are excluded. This is a snapshot, not a
 complete final tally.

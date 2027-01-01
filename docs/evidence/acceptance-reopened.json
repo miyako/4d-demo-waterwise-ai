@@ -74,6 +74,18 @@
 		"effectiveDatedTariff": true,
 		"allPassed": true
 	},
+	"waterUse": {
+		"invalidRejected": true,
+		"idempotent": true,
+		"keyMismatchRejected": true,
+		"duplicateDayRejected": true,
+		"badRangeRejected": true,
+		"channelFound": true,
+		"missingMeasurementExplicit": true,
+		"correctLatestDeliveryAndBalance": true,
+		"fixtureRemoved": true,
+		"allPassed": true
+	},
 	"restriction": {
 		"applied": true,
 		"membersIdentified": true,
