@@ -19,7 +19,8 @@ a light background. [Dark appearance](site/public/images/season-dark-runtime.png
 [meter desk](site/public/images/meterdesk-runtime.png) and
 [field log](site/public/images/fieldlog-runtime.png),
 [property desk](site/public/images/propertydesk-runtime.png),
-[property name history](site/public/images/propertyhistory-runtime.png) and
+[property name history](site/public/images/propertyhistory-runtime.png),
+[property transfer](site/public/images/propertytransfer-runtime.png) and
 [crop plans and agreements](site/public/images/farmdesk-runtime.png),
 [crop amendments](site/public/images/cropamend-runtime.png),
 [agreement amendments](site/public/images/agreementamend-runtime.png),
@@ -68,7 +69,7 @@ approver has the same account-management authority.
    the report to use the current values.
 4. Search the persisted **Members & reports** register, create or rename a
    member, register properties and their delivery points, rename properties
-   with retained name history, and record or amend crop plans
+   with retained name history, transfer a property and its points, and record or amend crop plans
    or service agreements. **Revocation** records an effective date, operator
    and reason while retaining the agreement and its prior coverage. A new member begins with zero entitlement; an
    approver must change rights and approve a new allocation before booking.
@@ -95,7 +96,7 @@ endpoint is for non-commercial use under its [terms](https://open-meteo.com/en/t
 [reopened-data](docs/evidence/acceptance-reopened.json) tests cover
 calculations, season registration and date bounds, approval and rollback, capacity and its interval plan, restrictions, meter correction,
 tariff approval and effective dates, supply and reservoir observations, cancellation, entitlement changes, field-event
-transitions, member and property registration and rename history, crop and
+transitions, member and property registration, rename and transfer history, crop and
 agreement amendments and revocations and their retained histories,
 measured channel balances, channel corrections and latest-revision delivery totals,
 issued-document snapshots and reprints, approver changes, report calculations, search and
@@ -207,7 +208,12 @@ effective date, which must be today or later and within the original period.
 Revocations cannot be reversed or amended; their operator is self-reported.
 Remaining agreement coverage for the same property cannot overlap. Older unlinked points can be linked when
 registering a property, provided member and channel match. New properties
-currently have one point; member removal and property transfers are unavailable.
+currently have one point. Transfers take effect immediately, move all linked
+points and require all their bookings to be posted or cancelled first. Existing
+bookings retain their original member; entitlements stay with their members,
+while crop plans and informational agreements remain with the property. Review
+those agreements separately. Transfer operators are self-reported, not
+authenticated; scheduled transfers and member removal are unavailable.
 Channel balances are apparent differences between operator-entered inflow and
 **total** outflow, not verified leakage: storage changes and incomplete
 measurements matter. Coverage is shown, missing data is not zero, and channel
@@ -221,10 +227,10 @@ rate would supersede it. Tariffs cannot yet be amended or withdrawn.
 
 ## Work measurement
 
-At 2027-01-01 17:44:57 JST, elapsed wall time since this session began at
-15:49:29 was 1 hour 55 minutes 28 seconds. The local session usage log at that
-boundary recorded 92,840,033 input tokens (including 91,822,372 cache-read
-and 1,015,612 cache-write tokens) and 429,649 output tokens across 683 model
+At 2027-01-01 17:53:53 JST, elapsed wall time since this session began at
+15:49:29 was 2 hours 4 minutes 24 seconds. The local session usage log at that
+boundary recorded 101,549,742 input tokens (including 100,473,430 cache-read
+and 1,074,080 cache-write tokens) and 459,309 output tokens across 744 model
 requests. These are cumulative request tokens, not unique context; later work
 and separate image-generation usage are excluded. This is a snapshot, not a
 complete final tally.

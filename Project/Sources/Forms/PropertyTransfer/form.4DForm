@@ -1,0 +1,34 @@
+{
+  "$4d":{"version":"1","kind":"form"},
+  "windowSizingX":"fixed","windowSizingY":"fixed","windowMinWidth":900,"windowMinHeight":740,
+  "windowTitle":"Waterwise - property transfer","destination":"detailScreen",
+  "method":"method.4dm","events":["onLoad"],
+  "pages":[
+    {"objects":{}},
+    {"objects":{
+      "brand":{"type":"text","text":"WATERWISE   /   MEMBER SERVICES","left":30,"top":25,"width":840,"height":22,"fontSize":12,"fontWeight":"bold"},
+      "title":{"type":"text","text":"Transfer property","left":30,"top":62,"width":840,"height":38,"fontSize":27,"fontWeight":"bold"},
+      "context":{"type":"input","dataSource":"Form.context","dataSourceTypeHint":"text","enterable":false,"borderStyle":"none","left":30,"top":112,"width":840,"height":24},
+      "heading":{"type":"text","text":"Choose the new member","left":30,"top":155,"width":700,"height":24,"fontSize":18,"fontWeight":"bold"},
+      "members":{"type":"listbox","listboxType":"collection","dataSource":"Form.members","currentItemSource":"Form.selectedMember","selectionMode":"single","resizingMode":"legacy","rowHeight":"26px","verticalAlign":"middle","left":30,"top":190,"width":820,"height":145,"columns":[
+        {"name":"memberCodeColumn","dataSource":"This.memberCode","width":180,"minWidth":120,"enterable":false,"header":{"name":"memberCodeHeader","text":"Member code"}},
+        {"name":"memberNameColumn","dataSource":"This.memberName","width":400,"minWidth":200,"enterable":false,"header":{"name":"memberNameHeader","text":"Member"}}
+      ]},
+      "operatorLabel":{"type":"text","text":"Operator","left":30,"top":365,"width":110,"height":22},
+      "operator":{"type":"input","dataSource":"Form.operatorName","dataSourceTypeHint":"text","left":145,"top":360,"width":320,"height":28},
+      "reasonLabel":{"type":"text","text":"Reason","left":30,"top":410,"width":110,"height":22},
+      "reason":{"type":"input","dataSource":"Form.transferReason","dataSourceTypeHint":"text","left":145,"top":405,"width":520,"height":28},
+      "save":{"type":"button","text":"Transfer property","left":690,"top":404,"width":160,"height":30,"method":"ObjectMethods/save.4dm","events":["onClick"]},
+      "historyHeading":{"type":"text","text":"Ownership history","left":30,"top":465,"width":700,"height":24,"fontSize":18,"fontWeight":"bold"},
+      "history":{"type":"listbox","listboxType":"collection","dataSource":"Form.history","selectionMode":"single","resizingMode":"legacy","rowHeight":"26px","verticalAlign":"middle","left":30,"top":500,"width":820,"height":120,"columns":[
+        {"name":"fromColumn","dataSource":"This.previousMember.memberCode","width":120,"minWidth":90,"enterable":false,"header":{"name":"fromHeader","text":"From"}},
+        {"name":"toColumn","dataSource":"This.newMember.memberCode","width":120,"minWidth":90,"enterable":false,"header":{"name":"toHeader","text":"To"}},
+        {"name":"operatorColumn","dataSource":"This.operatorName","width":140,"minWidth":100,"enterable":false,"header":{"name":"operatorHeader","text":"Operator"}},
+        {"name":"reasonColumn","dataSource":"This.transferReason","width":220,"minWidth":120,"enterable":false,"header":{"name":"reasonHeader","text":"Reason"}},
+        {"name":"timeColumn","dataSource":"This.transferredAt","width":200,"minWidth":150,"enterable":false,"header":{"name":"timeHeader","text":"Recorded at"}}
+      ]},
+      "notice":{"type":"text","text":"Outstanding bookings must be completed or cancelled. Crop plans and agreements stay with the property; water rights do not transfer.","left":30,"top":635,"width":820,"height":38,"fontSize":12},
+      "close":{"type":"button","text":"Close","left":740,"top":690,"width":110,"height":28,"action":"cancel"}
+    }}
+  ]
+}

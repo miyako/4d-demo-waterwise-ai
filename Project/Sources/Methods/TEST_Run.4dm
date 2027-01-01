@@ -33,6 +33,7 @@ var $rightsReport : Object
 var $fieldReport : Object
 var $memberSaveReport : Object
 var $propertyReport : Object
+var $propertyTransferReport : Object
 var $farmReport : Object
 var $agreementRevocationReport : Object
 var $seedLinksReport : Object
@@ -44,6 +45,7 @@ var $priorFieldEvent : cs.FieldEventsEntity
 var $priorDocument : cs.IssuedDocumentsEntity
 var $priorTariffApproval : cs.TariffApprovalsEntity
 var $priorPropertyChange : cs.PropertyChangesEntity
+var $priorPropertyTransfer : cs.PropertyTransfersEntity
 var $priorCropChange : cs.CropPlanChangesEntity
 var $priorAgreementChange : cs.AgreementChangesEntity
 var $priorAgreementRevocation : cs.AgreementRevocationsEntity
@@ -57,6 +59,8 @@ var $priorSnapshot : Text
 var $priorTariffID : Integer
 var $priorTariffRate : Real
 var $priorPropertyChangeID : Integer
+var $priorPropertyTransferID : Integer
+var $priorPropertyTransferMemberID : Integer
 var $priorPropertyName : Text
 var $priorCropChangeID : Integer
 var $priorCropArea : Real
@@ -112,6 +116,12 @@ $priorTariffApproval:=ds.TariffApprovals.all().first()
 $priorTariffID:=0
 $priorTariffRate:=0
 $priorPropertyChange:=ds.PropertyChanges.all().first()
+$priorPropertyTransfer:=ds.PropertyTransfers.all().first()
+$priorPropertyTransferID:=0
+If ($priorPropertyTransfer#Null)
+	$priorPropertyTransferID:=$priorPropertyTransfer.ID
+	$priorPropertyTransferMemberID:=$priorPropertyTransfer.previousMemberID
+End if
 $priorPropertyChangeID:=0
 $priorPropertyName:=""
 $priorCropChange:=ds.CropPlanChanges.all().first()
@@ -291,6 +301,18 @@ $memberSaveReport:=TEST_MemberSave()
 $report.memberMaintenance:=$memberSaveReport
 $propertyReport:=TEST_Property()
 $report.propertyRegistration:=$propertyReport
+$propertyTransferReport:=TEST_PropertyTransfer()
+$report.propertyTransfer:=$propertyTransferReport
+$report.priorPropertyTransferObserved:=($priorPropertyTransferID>0)
+$report.priorPropertyTransferRetained:=True
+If ($priorPropertyTransferID>0)
+	$priorPropertyTransfer:=ds.PropertyTransfers.get($priorPropertyTransferID)
+	If ($priorPropertyTransfer=Null)
+		$report.priorPropertyTransferRetained:=False
+	Else
+		$report.priorPropertyTransferRetained:=($priorPropertyTransfer.previousMemberID=$priorPropertyTransferMemberID)
+	End if
+End if
 $report.priorPropertyChangeObserved:=($priorPropertyChangeID>0)
 $report.priorPropertyChangeRetained:=True
 If ($priorPropertyChangeID>0)
@@ -376,6 +398,6 @@ If ($priorApproverEventID>0)
 		$report.priorApproverEventRetained:=($priorApproverEvent.eventType=$priorApproverEventType)
 	End if
 End if
-$report.allPassed:=$report.allPassed & $report.priorChannelCorrectionRetained & $capacityReport.allPassed & $reservoirReport.allPassed & $report.priorReservoirReadingRetained & $seasonReport.allPassed & $report.priorSeasonRegistrationRetained & $approverReport.allPassed & $report.priorApproverEventRetained & $agreementRevocationReport.allPassed & $report.priorAgreementRevocationRetained
+$report.allPassed:=$report.allPassed & $report.priorChannelCorrectionRetained & $capacityReport.allPassed & $reservoirReport.allPassed & $report.priorReservoirReadingRetained & $seasonReport.allPassed & $report.priorSeasonRegistrationRetained & $approverReport.allPassed & $report.priorApproverEventRetained & $agreementRevocationReport.allPassed & $report.priorAgreementRevocationRetained & $propertyTransferReport.allPassed & $report.priorPropertyTransferRetained
 File("/PACKAGE/test-report.json").setText(JSON Stringify($report; *))
 QUIT 4D

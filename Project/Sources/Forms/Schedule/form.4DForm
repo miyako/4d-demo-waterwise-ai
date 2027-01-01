@@ -30,8 +30,8 @@
       "cancelBooking":{"type":"button","text":"Cancel selected","left":805,"top":263,"width":170,"height":28,"method":"ObjectMethods/cancelBooking.4dm","events":["onClick"]},
       "bookings":{"type":"listbox","listboxType":"collection","dataSource":"Form.bookings","currentItemSource":"Form.selectedBooking","selectionMode":"single","resizingMode":"legacy","rowHeight":"28px","verticalAlign":"middle","left":30,"top":302,"width":945,"height":235,"columns":[
         {"name":"dateColumn","dataSource":"This.serviceDate","width":130,"minWidth":100,"enterable":false,"truncateMode":"none","header":{"name":"dateHeader","text":"Date"}},
-        {"name":"pointColumn","dataSource":"This.point.pointCode","width":130,"minWidth":100,"enterable":false,"truncateMode":"none","header":{"name":"pointHeader","text":"Point"}},
-        {"name":"memberColumn","dataSource":"This.point.member.memberName","width":190,"minWidth":150,"enterable":false,"truncateMode":"none","header":{"name":"memberHeader","text":"Member"}},
+        {"name":"pointColumn","dataSource":"This.pointCode","width":130,"minWidth":100,"enterable":false,"truncateMode":"none","header":{"name":"pointHeader","text":"Point"}},
+        {"name":"memberColumn","dataSource":"This.memberName","width":190,"minWidth":150,"enterable":false,"truncateMode":"none","header":{"name":"memberHeader","text":"Member"}},
         {"name":"startColumn","dataSource":"This.startMinute","width":100,"minWidth":80,"enterable":false,"truncateMode":"none","header":{"name":"startHeader","text":"Start"}},
         {"name":"endColumn","dataSource":"This.endMinute","width":100,"minWidth":80,"enterable":false,"truncateMode":"none","header":{"name":"endHeader","text":"End"}},
         {"name":"flowColumn","dataSource":"This.flowKLHour","width":105,"minWidth":80,"enterable":false,"truncateMode":"none","header":{"name":"flowHeader","text":"kL / hour"}},

@@ -5,6 +5,7 @@ var $oldReading; $newReading : cs.DeliveryReadingsEntity
 var $correction : cs.MeterCorrectionsEntity
 var $policy : cs.PolicyVersionsEntity
 var $allocation : cs.AllocationLinesEntity
+var $member : cs.MembersEntity
 var $status; $obligations : Object
 var $actualKL : Real
 var $guardHeld; $accountLocked; $bookingLocked; $transactionOpen; $overAllocation : Boolean
@@ -100,12 +101,17 @@ Try
 			$reason:="The season has no current approved allocation."
 			throw(2417; $reason)
 		End if
-		$allocation:=ds.AllocationLines.query("policyID = :1 and memberID = :2"; $policy.ID; $booking.point.memberID).first()
+		$member:=Booking_Member($booking)
+		If ($member=Null)
+			$reason:="The booking has no valid member attribution."
+			throw(2423; $reason)
+		End if
+		$allocation:=ds.AllocationLines.query("policyID = :1 and memberID = :2"; $policy.ID; $member.ID).first()
 		If ($allocation=Null)
 			$reason:="The member has no current allocation."
 			throw(2418; $reason)
 		End if
-		$obligations:=Member_Obligations($booking.seasonID; $booking.point.memberID)
+		$obligations:=Member_Obligations($booking.seasonID; $member.ID)
 		If (Not($obligations.ok))
 			$reason:=$obligations.message
 			throw(2419; $reason)

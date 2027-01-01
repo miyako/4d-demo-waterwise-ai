@@ -3,7 +3,7 @@ If (FORM Event.code=On Load)
 	Form.channelCode:="CH-1"
 	Form.serviceDate:=Current date
 	Form.rows:=New collection()
-	Form.bookings:=ds.Bookings.query("ID = :1"; -1)
+	Form.bookings:=New collection()
 	Form.notice:="Choose a channel and date, then calculate."
 	Form.pumpLabel:=""
 End if

@@ -2,6 +2,7 @@
 // The caller must hold the WaterwiseAllocation semaphore.
 var $season : cs.SeasonsEntity
 var $member : cs.MembersEntity
+var $bookingMember : cs.MembersEntity
 var $policy : cs.PolicyVersionsEntity
 var $allocation : cs.AllocationLinesEntity
 var $allocations : cs.AllocationLinesSelection
@@ -58,17 +59,24 @@ Try
 			Else
 				$title:="Member water account"
 				$lines.push("POSTED DELIVERIES  /  Date, booking, actual kL, charge cents")
-				$bookings:=ds.Bookings.query("seasonID = :1 and point.memberID = :2 and bookingState = :3 order by serviceDate asc"; $season.ID; $member.ID; "posted")
+				$bookings:=ds.Bookings.query("seasonID = :1 and bookingState = :2 and (memberID = :3 or point.memberID = :3) order by serviceDate asc"; $season.ID; "posted"; $member.ID)
 				For ($i; 0; $bookings.length-1)
 					$booking:=$bookings[$i]
-					$reading:=ds.DeliveryReadings.query("bookingID = :1 order by revision desc"; $booking.ID).first()
-					If ($reading=Null)
-						$reason:="A posted delivery is missing its meter reading."
-						throw(2706; $reason)
+					$bookingMember:=Booking_Member($booking)
+					If ($bookingMember=Null)
+						$reason:="A booking has no valid member attribution."
+						throw(2711; $reason)
 					End if
-					$totalKL:=$totalKL+$reading.actualKL
-					$totalCents:=$totalCents+$reading.chargeCents
-					$lines.push(String($booking.serviceDate)+"  /  #"+String($booking.ID)+"  /  "+String($reading.actualKL)+" kL  /  "+String($reading.chargeCents)+" cents")
+					If ($bookingMember.ID=$member.ID)
+						$reading:=ds.DeliveryReadings.query("bookingID = :1 order by revision desc"; $booking.ID).first()
+						If ($reading=Null)
+							$reason:="A posted delivery is missing its meter reading."
+							throw(2706; $reason)
+						End if
+						$totalKL:=$totalKL+$reading.actualKL
+						$totalCents:=$totalCents+$reading.chargeCents
+						$lines.push(String($booking.serviceDate)+"  /  #"+String($booking.ID)+"  /  "+String($reading.actualKL)+" kL  /  "+String($reading.chargeCents)+" cents")
+					End if
 				End for
 				$obligations:=Member_Obligations($season.ID; $member.ID)
 				If (Not($obligations.ok))

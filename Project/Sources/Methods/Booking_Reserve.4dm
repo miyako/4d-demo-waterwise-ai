@@ -5,6 +5,7 @@ var $channel : cs.ChannelsEntity
 var $pump : cs.PumpsEntity
 var $policy : cs.PolicyVersionsEntity
 var $allocation : cs.AllocationLinesEntity
+var $bookingMember : cs.MembersEntity
 var $booking; $other : cs.BookingsEntity
 var $channelBookings; $pumpBookings : cs.BookingsSelection
 var $outages : cs.PumpOutagesSelection
@@ -92,6 +93,15 @@ Try
 		If (($booking.seasonID#$seasonID) | ($booking.pointID#$pointID) | ($booking.serviceDate#$serviceDate) | ($booking.startMinute#$startMinute) | ($booking.endMinute#$endMinute) | ($booking.flowKLHour#$flowKLHour) | ($booking.volumeKL#$volumeKL))
 			$reason:="This operation identifier belongs to a different booking."
 			throw(2213; $reason)
+		End if
+		$bookingMember:=Booking_Member($booking)
+		If ($bookingMember=Null)
+			$reason:="The booking has no valid member attribution."
+			throw(2227; $reason)
+		End if
+		If ($bookingMember.ID#$point.memberID)
+			$reason:="This earlier booking belongs to a previous point owner. Use a new request."
+			throw(2228; $reason)
 		End if
 		If ($booking.bookingState="cancelled")
 			$reason:="This request was cancelled. Start a new request to book again."
@@ -205,6 +215,7 @@ Try
 		$booking:=ds.Bookings.new()
 		$booking.season:=$season
 		$booking.point:=$point
+		$booking.member:=$point.member
 		$booking.serviceDate:=$serviceDate
 		$booking.startMinute:=$startMinute
 		$booking.endMinute:=$endMinute

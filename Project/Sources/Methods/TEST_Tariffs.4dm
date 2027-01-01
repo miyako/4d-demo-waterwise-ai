@@ -3,6 +3,8 @@ var $account : cs.ApproversEntity
 var $point : cs.DeliveryPointsEntity
 var $tariff : cs.TariffsEntity
 var $approval : cs.TariffApprovalsEntity
+var $lastPosted : cs.BookingsEntity
+var $lastTariff : cs.TariffsEntity
 var $status; $denied; $backdated; $badRate; $booking; $posting; $blocked; $approved; $repeat; $mismatch; $duplicate; $nextBooking; $nextPosting : Object
 var $accountName; $password; $key : Text
 var $postedDate; $effectiveOn : Date
@@ -17,6 +19,18 @@ If (Not($status.success))
 	return New object("allPassed"; False; "error"; "Could not create disposable tariff approver.")
 End if
 $postedDate:=Current date+1000+(ds.Tariffs.all().length*10)
+$lastPosted:=ds.Bookings.query("bookingState = :1 order by serviceDate desc"; "posted").first()
+If ($lastPosted#Null)
+	If ($postedDate<=$lastPosted.serviceDate)
+		$postedDate:=$lastPosted.serviceDate+10
+	End if
+End if
+$lastTariff:=ds.Tariffs.all().orderBy("effectiveOn desc").first()
+If ($lastTariff#Null)
+	If ($postedDate<=$lastTariff.effectiveOn)
+		$postedDate:=$lastTariff.effectiveOn+10
+	End if
+End if
 $effectiveOn:=$postedDate+1
 $denied:=Tariff_Approve("Test tariff"; $effectiveOn; 12345; $accountName; "wrong-password"; Generate UUID)
 $backdated:=Tariff_Approve("Test tariff"; Current date; 12345; $accountName; $password; Generate UUID)

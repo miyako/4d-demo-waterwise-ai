@@ -4,8 +4,10 @@ var $property : cs.PropertiesEntity
 var $point : cs.DeliveryPointsEntity
 var $channel : cs.ChannelsEntity
 var $firstChange : cs.PropertyChangesEntity
+var $firstTransfer : cs.PropertyTransfersEntity
 var $status : Object
 var $reason; $originalName : Text
+var $originalMemberID : Integer
 var $guardHeld; $locked; $pointLocked; $transactionOpen : Boolean
 $result:=New object("ok"; False; "message"; "")
 $guardHeld:=False
@@ -31,11 +33,16 @@ Try
 			throw(3303; $reason)
 		End if
 		$originalName:=$property.propertyName
+		$originalMemberID:=$property.memberID
 		$firstChange:=ds.PropertyChanges.query("propertyID = :1 order by ID asc"; $property.ID).first()
 		If ($firstChange#Null)
 			$originalName:=$firstChange.previousName
 		End if
-		If (($property.memberID#$memberID) | ($property.propertyCode#$propertyCode) | ($originalName#$propertyName) | ($point.pointCode#$pointCode) | ($point.channel.channelCode#$channelCode))
+		$firstTransfer:=ds.PropertyTransfers.query("propertyID = :1 order by ID asc"; $property.ID).first()
+		If ($firstTransfer#Null)
+			$originalMemberID:=$firstTransfer.previousMemberID
+		End if
+		If (($originalMemberID#$memberID) | ($property.propertyCode#$propertyCode) | ($originalName#$propertyName) | ($point.pointCode#$pointCode) | ($point.channel.channelCode#$channelCode))
 			$reason:="This operation identifier belongs to another property."
 			throw(3304; $reason)
 		End if

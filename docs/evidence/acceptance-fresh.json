@@ -271,6 +271,28 @@
 		"seedNameRestored": true,
 		"allPassed": true
 	},
+	"propertyTransfer": {
+		"outstandingBlocked": true,
+		"newBookingAttributed": true,
+		"inconsistentPointRejected": true,
+		"transferred": true,
+		"legacyAttributionFrozen": true,
+		"balancePreserved": true,
+		"statementPreserved": true,
+		"scheduleAttribution": true,
+		"retry": true,
+		"keyMismatchRejected": true,
+		"staleRejected": true,
+		"registrationRetry": true,
+		"oldBookingRetryRejected": true,
+		"history": true,
+		"correctionStaysWithOldMember": true,
+		"newOwnerBooking": true,
+		"secondTransferPreservesAttribution": true,
+		"allPassed": true
+	},
+	"priorPropertyTransferObserved": false,
+	"priorPropertyTransferRetained": true,
 	"priorPropertyChangeObserved": false,
 	"priorPropertyChangeRetained": true,
 	"farmRecords": {

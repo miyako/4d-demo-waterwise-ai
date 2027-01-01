@@ -58,6 +58,13 @@ property to a season; `ServiceAgreements` retain non-overlapping effective
 periods and terms. These latter records are informational, not booking gates.
 `PropertyChanges` record old and new names; property registration retries
 compare against the original name even after subsequent renames.
+`PropertyTransfers` record the previous and new member, reason, self-reported
+operator and timestamp. Transfers move every linked point atomically and reject
+outstanding bookings. New bookings snapshot their member. Legacy bookings
+resolve through their point until the first transfer, which freezes their
+member in the same transaction before changing ownership. Historical meter
+corrections and statements therefore remain with the original member. Rights
+stay with members; crop plans and informational agreements stay with properties.
 `CropPlanChanges` retain the old and new crop and area, reason and timestamp;
 recording retries compare against the original values after amendments.
 `AgreementChanges` retain previous and new terms and effective dates, a reason
