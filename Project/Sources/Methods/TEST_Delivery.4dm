@@ -4,7 +4,7 @@ var $point : cs.DeliveryPointsEntity
 var $account : cs.ApproversEntity
 var $original; $corrected : cs.DeliveryReadingsEntity
 var $audit : cs.MeterCorrectionsEntity
-var $post; $repeat; $correct; $repeatCorrect; $stale; $noReason; $oldBooking; $oldPost; $status; $before; $after : Object
+var $post; $repeat; $correct; $repeatCorrect; $stale; $noReason; $oldBooking; $oldPost; $status; $before; $after; $lateEvent : Object
 var $postKey; $correctionKey; $accountName; $password : Text
 var $oldDate : Date
 $booking:=ds.Bookings.get($bookingID)
@@ -15,6 +15,7 @@ If (Not($post.ok))
 	return New object("allPassed"; False; "error"; "Posting failed: "+$post.message)
 End if
 $repeat:=Delivery_Post($booking.ID; 10000; 10750; "Demo operator"; "Routine reading"; $postKey)
+$lateEvent:=Field_Record($booking.ID; "interruption"; "Demo operator"; "Too late"; Generate UUID)
 $after:=Member_Obligations($booking.seasonID; $booking.point.memberID)
 $accountName:="reading-test-"+Generate UUID
 $password:="test-"+Generate UUID
@@ -50,6 +51,7 @@ End if
 $report:=New object()
 $report.postedActualAndCharge:=($post.actualKL=750) & ($post.chargeCents=3375)
 $report.postDuplicateIdempotent:=($repeat.ok & $repeat.alreadyPosted & ($repeat.readingID=$post.readingID))
+$report.fieldEventAfterPostRejected:=Not($lateEvent.ok)
 $report.balanceUsesActual:=($before.ok & $after.ok & ($after.totalKL=($before.totalKL-50)))
 $report.reasonRequired:=Not($noReason.ok)
 $report.correctionAndCharge:=($correct.actualKL=800) & ($correct.chargeCents=3600)
@@ -60,4 +62,4 @@ If ($audit#Null)
 	$report.auditRetainsOriginal:=($original.endKL=10750) & ($corrected.endKL=10800) & ($audit.originalEndKL=10750) & ($audit.correctedEndKL=10800) & ($audit.correctionReason="Transcription error") & ($audit.approverID=$account.ID)
 End if
 $report.effectiveDatedTariff:=($oldPost.actualKL=200) & ($oldPost.chargeCents=600)
-$report.allPassed:=$report.postedActualAndCharge & $report.postDuplicateIdempotent & $report.balanceUsesActual & $report.reasonRequired & $report.correctionAndCharge & $report.correctionDuplicateIdempotent & $report.staleRejected & $report.auditRetainsOriginal & $report.effectiveDatedTariff
+$report.allPassed:=$report.postedActualAndCharge & $report.postDuplicateIdempotent & $report.fieldEventAfterPostRejected & $report.balanceUsesActual & $report.reasonRequired & $report.correctionAndCharge & $report.correctionDuplicateIdempotent & $report.staleRejected & $report.auditRetainsOriginal & $report.effectiveDatedTariff

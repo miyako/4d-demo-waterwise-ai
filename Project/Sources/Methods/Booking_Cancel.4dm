@@ -47,6 +47,10 @@ Try
 			$reason:="Only a scheduled booking can be cancelled."
 			throw(2957; $reason)
 		End if
+		If (ds.FieldEvents.query("bookingID = :1"; $booking.ID).length>0)
+			$reason:="This booking has been dispatched. Post its actual meter reading instead of cancelling."
+			throw(2960; $reason)
+		End if
 		ds.startTransaction()
 		$transactionOpen:=True
 		$cancellation:=ds.BookingCancellations.new()

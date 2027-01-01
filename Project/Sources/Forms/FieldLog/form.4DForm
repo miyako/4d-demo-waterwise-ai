@@ -1,0 +1,30 @@
+{
+  "$4d":{"version":"1","kind":"form"},
+  "windowSizingX":"fixed","windowSizingY":"fixed","windowMinWidth":820,"windowMinHeight":590,
+  "windowTitle":"Waterwise - field log","destination":"detailScreen",
+  "method":"method.4dm","events":["onLoad"],
+  "pages":[
+    {"objects":{}},
+    {"objects":{
+      "brand":{"type":"text","text":"WATERWISE   /   FIELD OPERATIONS","left":30,"top":25,"width":740,"height":22,"fontSize":12,"fontWeight":"bold"},
+      "title":{"type":"text","text":"Dispatch & interruptions","left":30,"top":62,"width":740,"height":38,"fontSize":27,"fontWeight":"bold"},
+      "info":{"type":"input","dataSource":"Form.info","dataSourceTypeHint":"text","enterable":false,"borderStyle":"none","left":30,"top":113,"width":750,"height":24},
+      "operatorLabel":{"type":"text","text":"Operator","left":30,"top":160,"width":110,"height":22},
+      "operator":{"type":"input","dataSource":"Form.operatorName","dataSourceTypeHint":"text","left":140,"top":155,"width":200,"height":28},
+      "noteLabel":{"type":"text","text":"Note / reason","left":365,"top":160,"width":110,"height":22},
+      "note":{"type":"input","dataSource":"Form.note","dataSourceTypeHint":"text","left":475,"top":155,"width":300,"height":28},
+      "dispatch":{"type":"button","text":"Dispatch","left":30,"top":205,"width":145,"height":28,"method":"ObjectMethods/dispatch.4dm","events":["onClick"]},
+      "interrupt":{"type":"button","text":"Interrupt","left":185,"top":205,"width":145,"height":28,"method":"ObjectMethods/interrupt.4dm","events":["onClick"]},
+      "resume":{"type":"button","text":"Resume","left":340,"top":205,"width":145,"height":28,"method":"ObjectMethods/resume.4dm","events":["onClick"]},
+      "hint":{"type":"text","text":"Interruptions require a reason. Capacity remains reserved until the meter is posted.","left":30,"top":248,"width":745,"height":22,"fontSize":12},
+      "events":{"type":"listbox","listboxType":"collection","dataSource":"Form.events","selectionMode":"single","resizingMode":"legacy","rowHeight":"28px","verticalAlign":"middle","left":30,"top":285,"width":745,"height":180,"columns":[
+        {"name":"eventColumn","dataSource":"This.eventType","width":120,"minWidth":100,"enterable":false,"header":{"name":"eventHeader","text":"Event"}},
+        {"name":"timeColumn","dataSource":"This.recordedAt","width":200,"minWidth":150,"enterable":false,"header":{"name":"timeHeader","text":"Recorded at"}},
+        {"name":"operatorColumn","dataSource":"This.operatorName","width":150,"minWidth":100,"enterable":false,"header":{"name":"operatorHeader","text":"Operator"}},
+        {"name":"noteColumn","dataSource":"This.eventNote","width":260,"minWidth":150,"enterable":false,"header":{"name":"noteHeader","text":"Note"}}
+      ]},
+      "status":{"type":"input","dataSource":"Form.notice","dataSourceTypeHint":"text","enterable":false,"borderStyle":"none","left":30,"top":485,"width":745,"height":34},
+      "close":{"type":"button","text":"Close","left":665,"top":535,"width":110,"height":28,"action":"cancel"}
+    }}
+  ]
+}

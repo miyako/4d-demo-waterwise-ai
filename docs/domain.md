@@ -45,6 +45,8 @@ rows for potentially affected members and scheduled bookings.
 `BookingCancellations` retain reason and operation identifier.
 `EntitlementChanges` retain the old and new entitlement and priority, reason
 and approver; changes affect future simulations, not approved snapshots.
+`FieldEvents` append dispatch, interruption and resumption entries to a
+booking, recording the operator, note and submission time.
 `SupplyObservations` are historical total supply measurements, not additive
 reservoir inventories. `PumpOutages` record unavailable windows. `WeatherCache`
 contains contextual external model data, not business supply.
@@ -59,6 +61,10 @@ scheduled volume with actual metered volume for balances; corrections append
 revisions. The stored charge is the rounded product of actual kL and the
 effective cents-per-ML rate divided by 1,000. A measured over-allocation is
 retained and flagged instead of being suppressed.
+
+Dispatch does not release the reserved capacity or alter the booked volume.
+After dispatch the operator must post the actual meter reading rather than
+cancel the booking; interruptions require a reason and may be resumed.
 
 Services use a common global semaphore and entity locks to serialize
 cooperating operations; they do not prevent arbitrary direct database writes.

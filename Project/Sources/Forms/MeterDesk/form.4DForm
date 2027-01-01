@@ -19,6 +19,7 @@
       "noteLabel":{"type":"text","text":"Note","left":380,"top":255,"width":145,"height":20},
       "note":{"type":"input","dataSource":"Form.operatorNote","dataSourceTypeHint":"text","left":525,"top":250,"width":260,"height":26},
       "post":{"type":"button","text":"Post reading","left":30,"top":294,"width":160,"height":28,"method":"ObjectMethods/post.4dm","events":["onClick"]},
+      "fieldLog":{"type":"button","text":"Dispatch / field log","left":205,"top":294,"width":180,"height":28,"method":"ObjectMethods/fieldLog.4dm","events":["onClick"]},
       "correctionHeading":{"type":"text","text":"Correct the latest end reading","left":30,"top":355,"width":600,"height":25,"fontSize":18,"fontWeight":"bold"},
       "correctedLabel":{"type":"text","text":"Corrected end kL","left":30,"top":397,"width":150,"height":20},
       "corrected":{"type":"input","dataSource":"Form.correctedEndKL","dataSourceTypeHint":"number","left":180,"top":392,"width":160,"height":26},

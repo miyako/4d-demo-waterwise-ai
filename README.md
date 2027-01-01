@@ -11,7 +11,8 @@ channels and pumps, delivery points and effective-dated tariffs.
 The image is a real 4D form capture using synthetic test data, composited onto
 a light background. [Dark appearance](site/public/images/season-dark-runtime.png),
 [delivery schedule](site/public/images/schedule-runtime.png) and
-[meter desk](site/public/images/meterdesk-runtime.png) captures are also
+[meter desk](site/public/images/meterdesk-runtime.png) and
+[field log](site/public/images/fieldlog-runtime.png) captures are also
 available. They are not evidence of mouse-driven acceptance testing.
 
 ## Run and explore
@@ -30,8 +31,9 @@ are not implemented.
    Approval is a separate action. Use **Delivery schedule** to book against
    remaining allocation, concurrent channel and shared-pump capacity, pump
    outages and channel restrictions.
-3. Select a delivery and open the meter desk to post readings or approve a
-   correction. A tariff effective on the delivery date determines the charge.
+3. Select a delivery and open the meter desk. Its field log records dispatch,
+   interruptions and resumption with operator notes; post readings or approve a
+   correction at the desk. A tariff effective on the delivery date determines the charge.
    Restrictions snapshot affected members and scheduled bookings; cancellation
    requires a reason and retains both the booking and its impact history.
 4. Search the persisted **Members & reports** register, approve an audited
@@ -55,9 +57,9 @@ endpoint is for non-commercial use under its [terms](https://open-meteo.com/en/t
 [Fresh-data](docs/evidence/acceptance-fresh.json) and
 [reopened-data](docs/evidence/acceptance-reopened.json) tests cover
 calculations, approval and rollback, capacity, restrictions, meter correction,
-tariffs, supply observations, cancellation, entitlement changes, report
-calculations, search and preference persistence. These are **targeted automated tests**, not the full
-business acceptance suite. The live weather request and subsequent cache reuse
+tariffs, supply observations, cancellation, entitlement changes, field-event
+transitions, report calculations, search and preference persistence. These are
+**targeted automated tests**, not the full business acceptance suite. The live weather request and subsequent cache reuse
 were exercised separately. Native PDF output was opened and inspected; a
 42-line pagination check produced three pages with all lines present.
 
@@ -103,8 +105,8 @@ npm run build
 ## Limitations
 
 See [domain and architecture notes](docs/domain.md). Properties, crop plans,
-service agreements, full member/infrastructure maintenance, dispatch and
-interruptions, reservoir/channel loss measurement, comprehensive analytics,
+service agreements, full member/infrastructure maintenance, reservoir/channel
+loss measurement, comprehensive analytics,
 issued-document snapshots and production security administration are not
 implemented. Pump outages overlapping scheduled deliveries are rejected until
 the commitments are reviewed and cancelled; channel restrictions instead
@@ -114,6 +116,11 @@ walkthrough are limited, and full interaction, concurrency, security and
 cross-platform validation remain outstanding. Semaphores protect cooperating
 services, not direct writes that bypass them. Appearance depends on the
 platform's 4D theme support.
+
+Field-event times are submission timestamps, not independently verified
+occurrence times. Dispatch retains the booking's full capacity and allocation
+reservation until the actual reading is posted; dispatched bookings cannot be
+cancelled. Operator names are self-reported, not authenticated.
 
 ## Work measurement
 

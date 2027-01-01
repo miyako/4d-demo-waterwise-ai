@@ -26,6 +26,14 @@ var $searchReport : Object
 var $pumpReport : Object
 var $cancelReport : Object
 var $rightsReport : Object
+var $fieldReport : Object
+var $priorFieldEvent : cs.FieldEventsEntity
+var $priorFieldID : Integer
+$priorFieldEvent:=ds.FieldEvents.all().first()
+$priorFieldID:=0
+If ($priorFieldEvent#Null)
+	$priorFieldID:=$priorFieldEvent.ID
+End if
 $ok:=Seed_Ensure()
 $before:=ds.Members.all().length
 $result:=Simulation_Proportional(700; 100)
@@ -59,9 +67,20 @@ Else
 End if
 $report.booking:=$bookingReport
 If ($bookingReport.allPassed)
+	$fieldReport:=TEST_Field($bookingReport.firstBookingID)
+Else
+	$fieldReport:=New object("allPassed"; False; "error"; "Booking prerequisite failed.")
+End if
+$report.fieldOperations:=$fieldReport
+$report.priorFieldHistoryObserved:=($priorFieldID>0)
+$report.priorFieldHistoryRetained:=True
+If ($priorFieldID>0)
+	$report.priorFieldHistoryRetained:=(ds.FieldEvents.get($priorFieldID)#Null)
+End if
+If ($fieldReport.allPassed)
 	$deliveryReport:=TEST_Delivery($bookingReport.firstBookingID)
 Else
-	$deliveryReport:=New object("allPassed"; False; "error"; "Booking prerequisite failed.")
+	$deliveryReport:=New object("allPassed"; False; "error"; "Field operations prerequisite failed.")
 End if
 $report.delivery:=$deliveryReport
 If ($deliveryReport.allPassed)
@@ -102,6 +121,6 @@ Else
 	$rightsReport:=New object("allPassed"; False; "error"; "Policy prerequisite failed.")
 End if
 $report.rights:=$rightsReport
-$report.allPassed:=$ok & ($before=12) & $result.ok & ($result.available=600) & ($result.entitlement=1260) & (Not($invalid.ok)) & $report.simulationDidNotChangeMemberCount & $report.seedAgain & $report.proportionalExact & $report.priorityExact & $report.zeroAndAmple & $report.invalidPoliciesRejected & $policyReport.allPassed & $bookingReport.allPassed & $deliveryReport.allPassed & $restrictionReport.allPassed & $pumpReport.allPassed & $cancelReport.allPassed & $documentReport.allPassed & $supplyReport.allPassed & $weatherReport.allPassed & $preferencesReport.allPassed & $searchReport.allPassed & $rightsReport.allPassed
+$report.allPassed:=$ok & ($before=12) & $result.ok & ($result.available=600) & ($result.entitlement=1260) & (Not($invalid.ok)) & $report.simulationDidNotChangeMemberCount & $report.seedAgain & $report.proportionalExact & $report.priorityExact & $report.zeroAndAmple & $report.invalidPoliciesRejected & $policyReport.allPassed & $bookingReport.allPassed & $fieldReport.allPassed & $report.priorFieldHistoryRetained & $deliveryReport.allPassed & $restrictionReport.allPassed & $pumpReport.allPassed & $cancelReport.allPassed & $documentReport.allPassed & $supplyReport.allPassed & $weatherReport.allPassed & $preferencesReport.allPassed & $searchReport.allPassed & $rightsReport.allPassed
 File("/PACKAGE/test-report.json").setText(JSON Stringify($report; *))
 QUIT 4D

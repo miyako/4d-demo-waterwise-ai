@@ -37,9 +37,26 @@
 		"commitmentPreserved": true,
 		"allPassed": true
 	},
+	"fieldOperations": {
+		"earlyRejected": true,
+		"dispatchRecorded": true,
+		"idempotent": true,
+		"keyMismatchRejected": true,
+		"reasonRequired": true,
+		"interruptionRecorded": true,
+		"duplicateTransitionRejected": true,
+		"resumed": true,
+		"cancellationRejected": true,
+		"reservationRetained": true,
+		"historyRetained": true,
+		"allPassed": true
+	},
+	"priorFieldHistoryObserved": false,
+	"priorFieldHistoryRetained": true,
 	"delivery": {
 		"postedActualAndCharge": true,
 		"postDuplicateIdempotent": true,
+		"fieldEventAfterPostRejected": true,
 		"balanceUsesActual": true,
 		"reasonRequired": true,
 		"correctionAndCharge": true,
