@@ -1,44 +1,76 @@
 # Waterwise
 
-**Status: incomplete prototype. Do not use for operational water decisions.**
+**Status: incomplete operational prototype. Do not use for real water decisions.**
 
-Waterwise explores a native 4D desktop application for an irrigation
-cooperative. The current prototype creates a demonstration season and twelve
-synthetic members, then calculates a **read-only proportional shortage
-scenario** from persisted entitlements. It does not create approved allocations.
+Waterwise is a native 4D desktop exploration of seasonal irrigation supply,
+allocation and delivery. A synthetic cooperative has 12 members, three
+channels and pumps, delivery points and effective-dated tariffs.
 
-![Actual 4D runtime form capture, composited onto a light background](site/public/images/season-runtime.png)
+![Native 4D season workspace showing a priority allocation scenario](site/public/images/season-runtime.png)
 
-The image is a capture of the native form in a running 4D instance, with its
-transparent background composited onto light grey. It is not evidence of a
-mouse-driven acceptance test.
+The image is a real 4D form capture using synthetic test data, composited onto
+a light background. [Dark appearance](site/public/images/season-dark-runtime.png),
+[delivery schedule](site/public/images/schedule-runtime.png) and
+[meter desk](site/public/images/meterdesk-runtime.png) captures are also
+available. They are not evidence of mouse-driven acceptance testing.
 
-## Run the prototype
+## Run and explore
 
-Open `Project/Waterwise.4DProject` in 4D 21.3 LTS and create a new data file.
-On the first launch, the application seeds an empty database with synthetic
-records in a transaction. It will not seed over a partially populated store.
-Choose **Simulate reduced supply** to see a proportional share for each member
-using 700 ML source supply less 100 ML reserve. The result is a preview only;
-values are rounded for display and no allocation is approved or saved. The
-scenario supply is currently fixed in code.
+Open `Project/Waterwise.4DProject` in 4D 21.3 LTS and create a **new data
+file**. On first launch the app seeds synthetic data only when business tables
+are empty; it never resets an existing store. Create the first local approver
+when prompted and retain the credentials: account recovery and administration
+are not implemented.
 
-The demonstration has 1,260 ML in entitlements, so the 600 ML scenario
-distributes at 600/1,260 of each entitlement before display rounding. Close and
-reopen the same data file to retain the seeded records.
+1. Use **Walkthrough** in the season workspace for the demonstration. Preview
+   proportional and priority allocations; previews are read-only. Approve a
+   preview with the local approver to save a policy revision and allocation
+   snapshots. **Policy history** displays earlier revisions.
+2. Record an observation in **Supply ledger** and copy it to a scenario.
+   Approval is a separate action. Use **Delivery schedule** to book against
+   remaining allocation, concurrent channel and shared-pump capacity, pump
+   outages and channel restrictions.
+3. Select a delivery and open the meter desk to post readings or approve a
+   correction. A tariff effective on the delivery date determines the charge.
+   Restrictions snapshot affected members and scheduled bookings; cancellation
+   requires a reason and retains both the booking and its impact history.
+4. Search the persisted **Members & reports** register, approve an audited
+   entitlement change, and export an
+   allocation certificate, member account or season reconciliation PDF to
+   the user's Documents folder. **Appearance** saves light, dark or inherited
+   settings outside business data.
+
+The **Weather** action fetches illustrative current conditions for the
+Shepparton area from [Open-Meteo](https://open-meteo.com/) with 4D's HTTP
+client. It stores retrieval time and source, reuses successful results for the
+local calendar day, and labels older cached data if a later request fails.
+Weather is contextual and never changes allocations. Open-Meteo data is
+attributed under [CC BY 4.0](https://open-meteo.com/en/licence); the free
+endpoint is for non-commercial use under its [terms](https://open-meteo.com/en/terms).
 
 ## Evidence and validation
 
-The project was compiled with 4D 21.3 LTS build 100719; the
-[compile result](docs/evidence/compile-4d-21-3.json) reports success and no
-errors. The [fresh-data test](docs/evidence/acceptance-fresh.json) and
-[reopened-data test](docs/evidence/acceptance-reopened.json) check seed
-idempotency, member count, the scenario's supply and entitlement totals,
-invalid reserve rejection and unchanged member count. These are narrow
-prototype checks, **not** acceptance tests for the full brief. No GUI click
-test or compiled-mode execution was performed.
+4D 21.3 LTS build 100719 compiled the project:
+[compile result](docs/evidence/compile-4d-21-3.json).
+[Fresh-data](docs/evidence/acceptance-fresh.json) and
+[reopened-data](docs/evidence/acceptance-reopened.json) tests cover
+calculations, approval and rollback, capacity, restrictions, meter correction,
+tariffs, supply observations, cancellation, entitlement changes, report
+calculations, search and preference persistence. These are **targeted automated tests**, not the full
+business acceptance suite. The live weather request and subsequent cache reuse
+were exercised separately. Native PDF output was opened and inspected; a
+42-line pagination check produced three pages with all lines present.
 
-To reproduce with the installed macOS tool4d (use a new data-file path):
+Sample native PDFs generated from synthetic persisted records:
+[allocation certificate](docs/evidence/sample-pdfs/allocation-certificate.pdf),
+[member account](docs/evidence/sample-pdfs/member-account.pdf), and
+[season reconciliation](docs/evidence/sample-pdfs/season-reconciliation.pdf).
+They are live-data demonstration reports, not numbered, issued or historically
+preserved documents.
+
+To reproduce the automated tests with the installed macOS tool4d, use a
+**disposable new data file**: the tests create approvals, bookings and
+disposable approver accounts.
 
 ```sh
 TOOL4D="/Applications/4D 21.3 LTS (100719)/tool4d.app/Contents/MacOS/tool4d"
@@ -50,17 +82,17 @@ mkdir -p Data
   --create-data --skip-onstartup
 ```
 
-Inspect `compile.json` and `test-report.json`; process exit alone is not a
-test result. Run the second command again without `--create-data` to exercise
-the same persisted records.
+Inspect `compile.json` and `test-report.json`; a zero process exit alone is
+not proof. Repeat the test command without `--create-data` to exercise the
+same persisted records. Tests run interpreted by tool4d; compilation is
+separate. No compiled-mode execution or GUI click test is claimed.
 
 ## Feature site and brochure
 
 The supplementary [Astro feature site](https://miyako.github.io/4d-demo-waterwise-ai/)
-includes the real 4D form capture and an original generated illustration.
-The [illustrated brochure](site/public/waterwise-brochure.pdf) is a static
-one-page overview rendered from the Astro brochure page, not a document
-generated from 4D business data.
+and [illustrated brochure](site/public/waterwise-brochure.pdf) include an
+original generated illustration and actual 4D form captures. The brochure is
+a static overview, not one of the native business reports.
 
 ```sh
 cd site
@@ -68,24 +100,27 @@ npm ci
 npm run build
 ```
 
-## Scope still missing
+## Limitations
 
-The [domain and design notes](docs/domain.md) describe the intended model.
-The implemented catalog contains only members and seasons; it does not yet
-model their full relationships. Policy comparison and approval, historical
-allocation versions, restrictions and their impacts, delivery requests and
-capacity constraints, meter correction audit, tariff effective dating,
-billing, documents and native PDF export, external APIs, search, analytics,
-preferences, themes, and an in-application tutorial are **not implemented**.
-The required end-to-end acceptance scenarios, full relational model, runtime
-interaction testing and production readiness remain outstanding.
+See [domain and architecture notes](docs/domain.md). Properties, crop plans,
+service agreements, full member/infrastructure maintenance, dispatch and
+interruptions, reservoir/channel loss measurement, comprehensive analytics,
+issued-document snapshots and production security administration are not
+implemented. Pump outages overlapping scheduled deliveries are rejected until
+the commitments are reviewed and cancelled; channel restrictions instead
+retain an impact snapshot. Bookings and restrictions are same-day windows.
+Restrictions are not yet editable or revocable. The sample dataset and
+walkthrough are limited, and full interaction, concurrency, security and
+cross-platform validation remain outstanding. Semaphores protect cooperating
+services, not direct writes that bypass them. Appearance depends on the
+platform's 4D theme support.
 
 ## Work measurement
 
-At 2027-01-01 15:56:46 JST, elapsed wall time since this session began at
-15:49:29 was 7 minutes 17 seconds. The local session usage log at that
-boundary recorded 4,307,975 input tokens (including 4,188,253 cache-read and
-119,584 cache-write tokens) and 23,018 output tokens across 46 model requests.
-These are cumulative request tokens, not unique context; later work and any
-separate image-generation usage are excluded. This is a snapshot, not a
+At 2027-01-01 16:32:03 JST, elapsed wall time since this session began at
+15:49:29 was 42 minutes 34 seconds. The local session usage log at that
+boundary recorded 32,915,223 input tokens (including 32,514,004 cache-read
+and 400,448 cache-write tokens) and 160,224 output tokens across 233 model
+requests. These are cumulative request tokens, not unique context; later work
+and separate image-generation usage are excluded. This is a snapshot, not a
 complete final tally.

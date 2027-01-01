@@ -1,0 +1,33 @@
+{
+  "$4d":{"version":"1","kind":"form"},
+  "windowSizingX":"fixed","windowSizingY":"fixed","windowMinWidth":1020,"windowMinHeight":650,
+  "windowTitle":"Waterwise - supply ledger","destination":"detailScreen",
+  "method":"method.4dm","events":["onLoad"],
+  "pages":[
+    {"objects":{}},
+    {"objects":{
+      "brand":{"type":"text","text":"WATERWISE   /   SUPPLY","left":30,"top":25,"width":750,"height":22,"fontSize":12,"fontWeight":"bold"},
+      "title":{"type":"text","text":"Supply observations","left":30,"top":62,"width":750,"height":38,"fontSize":28,"fontWeight":"bold"},
+      "intro":{"type":"text","text":"Record an observed total available supply. A scenario remains a separate, read-only preview.","left":30,"top":112,"width":930,"height":22,"fontSize":13},
+      "dateLabel":{"type":"text","text":"Observed on","left":30,"top":157,"width":110,"height":20},
+      "date":{"type":"input","dataSource":"Form.observedOn","dataSourceTypeHint":"date","left":30,"top":180,"width":130,"height":26},
+      "sourceLabel":{"type":"text","text":"Source / inspection","left":175,"top":157,"width":170,"height":20},
+      "source":{"type":"input","dataSource":"Form.sourceName","dataSourceTypeHint":"text","left":175,"top":180,"width":240,"height":26},
+      "availableLabel":{"type":"text","text":"Available kL","left":430,"top":157,"width":120,"height":20},
+      "available":{"type":"input","dataSource":"Form.availableKL","dataSourceTypeHint":"number","left":430,"top":180,"width":130,"height":26},
+      "noteLabel":{"type":"text","text":"Note","left":575,"top":157,"width":100,"height":20},
+      "note":{"type":"input","dataSource":"Form.note","dataSourceTypeHint":"text","left":575,"top":180,"width":260,"height":26},
+      "record":{"type":"button","text":"Record","left":850,"top":179,"width":125,"height":28,"method":"ObjectMethods/record.4dm","events":["onClick"]},
+      "observations":{"type":"listbox","listboxType":"collection","dataSource":"Form.observations","currentItemSource":"Form.selectedObservation","selectionMode":"single","resizingMode":"legacy","rowHeight":"28px","verticalAlign":"middle","left":30,"top":250,"width":945,"height":270,"columns":[
+        {"name":"dateColumn","dataSource":"This.observedOn","width":150,"minWidth":100,"enterable":false,"header":{"name":"dateHeader","text":"Observed"}},
+        {"name":"sourceColumn","dataSource":"This.sourceName","width":250,"minWidth":150,"enterable":false,"header":{"name":"sourceHeader","text":"Source"}},
+        {"name":"volumeColumn","dataSource":"This.availableKL","width":160,"minWidth":120,"enterable":false,"header":{"name":"volumeHeader","text":"Available kL"}},
+        {"name":"noteColumn","dataSource":"This.observationNote","width":320,"minWidth":150,"enterable":false,"header":{"name":"noteHeader","text":"Note"}}
+      ]},
+      "status":{"type":"input","dataSource":"Form.status","dataSourceTypeHint":"text","enterable":false,"borderStyle":"none","left":30,"top":540,"width":945,"height":24},
+      "new":{"type":"button","text":"New observation","left":30,"top":590,"width":170,"height":28,"method":"ObjectMethods/newObservation.4dm","events":["onClick"]},
+      "use":{"type":"button","text":"Use in scenario","left":210,"top":590,"width":170,"height":28,"method":"ObjectMethods/use.4dm","events":["onClick"]},
+      "close":{"type":"button","text":"Close","left":865,"top":590,"width":110,"height":28,"action":"cancel"}
+    }}
+  ]
+}

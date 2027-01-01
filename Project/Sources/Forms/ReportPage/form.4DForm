@@ -1,0 +1,14 @@
+{
+  "$4d":{"version":"1","kind":"form"},
+  "windowTitle":"Waterwise report","colorScheme":"light",
+  "pages":[
+    {"objects":{}},
+    {"objects":{
+      "brand":{"type":"text","text":"WATERWISE   /   VALLEY WATER COOPERATIVE","left":35,"top":28,"width":500,"height":18,"fontSize":11,"fontWeight":"bold"},
+      "title":{"type":"input","dataSource":"Form.title","dataSourceTypeHint":"text","enterable":false,"borderStyle":"none","left":35,"top":65,"width":500,"height":35,"fontSize":22,"fontWeight":"bold"},
+      "generated":{"type":"input","dataSource":"Form.generated","dataSourceTypeHint":"text","enterable":false,"borderStyle":"none","left":35,"top":112,"width":500,"height":20,"fontSize":10},
+      "body":{"type":"input","dataSource":"Form.body","dataSourceTypeHint":"text","enterable":false,"multiLine":true,"borderStyle":"none","left":35,"top":155,"width":500,"height":440,"fontSize":11},
+      "footer":{"type":"input","dataSource":"Form.footer","dataSourceTypeHint":"text","enterable":false,"borderStyle":"none","left":35,"top":640,"width":500,"height":18,"fontSize":9}
+    }}
+  ]
+}

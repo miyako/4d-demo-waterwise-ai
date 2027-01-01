@@ -7,6 +7,7 @@
     <field name="memberCode" uuid="F0010002000000000000000000000000" type="10" limiting_length="30" unique="true" not_null="true" never_null="true" id="2"/>
     <field name="memberName" uuid="F0010003000000000000000000000000" type="10" limiting_length="120" not_null="true" never_null="true" id="3"/>
     <field name="entitlementML" uuid="F0010004000000000000000000000000" type="6" not_null="true" id="4"/>
+    <field name="priorityRank" uuid="F0010005000000000000000000000000" type="4" id="5"/>
     <primary_key field_name="ID" field_uuid="F0010001000000000000000000000000"/>
   </table>
   <table name="Seasons" uuid="A0020000000000000000000000000000" id="2">
@@ -14,10 +15,272 @@
     <field name="seasonName" uuid="F0020002000000000000000000000000" type="10" limiting_length="80" not_null="true" never_null="true" id="2"/>
     <field name="supplyML" uuid="F0020003000000000000000000000000" type="6" not_null="true" id="3"/>
     <field name="reserveML" uuid="F0020004000000000000000000000000" type="6" not_null="true" id="4"/>
+    <field name="currentRevision" uuid="F0020005000000000000000000000000" type="4" id="5"/>
     <primary_key field_name="ID" field_uuid="F0020001000000000000000000000000"/>
   </table>
+  <table name="Approvers" uuid="A0030000000000000000000000000000" id="3">
+    <field name="ID" uuid="F0030001000000000000000000000000" type="4" unique="true" autosequence="true" not_null="true" id="1"/>
+    <field name="accountName" uuid="F0030002000000000000000000000000" type="10" limiting_length="80" unique="true" not_null="true" never_null="true" id="2"/>
+    <field name="passwordHash" uuid="F0030003000000000000000000000000" type="10" limiting_length="255" not_null="true" never_null="true" id="3"/>
+    <field name="enabled" uuid="F0030004000000000000000000000000" type="1" not_null="true" id="4"/>
+    <primary_key field_name="ID" field_uuid="F0030001000000000000000000000000"/>
+  </table>
+  <table name="PolicyVersions" uuid="A0040000000000000000000000000000" id="4">
+    <field name="ID" uuid="F0040001000000000000000000000000" type="4" unique="true" autosequence="true" not_null="true" id="1"/>
+    <field name="seasonID" uuid="F0040002000000000000000000000000" type="4" not_null="true" id="2"/>
+    <field name="revision" uuid="F0040003000000000000000000000000" type="4" not_null="true" id="3"/>
+    <field name="operationKey" uuid="F0040004000000000000000000000000" type="10" limiting_length="80" unique="true" not_null="true" never_null="true" id="4"/>
+    <field name="policyName" uuid="F0040005000000000000000000000000" type="10" limiting_length="30" not_null="true" never_null="true" id="5"/>
+    <field name="sourceKL" uuid="F0040006000000000000000000000000" type="6" not_null="true" id="6"/>
+    <field name="reserveKL" uuid="F0040007000000000000000000000000" type="6" not_null="true" id="7"/>
+    <field name="approverID" uuid="F0040008000000000000000000000000" type="4" not_null="true" id="8"/>
+    <field name="approvedAt" uuid="F0040009000000000000000000000000" type="10" limiting_length="40" not_null="true" never_null="true" id="9"/>
+    <primary_key field_name="ID" field_uuid="F0040001000000000000000000000000"/>
+  </table>
+  <table name="AllocationLines" uuid="A0050000000000000000000000000000" id="5">
+    <field name="ID" uuid="F0050001000000000000000000000000" type="4" unique="true" autosequence="true" not_null="true" id="1"/>
+    <field name="policyID" uuid="F0050002000000000000000000000000" type="4" not_null="true" id="2"/>
+    <field name="memberID" uuid="F0050003000000000000000000000000" type="4" not_null="true" id="3"/>
+    <field name="entitlementKL" uuid="F0050004000000000000000000000000" type="6" not_null="true" id="4"/>
+    <field name="allocatedKL" uuid="F0050005000000000000000000000000" type="6" not_null="true" id="5"/>
+    <field name="priorityRank" uuid="F0050006000000000000000000000000" type="4" not_null="true" id="6"/>
+    <primary_key field_name="ID" field_uuid="F0050001000000000000000000000000"/>
+  </table>
+  <table name="Channels" uuid="A0060000000000000000000000000000" id="6">
+    <field name="ID" uuid="F0060001000000000000000000000000" type="4" unique="true" autosequence="true" not_null="true" id="1"/>
+    <field name="channelCode" uuid="F0060002000000000000000000000000" type="10" limiting_length="30" unique="true" not_null="true" never_null="true" id="2"/>
+    <field name="channelName" uuid="F0060003000000000000000000000000" type="10" limiting_length="80" not_null="true" never_null="true" id="3"/>
+    <field name="capacityKLHour" uuid="F0060004000000000000000000000000" type="4" not_null="true" id="4"/>
+    <field name="pumpID" uuid="F0060005000000000000000000000000" type="4" id="5"/>
+    <primary_key field_name="ID" field_uuid="F0060001000000000000000000000000"/>
+  </table>
+  <table name="DeliveryPoints" uuid="A0070000000000000000000000000000" id="7">
+    <field name="ID" uuid="F0070001000000000000000000000000" type="4" unique="true" autosequence="true" not_null="true" id="1"/>
+    <field name="pointCode" uuid="F0070002000000000000000000000000" type="10" limiting_length="30" unique="true" not_null="true" never_null="true" id="2"/>
+    <field name="memberID" uuid="F0070003000000000000000000000000" type="4" not_null="true" id="3"/>
+    <field name="channelID" uuid="F0070004000000000000000000000000" type="4" not_null="true" id="4"/>
+    <primary_key field_name="ID" field_uuid="F0070001000000000000000000000000"/>
+  </table>
+  <table name="Bookings" uuid="A0080000000000000000000000000000" id="8">
+    <field name="ID" uuid="F0080001000000000000000000000000" type="4" unique="true" autosequence="true" not_null="true" id="1"/>
+    <field name="pointID" uuid="F0080002000000000000000000000000" type="4" not_null="true" id="2"/>
+    <field name="seasonID" uuid="F0080003000000000000000000000000" type="4" not_null="true" id="3"/>
+    <field name="serviceDate" uuid="F0080004000000000000000000000000" type="8" not_null="true" id="4"/>
+    <field name="startMinute" uuid="F0080005000000000000000000000000" type="4" not_null="true" id="5"/>
+    <field name="endMinute" uuid="F0080006000000000000000000000000" type="4" not_null="true" id="6"/>
+    <field name="flowKLHour" uuid="F0080007000000000000000000000000" type="4" not_null="true" id="7"/>
+    <field name="volumeKL" uuid="F0080008000000000000000000000000" type="4" not_null="true" id="8"/>
+    <field name="bookingState" uuid="F0080009000000000000000000000000" type="10" limiting_length="30" not_null="true" never_null="true" id="9"/>
+    <field name="operationKey" uuid="F0080010000000000000000000000000" type="10" limiting_length="80" unique="true" not_null="true" never_null="true" id="10"/>
+    <primary_key field_name="ID" field_uuid="F0080001000000000000000000000000"/>
+  </table>
+  <table name="Tariffs" uuid="A0090000000000000000000000000000" id="9">
+    <field name="ID" uuid="F0090001000000000000000000000000" type="4" unique="true" autosequence="true" not_null="true" id="1"/>
+    <field name="tariffName" uuid="F0090002000000000000000000000000" type="10" limiting_length="80" not_null="true" never_null="true" id="2"/>
+    <field name="effectiveOn" uuid="F0090003000000000000000000000000" type="8" unique="true" not_null="true" id="3"/>
+    <field name="centsPerML" uuid="F0090004000000000000000000000000" type="4" not_null="true" id="4"/>
+    <primary_key field_name="ID" field_uuid="F0090001000000000000000000000000"/>
+  </table>
+  <table name="DeliveryReadings" uuid="A0100000000000000000000000000000" id="10">
+    <field name="ID" uuid="F0100001000000000000000000000000" type="4" unique="true" autosequence="true" not_null="true" id="1"/>
+    <field name="bookingID" uuid="F0100002000000000000000000000000" type="4" not_null="true" id="2"/>
+    <field name="tariffID" uuid="F0100003000000000000000000000000" type="4" not_null="true" id="3"/>
+    <field name="revision" uuid="F0100004000000000000000000000000" type="4" not_null="true" id="4"/>
+    <field name="startKL" uuid="F0100005000000000000000000000000" type="6" not_null="true" id="5"/>
+    <field name="endKL" uuid="F0100006000000000000000000000000" type="6" not_null="true" id="6"/>
+    <field name="actualKL" uuid="F0100007000000000000000000000000" type="6" not_null="true" id="7"/>
+    <field name="rateCentsPerML" uuid="F0100008000000000000000000000000" type="4" not_null="true" id="8"/>
+    <field name="chargeCents" uuid="F0100009000000000000000000000000" type="6" not_null="true" id="9"/>
+    <field name="operationKey" uuid="F0100010000000000000000000000000" type="10" limiting_length="80" unique="true" not_null="true" never_null="true" id="10"/>
+    <field name="recordedAt" uuid="F0100011000000000000000000000000" type="10" limiting_length="40" not_null="true" never_null="true" id="11"/>
+    <field name="operatorNote" uuid="F0100012000000000000000000000000" type="14" never_null="true" id="12"/>
+    <field name="operatorName" uuid="F0100013000000000000000000000000" type="10" limiting_length="80" not_null="true" never_null="true" id="13"/>
+    <field name="overAllocation" uuid="F0100014000000000000000000000000" type="1" not_null="true" id="14"/>
+    <primary_key field_name="ID" field_uuid="F0100001000000000000000000000000"/>
+  </table>
+  <table name="MeterCorrections" uuid="A0110000000000000000000000000000" id="11">
+    <field name="ID" uuid="F0110001000000000000000000000000" type="4" unique="true" autosequence="true" not_null="true" id="1"/>
+    <field name="originalReadingID" uuid="F0110002000000000000000000000000" type="4" not_null="true" id="2"/>
+    <field name="correctedReadingID" uuid="F0110003000000000000000000000000" type="4" not_null="true" id="3"/>
+    <field name="approverID" uuid="F0110004000000000000000000000000" type="4" not_null="true" id="4"/>
+    <field name="originalEndKL" uuid="F0110005000000000000000000000000" type="6" not_null="true" id="5"/>
+    <field name="correctedEndKL" uuid="F0110006000000000000000000000000" type="6" not_null="true" id="6"/>
+    <field name="correctionReason" uuid="F0110007000000000000000000000000" type="14" not_null="true" never_null="true" id="7"/>
+    <field name="approvedAt" uuid="F0110008000000000000000000000000" type="10" limiting_length="40" not_null="true" never_null="true" id="8"/>
+    <primary_key field_name="ID" field_uuid="F0110001000000000000000000000000"/>
+  </table>
+  <table name="Restrictions" uuid="A0120000000000000000000000000000" id="12">
+    <field name="ID" uuid="F0120001000000000000000000000000" type="4" unique="true" autosequence="true" not_null="true" id="1"/>
+    <field name="seasonID" uuid="F0120002000000000000000000000000" type="4" not_null="true" id="2"/>
+    <field name="channelID" uuid="F0120003000000000000000000000000" type="4" not_null="true" id="3"/>
+    <field name="serviceDate" uuid="F0120004000000000000000000000000" type="8" not_null="true" id="4"/>
+    <field name="startMinute" uuid="F0120005000000000000000000000000" type="4" not_null="true" id="5"/>
+    <field name="endMinute" uuid="F0120006000000000000000000000000" type="4" not_null="true" id="6"/>
+    <field name="capacityKLHour" uuid="F0120007000000000000000000000000" type="4" not_null="true" id="7"/>
+    <field name="restrictionReason" uuid="F0120008000000000000000000000000" type="14" not_null="true" never_null="true" id="8"/>
+    <field name="approverID" uuid="F0120009000000000000000000000000" type="4" not_null="true" id="9"/>
+    <field name="appliedAt" uuid="F0120010000000000000000000000000" type="10" limiting_length="40" not_null="true" never_null="true" id="10"/>
+    <field name="operationKey" uuid="F0120011000000000000000000000000" type="10" limiting_length="80" unique="true" not_null="true" never_null="true" id="11"/>
+    <primary_key field_name="ID" field_uuid="F0120001000000000000000000000000"/>
+  </table>
+  <table name="RestrictionMembers" uuid="A0130000000000000000000000000000" id="13">
+    <field name="ID" uuid="F0130001000000000000000000000000" type="4" unique="true" autosequence="true" not_null="true" id="1"/>
+    <field name="restrictionID" uuid="F0130002000000000000000000000000" type="4" not_null="true" id="2"/>
+    <field name="memberID" uuid="F0130003000000000000000000000000" type="4" not_null="true" id="3"/>
+    <primary_key field_name="ID" field_uuid="F0130001000000000000000000000000"/>
+  </table>
+  <table name="RestrictionBookings" uuid="A0140000000000000000000000000000" id="14">
+    <field name="ID" uuid="F0140001000000000000000000000000" type="4" unique="true" autosequence="true" not_null="true" id="1"/>
+    <field name="restrictionID" uuid="F0140002000000000000000000000000" type="4" not_null="true" id="2"/>
+    <field name="bookingID" uuid="F0140003000000000000000000000000" type="4" not_null="true" id="3"/>
+    <primary_key field_name="ID" field_uuid="F0140001000000000000000000000000"/>
+  </table>
+  <table name="WeatherCache" uuid="A0150000000000000000000000000000" id="15">
+    <field name="ID" uuid="F0150001000000000000000000000000" type="4" unique="true" autosequence="true" not_null="true" id="1"/>
+    <field name="retrievedOn" uuid="F0150002000000000000000000000000" type="8" not_null="true" id="2"/>
+    <field name="retrievedAt" uuid="F0150003000000000000000000000000" type="10" limiting_length="40" not_null="true" never_null="true" id="3"/>
+    <field name="forecastTime" uuid="F0150004000000000000000000000000" type="10" limiting_length="40" not_null="true" never_null="true" id="4"/>
+    <field name="temperatureC" uuid="F0150005000000000000000000000000" type="6" not_null="true" id="5"/>
+    <field name="precipitationMM" uuid="F0150006000000000000000000000000" type="6" not_null="true" id="6"/>
+    <field name="sourceURL" uuid="F0150007000000000000000000000000" type="14" not_null="true" never_null="true" id="7"/>
+    <primary_key field_name="ID" field_uuid="F0150001000000000000000000000000"/>
+  </table>
+  <table name="SupplyObservations" uuid="A0160000000000000000000000000000" id="16">
+    <field name="ID" uuid="F0160001000000000000000000000000" type="4" unique="true" autosequence="true" not_null="true" id="1"/>
+    <field name="seasonID" uuid="F0160002000000000000000000000000" type="4" not_null="true" id="2"/>
+    <field name="observedOn" uuid="F0160003000000000000000000000000" type="8" not_null="true" id="3"/>
+    <field name="sourceName" uuid="F0160004000000000000000000000000" type="10" limiting_length="80" not_null="true" never_null="true" id="4"/>
+    <field name="availableKL" uuid="F0160005000000000000000000000000" type="6" not_null="true" id="5"/>
+    <field name="observationNote" uuid="F0160006000000000000000000000000" type="14" not_null="true" never_null="true" id="6"/>
+    <field name="recordedAt" uuid="F0160007000000000000000000000000" type="10" limiting_length="40" not_null="true" never_null="true" id="7"/>
+    <field name="operationKey" uuid="F0160008000000000000000000000000" type="10" limiting_length="80" unique="true" not_null="true" never_null="true" id="8"/>
+    <primary_key field_name="ID" field_uuid="F0160001000000000000000000000000"/>
+  </table>
+  <table name="Pumps" uuid="A0170000000000000000000000000000" id="17">
+    <field name="ID" uuid="F0170001000000000000000000000000" type="4" unique="true" autosequence="true" not_null="true" id="1"/>
+    <field name="pumpCode" uuid="F0170002000000000000000000000000" type="10" limiting_length="30" unique="true" not_null="true" never_null="true" id="2"/>
+    <field name="pumpName" uuid="F0170003000000000000000000000000" type="10" limiting_length="80" not_null="true" never_null="true" id="3"/>
+    <field name="capacityKLHour" uuid="F0170004000000000000000000000000" type="4" not_null="true" id="4"/>
+    <primary_key field_name="ID" field_uuid="F0170001000000000000000000000000"/>
+  </table>
+  <table name="PumpOutages" uuid="A0180000000000000000000000000000" id="18">
+    <field name="ID" uuid="F0180001000000000000000000000000" type="4" unique="true" autosequence="true" not_null="true" id="1"/>
+    <field name="pumpID" uuid="F0180002000000000000000000000000" type="4" not_null="true" id="2"/>
+    <field name="serviceDate" uuid="F0180003000000000000000000000000" type="8" not_null="true" id="3"/>
+    <field name="startMinute" uuid="F0180004000000000000000000000000" type="4" not_null="true" id="4"/>
+    <field name="endMinute" uuid="F0180005000000000000000000000000" type="4" not_null="true" id="5"/>
+    <field name="outageReason" uuid="F0180006000000000000000000000000" type="14" not_null="true" never_null="true" id="6"/>
+    <field name="operationKey" uuid="F0180007000000000000000000000000" type="10" limiting_length="80" unique="true" not_null="true" never_null="true" id="7"/>
+    <field name="recordedAt" uuid="F0180008000000000000000000000000" type="10" limiting_length="40" not_null="true" never_null="true" id="8"/>
+    <primary_key field_name="ID" field_uuid="F0180001000000000000000000000000"/>
+  </table>
+  <table name="BookingCancellations" uuid="A0190000000000000000000000000000" id="19">
+    <field name="ID" uuid="F0190001000000000000000000000000" type="4" unique="true" autosequence="true" not_null="true" id="1"/>
+    <field name="bookingID" uuid="F0190002000000000000000000000000" type="4" unique="true" not_null="true" id="2"/>
+    <field name="cancellationReason" uuid="F0190003000000000000000000000000" type="14" not_null="true" never_null="true" id="3"/>
+    <field name="operationKey" uuid="F0190004000000000000000000000000" type="10" limiting_length="80" unique="true" not_null="true" never_null="true" id="4"/>
+    <field name="cancelledAt" uuid="F0190005000000000000000000000000" type="10" limiting_length="40" not_null="true" never_null="true" id="5"/>
+    <primary_key field_name="ID" field_uuid="F0190001000000000000000000000000"/>
+  </table>
+  <table name="EntitlementChanges" uuid="A0200000000000000000000000000000" id="20">
+    <field name="ID" uuid="F0200001000000000000000000000000" type="4" unique="true" autosequence="true" not_null="true" id="1"/>
+    <field name="memberID" uuid="F0200002000000000000000000000000" type="4" not_null="true" id="2"/>
+    <field name="approverID" uuid="F0200003000000000000000000000000" type="4" not_null="true" id="3"/>
+    <field name="previousKL" uuid="F0200004000000000000000000000000" type="6" not_null="true" id="4"/>
+    <field name="newKL" uuid="F0200005000000000000000000000000" type="6" not_null="true" id="5"/>
+    <field name="previousRank" uuid="F0200006000000000000000000000000" type="4" not_null="true" id="6"/>
+    <field name="newRank" uuid="F0200007000000000000000000000000" type="4" not_null="true" id="7"/>
+    <field name="changeReason" uuid="F0200008000000000000000000000000" type="14" not_null="true" never_null="true" id="8"/>
+    <field name="operationKey" uuid="F0200009000000000000000000000000" type="10" limiting_length="80" unique="true" not_null="true" never_null="true" id="9"/>
+    <field name="changedAt" uuid="F0200010000000000000000000000000" type="10" limiting_length="40" not_null="true" never_null="true" id="10"/>
+    <primary_key field_name="ID" field_uuid="F0200001000000000000000000000000"/>
+  </table>
+  <relation name_Nto1="season" name_1toN="policyVersions" uuid="D0040002000000000000000000000000" auto_load_Nto1="false" auto_load_1toN="false" integrity="reject" state="1"><related_field kind="source"><field_ref uuid="F0040002000000000000000000000000" name="seasonID"><table_ref uuid="A0040000000000000000000000000000" name="PolicyVersions"/></field_ref></related_field><related_field kind="destination"><field_ref uuid="F0020001000000000000000000000000" name="ID"><table_ref uuid="A0020000000000000000000000000000" name="Seasons"/></field_ref></related_field></relation>
+  <relation name_Nto1="approver" name_1toN="approvedPolicies" uuid="D0040008000000000000000000000000" auto_load_Nto1="false" auto_load_1toN="false" integrity="reject" state="1"><related_field kind="source"><field_ref uuid="F0040008000000000000000000000000" name="approverID"><table_ref uuid="A0040000000000000000000000000000" name="PolicyVersions"/></field_ref></related_field><related_field kind="destination"><field_ref uuid="F0030001000000000000000000000000" name="ID"><table_ref uuid="A0030000000000000000000000000000" name="Approvers"/></field_ref></related_field></relation>
+  <relation name_Nto1="policy" name_1toN="allocationLines" uuid="D0050002000000000000000000000000" auto_load_Nto1="false" auto_load_1toN="false" integrity="reject" state="1"><related_field kind="source"><field_ref uuid="F0050002000000000000000000000000" name="policyID"><table_ref uuid="A0050000000000000000000000000000" name="AllocationLines"/></field_ref></related_field><related_field kind="destination"><field_ref uuid="F0040001000000000000000000000000" name="ID"><table_ref uuid="A0040000000000000000000000000000" name="PolicyVersions"/></field_ref></related_field></relation>
+  <relation name_Nto1="member" name_1toN="allocationLines" uuid="D0050003000000000000000000000000" auto_load_Nto1="false" auto_load_1toN="false" integrity="reject" state="1"><related_field kind="source"><field_ref uuid="F0050003000000000000000000000000" name="memberID"><table_ref uuid="A0050000000000000000000000000000" name="AllocationLines"/></field_ref></related_field><related_field kind="destination"><field_ref uuid="F0010001000000000000000000000000" name="ID"><table_ref uuid="A0010000000000000000000000000000" name="Members"/></field_ref></related_field></relation>
+  <relation name_Nto1="member" name_1toN="deliveryPoints" uuid="D0070003000000000000000000000000" auto_load_Nto1="false" auto_load_1toN="false" integrity="reject" state="1"><related_field kind="source"><field_ref uuid="F0070003000000000000000000000000" name="memberID"><table_ref uuid="A0070000000000000000000000000000" name="DeliveryPoints"/></field_ref></related_field><related_field kind="destination"><field_ref uuid="F0010001000000000000000000000000" name="ID"><table_ref uuid="A0010000000000000000000000000000" name="Members"/></field_ref></related_field></relation>
+  <relation name_Nto1="channel" name_1toN="deliveryPoints" uuid="D0070004000000000000000000000000" auto_load_Nto1="false" auto_load_1toN="false" integrity="reject" state="1"><related_field kind="source"><field_ref uuid="F0070004000000000000000000000000" name="channelID"><table_ref uuid="A0070000000000000000000000000000" name="DeliveryPoints"/></field_ref></related_field><related_field kind="destination"><field_ref uuid="F0060001000000000000000000000000" name="ID"><table_ref uuid="A0060000000000000000000000000000" name="Channels"/></field_ref></related_field></relation>
+  <relation name_Nto1="point" name_1toN="bookings" uuid="D0080002000000000000000000000000" auto_load_Nto1="false" auto_load_1toN="false" integrity="reject" state="1"><related_field kind="source"><field_ref uuid="F0080002000000000000000000000000" name="pointID"><table_ref uuid="A0080000000000000000000000000000" name="Bookings"/></field_ref></related_field><related_field kind="destination"><field_ref uuid="F0070001000000000000000000000000" name="ID"><table_ref uuid="A0070000000000000000000000000000" name="DeliveryPoints"/></field_ref></related_field></relation>
+  <relation name_Nto1="season" name_1toN="bookings" uuid="D0080003000000000000000000000000" auto_load_Nto1="false" auto_load_1toN="false" integrity="reject" state="1"><related_field kind="source"><field_ref uuid="F0080003000000000000000000000000" name="seasonID"><table_ref uuid="A0080000000000000000000000000000" name="Bookings"/></field_ref></related_field><related_field kind="destination"><field_ref uuid="F0020001000000000000000000000000" name="ID"><table_ref uuid="A0020000000000000000000000000000" name="Seasons"/></field_ref></related_field></relation>
+  <relation name_Nto1="booking" name_1toN="readings" uuid="D0100002000000000000000000000000" auto_load_Nto1="false" auto_load_1toN="false" integrity="reject" state="1"><related_field kind="source"><field_ref uuid="F0100002000000000000000000000000" name="bookingID"><table_ref uuid="A0100000000000000000000000000000" name="DeliveryReadings"/></field_ref></related_field><related_field kind="destination"><field_ref uuid="F0080001000000000000000000000000" name="ID"><table_ref uuid="A0080000000000000000000000000000" name="Bookings"/></field_ref></related_field></relation>
+  <relation name_Nto1="tariff" name_1toN="readings" uuid="D0100003000000000000000000000000" auto_load_Nto1="false" auto_load_1toN="false" integrity="reject" state="1"><related_field kind="source"><field_ref uuid="F0100003000000000000000000000000" name="tariffID"><table_ref uuid="A0100000000000000000000000000000" name="DeliveryReadings"/></field_ref></related_field><related_field kind="destination"><field_ref uuid="F0090001000000000000000000000000" name="ID"><table_ref uuid="A0090000000000000000000000000000" name="Tariffs"/></field_ref></related_field></relation>
+  <relation name_Nto1="originalReading" name_1toN="correctionsFrom" uuid="D0110002000000000000000000000000" auto_load_Nto1="false" auto_load_1toN="false" integrity="reject" state="1"><related_field kind="source"><field_ref uuid="F0110002000000000000000000000000" name="originalReadingID"><table_ref uuid="A0110000000000000000000000000000" name="MeterCorrections"/></field_ref></related_field><related_field kind="destination"><field_ref uuid="F0100001000000000000000000000000" name="ID"><table_ref uuid="A0100000000000000000000000000000" name="DeliveryReadings"/></field_ref></related_field></relation>
+  <relation name_Nto1="correctedReading" name_1toN="correctionsTo" uuid="D0110003000000000000000000000000" auto_load_Nto1="false" auto_load_1toN="false" integrity="reject" state="1"><related_field kind="source"><field_ref uuid="F0110003000000000000000000000000" name="correctedReadingID"><table_ref uuid="A0110000000000000000000000000000" name="MeterCorrections"/></field_ref></related_field><related_field kind="destination"><field_ref uuid="F0100001000000000000000000000000" name="ID"><table_ref uuid="A0100000000000000000000000000000" name="DeliveryReadings"/></field_ref></related_field></relation>
+  <relation name_Nto1="approver" name_1toN="meterCorrections" uuid="D0110004000000000000000000000000" auto_load_Nto1="false" auto_load_1toN="false" integrity="reject" state="1"><related_field kind="source"><field_ref uuid="F0110004000000000000000000000000" name="approverID"><table_ref uuid="A0110000000000000000000000000000" name="MeterCorrections"/></field_ref></related_field><related_field kind="destination"><field_ref uuid="F0030001000000000000000000000000" name="ID"><table_ref uuid="A0030000000000000000000000000000" name="Approvers"/></field_ref></related_field></relation>
+  <relation name_Nto1="season" name_1toN="restrictions" uuid="D0120002000000000000000000000000" auto_load_Nto1="false" auto_load_1toN="false" integrity="reject" state="1"><related_field kind="source"><field_ref uuid="F0120002000000000000000000000000" name="seasonID"><table_ref uuid="A0120000000000000000000000000000" name="Restrictions"/></field_ref></related_field><related_field kind="destination"><field_ref uuid="F0020001000000000000000000000000" name="ID"><table_ref uuid="A0020000000000000000000000000000" name="Seasons"/></field_ref></related_field></relation>
+  <relation name_Nto1="channel" name_1toN="restrictions" uuid="D0120003000000000000000000000000" auto_load_Nto1="false" auto_load_1toN="false" integrity="reject" state="1"><related_field kind="source"><field_ref uuid="F0120003000000000000000000000000" name="channelID"><table_ref uuid="A0120000000000000000000000000000" name="Restrictions"/></field_ref></related_field><related_field kind="destination"><field_ref uuid="F0060001000000000000000000000000" name="ID"><table_ref uuid="A0060000000000000000000000000000" name="Channels"/></field_ref></related_field></relation>
+  <relation name_Nto1="approver" name_1toN="restrictions" uuid="D0120009000000000000000000000000" auto_load_Nto1="false" auto_load_1toN="false" integrity="reject" state="1"><related_field kind="source"><field_ref uuid="F0120009000000000000000000000000" name="approverID"><table_ref uuid="A0120000000000000000000000000000" name="Restrictions"/></field_ref></related_field><related_field kind="destination"><field_ref uuid="F0030001000000000000000000000000" name="ID"><table_ref uuid="A0030000000000000000000000000000" name="Approvers"/></field_ref></related_field></relation>
+  <relation name_Nto1="restriction" name_1toN="affectedMembers" uuid="D0130002000000000000000000000000" auto_load_Nto1="false" auto_load_1toN="false" integrity="reject" state="1"><related_field kind="source"><field_ref uuid="F0130002000000000000000000000000" name="restrictionID"><table_ref uuid="A0130000000000000000000000000000" name="RestrictionMembers"/></field_ref></related_field><related_field kind="destination"><field_ref uuid="F0120001000000000000000000000000" name="ID"><table_ref uuid="A0120000000000000000000000000000" name="Restrictions"/></field_ref></related_field></relation>
+  <relation name_Nto1="member" name_1toN="restrictionImpacts" uuid="D0130003000000000000000000000000" auto_load_Nto1="false" auto_load_1toN="false" integrity="reject" state="1"><related_field kind="source"><field_ref uuid="F0130003000000000000000000000000" name="memberID"><table_ref uuid="A0130000000000000000000000000000" name="RestrictionMembers"/></field_ref></related_field><related_field kind="destination"><field_ref uuid="F0010001000000000000000000000000" name="ID"><table_ref uuid="A0010000000000000000000000000000" name="Members"/></field_ref></related_field></relation>
+  <relation name_Nto1="restriction" name_1toN="affectedBookings" uuid="D0140002000000000000000000000000" auto_load_Nto1="false" auto_load_1toN="false" integrity="reject" state="1"><related_field kind="source"><field_ref uuid="F0140002000000000000000000000000" name="restrictionID"><table_ref uuid="A0140000000000000000000000000000" name="RestrictionBookings"/></field_ref></related_field><related_field kind="destination"><field_ref uuid="F0120001000000000000000000000000" name="ID"><table_ref uuid="A0120000000000000000000000000000" name="Restrictions"/></field_ref></related_field></relation>
+  <relation name_Nto1="booking" name_1toN="restrictionImpacts" uuid="D0140003000000000000000000000000" auto_load_Nto1="false" auto_load_1toN="false" integrity="reject" state="1"><related_field kind="source"><field_ref uuid="F0140003000000000000000000000000" name="bookingID"><table_ref uuid="A0140000000000000000000000000000" name="RestrictionBookings"/></field_ref></related_field><related_field kind="destination"><field_ref uuid="F0080001000000000000000000000000" name="ID"><table_ref uuid="A0080000000000000000000000000000" name="Bookings"/></field_ref></related_field></relation>
+  <relation name_Nto1="season" name_1toN="supplyObservations" uuid="D0160002000000000000000000000000" auto_load_Nto1="false" auto_load_1toN="false" integrity="reject" state="1"><related_field kind="source"><field_ref uuid="F0160002000000000000000000000000" name="seasonID"><table_ref uuid="A0160000000000000000000000000000" name="SupplyObservations"/></field_ref></related_field><related_field kind="destination"><field_ref uuid="F0020001000000000000000000000000" name="ID"><table_ref uuid="A0020000000000000000000000000000" name="Seasons"/></field_ref></related_field></relation>
+  <relation name_Nto1="pump" name_1toN="channels" uuid="D0060005000000000000000000000000" auto_load_Nto1="false" auto_load_1toN="false" integrity="reject" state="1"><related_field kind="source"><field_ref uuid="F0060005000000000000000000000000" name="pumpID"><table_ref uuid="A0060000000000000000000000000000" name="Channels"/></field_ref></related_field><related_field kind="destination"><field_ref uuid="F0170001000000000000000000000000" name="ID"><table_ref uuid="A0170000000000000000000000000000" name="Pumps"/></field_ref></related_field></relation>
+  <relation name_Nto1="pump" name_1toN="outages" uuid="D0180002000000000000000000000000" auto_load_Nto1="false" auto_load_1toN="false" integrity="reject" state="1"><related_field kind="source"><field_ref uuid="F0180002000000000000000000000000" name="pumpID"><table_ref uuid="A0180000000000000000000000000000" name="PumpOutages"/></field_ref></related_field><related_field kind="destination"><field_ref uuid="F0170001000000000000000000000000" name="ID"><table_ref uuid="A0170000000000000000000000000000" name="Pumps"/></field_ref></related_field></relation>
+  <relation name_Nto1="booking" name_1toN="cancellations" uuid="D0190002000000000000000000000000" auto_load_Nto1="false" auto_load_1toN="false" integrity="reject" state="1"><related_field kind="source"><field_ref uuid="F0190002000000000000000000000000" name="bookingID"><table_ref uuid="A0190000000000000000000000000000" name="BookingCancellations"/></field_ref></related_field><related_field kind="destination"><field_ref uuid="F0080001000000000000000000000000" name="ID"><table_ref uuid="A0080000000000000000000000000000" name="Bookings"/></field_ref></related_field></relation>
+  <relation name_Nto1="member" name_1toN="entitlementChanges" uuid="D0200002000000000000000000000000" auto_load_Nto1="false" auto_load_1toN="false" integrity="reject" state="1"><related_field kind="source"><field_ref uuid="F0200002000000000000000000000000" name="memberID"><table_ref uuid="A0200000000000000000000000000000" name="EntitlementChanges"/></field_ref></related_field><related_field kind="destination"><field_ref uuid="F0010001000000000000000000000000" name="ID"><table_ref uuid="A0010000000000000000000000000000" name="Members"/></field_ref></related_field></relation>
+  <relation name_Nto1="approver" name_1toN="entitlementChanges" uuid="D0200003000000000000000000000000" auto_load_Nto1="false" auto_load_1toN="false" integrity="reject" state="1"><related_field kind="source"><field_ref uuid="F0200003000000000000000000000000" name="approverID"><table_ref uuid="A0200000000000000000000000000000" name="EntitlementChanges"/></field_ref></related_field><related_field kind="destination"><field_ref uuid="F0030001000000000000000000000000" name="ID"><table_ref uuid="A0030000000000000000000000000000" name="Approvers"/></field_ref></related_field></relation>
   <index kind="regular" unique_keys="true" uuid="C0010001000000000000000000000000" type="7"><field_ref uuid="F0010001000000000000000000000000" name="ID"><table_ref uuid="A0010000000000000000000000000000" name="Members"/></field_ref></index>
   <index kind="regular" unique_keys="true" uuid="C0010002000000000000000000000000" type="1"><field_ref uuid="F0010002000000000000000000000000" name="memberCode"><table_ref uuid="A0010000000000000000000000000000" name="Members"/></field_ref></index>
   <index kind="regular" unique_keys="true" uuid="C0020001000000000000000000000000" type="7"><field_ref uuid="F0020001000000000000000000000000" name="ID"><table_ref uuid="A0020000000000000000000000000000" name="Seasons"/></field_ref></index>
+  <index kind="regular" unique_keys="true" uuid="C0030001000000000000000000000000" type="7"><field_ref uuid="F0030001000000000000000000000000" name="ID"><table_ref uuid="A0030000000000000000000000000000" name="Approvers"/></field_ref></index>
+  <index kind="regular" unique_keys="true" uuid="C0030002000000000000000000000000" type="1"><field_ref uuid="F0030002000000000000000000000000" name="accountName"><table_ref uuid="A0030000000000000000000000000000" name="Approvers"/></field_ref></index>
+  <index kind="regular" unique_keys="true" uuid="C0040001000000000000000000000000" type="7"><field_ref uuid="F0040001000000000000000000000000" name="ID"><table_ref uuid="A0040000000000000000000000000000" name="PolicyVersions"/></field_ref></index>
+  <index kind="regular" uuid="C0040002000000000000000000000000" type="3"><field_ref uuid="F0040002000000000000000000000000" name="seasonID"><table_ref uuid="A0040000000000000000000000000000" name="PolicyVersions"/></field_ref></index>
+  <index kind="regular" unique_keys="true" uuid="C0040004000000000000000000000000" type="1"><field_ref uuid="F0040004000000000000000000000000" name="operationKey"><table_ref uuid="A0040000000000000000000000000000" name="PolicyVersions"/></field_ref></index>
+  <index kind="regular" uuid="C0040008000000000000000000000000" type="3"><field_ref uuid="F0040008000000000000000000000000" name="approverID"><table_ref uuid="A0040000000000000000000000000000" name="PolicyVersions"/></field_ref></index>
+  <index kind="regular" unique_keys="true" uuid="C0050001000000000000000000000000" type="7"><field_ref uuid="F0050001000000000000000000000000" name="ID"><table_ref uuid="A0050000000000000000000000000000" name="AllocationLines"/></field_ref></index>
+  <index kind="regular" uuid="C0050002000000000000000000000000" type="3"><field_ref uuid="F0050002000000000000000000000000" name="policyID"><table_ref uuid="A0050000000000000000000000000000" name="AllocationLines"/></field_ref></index>
+  <index kind="regular" uuid="C0050003000000000000000000000000" type="3"><field_ref uuid="F0050003000000000000000000000000" name="memberID"><table_ref uuid="A0050000000000000000000000000000" name="AllocationLines"/></field_ref></index>
+  <index kind="regular" unique_keys="true" uuid="C0060001000000000000000000000000" type="7"><field_ref uuid="F0060001000000000000000000000000" name="ID"><table_ref uuid="A0060000000000000000000000000000" name="Channels"/></field_ref></index>
+  <index kind="regular" unique_keys="true" uuid="C0060002000000000000000000000000" type="1"><field_ref uuid="F0060002000000000000000000000000" name="channelCode"><table_ref uuid="A0060000000000000000000000000000" name="Channels"/></field_ref></index>
+  <index kind="regular" unique_keys="true" uuid="C0070001000000000000000000000000" type="7"><field_ref uuid="F0070001000000000000000000000000" name="ID"><table_ref uuid="A0070000000000000000000000000000" name="DeliveryPoints"/></field_ref></index>
+  <index kind="regular" unique_keys="true" uuid="C0070002000000000000000000000000" type="1"><field_ref uuid="F0070002000000000000000000000000" name="pointCode"><table_ref uuid="A0070000000000000000000000000000" name="DeliveryPoints"/></field_ref></index>
+  <index kind="regular" uuid="C0070003000000000000000000000000" type="3"><field_ref uuid="F0070003000000000000000000000000" name="memberID"><table_ref uuid="A0070000000000000000000000000000" name="DeliveryPoints"/></field_ref></index>
+  <index kind="regular" uuid="C0070004000000000000000000000000" type="3"><field_ref uuid="F0070004000000000000000000000000" name="channelID"><table_ref uuid="A0070000000000000000000000000000" name="DeliveryPoints"/></field_ref></index>
+  <index kind="regular" unique_keys="true" uuid="C0080001000000000000000000000000" type="7"><field_ref uuid="F0080001000000000000000000000000" name="ID"><table_ref uuid="A0080000000000000000000000000000" name="Bookings"/></field_ref></index>
+  <index kind="regular" uuid="C0080002000000000000000000000000" type="3"><field_ref uuid="F0080002000000000000000000000000" name="pointID"><table_ref uuid="A0080000000000000000000000000000" name="Bookings"/></field_ref></index>
+  <index kind="regular" uuid="C0080003000000000000000000000000" type="3"><field_ref uuid="F0080003000000000000000000000000" name="seasonID"><table_ref uuid="A0080000000000000000000000000000" name="Bookings"/></field_ref></index>
+  <index kind="regular" unique_keys="true" uuid="C0080010000000000000000000000000" type="1"><field_ref uuid="F0080010000000000000000000000000" name="operationKey"><table_ref uuid="A0080000000000000000000000000000" name="Bookings"/></field_ref></index>
+  <index kind="regular" unique_keys="true" uuid="C0090001000000000000000000000000" type="7"><field_ref uuid="F0090001000000000000000000000000" name="ID"><table_ref uuid="A0090000000000000000000000000000" name="Tariffs"/></field_ref></index>
+  <index kind="regular" unique_keys="true" uuid="C0090003000000000000000000000000" type="1"><field_ref uuid="F0090003000000000000000000000000" name="effectiveOn"><table_ref uuid="A0090000000000000000000000000000" name="Tariffs"/></field_ref></index>
+  <index kind="regular" unique_keys="true" uuid="C0100001000000000000000000000000" type="7"><field_ref uuid="F0100001000000000000000000000000" name="ID"><table_ref uuid="A0100000000000000000000000000000" name="DeliveryReadings"/></field_ref></index>
+  <index kind="regular" uuid="C0100002000000000000000000000000" type="3"><field_ref uuid="F0100002000000000000000000000000" name="bookingID"><table_ref uuid="A0100000000000000000000000000000" name="DeliveryReadings"/></field_ref></index>
+  <index kind="regular" uuid="C0100003000000000000000000000000" type="3"><field_ref uuid="F0100003000000000000000000000000" name="tariffID"><table_ref uuid="A0100000000000000000000000000000" name="DeliveryReadings"/></field_ref></index>
+  <index kind="regular" unique_keys="true" uuid="C0100010000000000000000000000000" type="1"><field_ref uuid="F0100010000000000000000000000000" name="operationKey"><table_ref uuid="A0100000000000000000000000000000" name="DeliveryReadings"/></field_ref></index>
+  <index kind="regular" unique_keys="true" uuid="C0110001000000000000000000000000" type="7"><field_ref uuid="F0110001000000000000000000000000" name="ID"><table_ref uuid="A0110000000000000000000000000000" name="MeterCorrections"/></field_ref></index>
+  <index kind="regular" uuid="C0110002000000000000000000000000" type="3"><field_ref uuid="F0110002000000000000000000000000" name="originalReadingID"><table_ref uuid="A0110000000000000000000000000000" name="MeterCorrections"/></field_ref></index>
+  <index kind="regular" uuid="C0110003000000000000000000000000" type="3"><field_ref uuid="F0110003000000000000000000000000" name="correctedReadingID"><table_ref uuid="A0110000000000000000000000000000" name="MeterCorrections"/></field_ref></index>
+  <index kind="regular" uuid="C0110004000000000000000000000000" type="3"><field_ref uuid="F0110004000000000000000000000000" name="approverID"><table_ref uuid="A0110000000000000000000000000000" name="MeterCorrections"/></field_ref></index>
+  <index kind="regular" unique_keys="true" uuid="C0120001000000000000000000000000" type="7"><field_ref uuid="F0120001000000000000000000000000" name="ID"><table_ref uuid="A0120000000000000000000000000000" name="Restrictions"/></field_ref></index>
+  <index kind="regular" uuid="C0120002000000000000000000000000" type="3"><field_ref uuid="F0120002000000000000000000000000" name="seasonID"><table_ref uuid="A0120000000000000000000000000000" name="Restrictions"/></field_ref></index>
+  <index kind="regular" uuid="C0120003000000000000000000000000" type="3"><field_ref uuid="F0120003000000000000000000000000" name="channelID"><table_ref uuid="A0120000000000000000000000000000" name="Restrictions"/></field_ref></index>
+  <index kind="regular" uuid="C0120009000000000000000000000000" type="3"><field_ref uuid="F0120009000000000000000000000000" name="approverID"><table_ref uuid="A0120000000000000000000000000000" name="Restrictions"/></field_ref></index>
+  <index kind="regular" unique_keys="true" uuid="C0120011000000000000000000000000" type="1"><field_ref uuid="F0120011000000000000000000000000" name="operationKey"><table_ref uuid="A0120000000000000000000000000000" name="Restrictions"/></field_ref></index>
+  <index kind="regular" unique_keys="true" uuid="C0130001000000000000000000000000" type="7"><field_ref uuid="F0130001000000000000000000000000" name="ID"><table_ref uuid="A0130000000000000000000000000000" name="RestrictionMembers"/></field_ref></index>
+  <index kind="regular" uuid="C0130002000000000000000000000000" type="3"><field_ref uuid="F0130002000000000000000000000000" name="restrictionID"><table_ref uuid="A0130000000000000000000000000000" name="RestrictionMembers"/></field_ref></index>
+  <index kind="regular" uuid="C0130003000000000000000000000000" type="3"><field_ref uuid="F0130003000000000000000000000000" name="memberID"><table_ref uuid="A0130000000000000000000000000000" name="RestrictionMembers"/></field_ref></index>
+  <index kind="regular" unique_keys="true" uuid="C0140001000000000000000000000000" type="7"><field_ref uuid="F0140001000000000000000000000000" name="ID"><table_ref uuid="A0140000000000000000000000000000" name="RestrictionBookings"/></field_ref></index>
+  <index kind="regular" uuid="C0140002000000000000000000000000" type="3"><field_ref uuid="F0140002000000000000000000000000" name="restrictionID"><table_ref uuid="A0140000000000000000000000000000" name="RestrictionBookings"/></field_ref></index>
+  <index kind="regular" uuid="C0140003000000000000000000000000" type="3"><field_ref uuid="F0140003000000000000000000000000" name="bookingID"><table_ref uuid="A0140000000000000000000000000000" name="RestrictionBookings"/></field_ref></index>
+  <index kind="regular" unique_keys="true" uuid="C0150001000000000000000000000000" type="7"><field_ref uuid="F0150001000000000000000000000000" name="ID"><table_ref uuid="A0150000000000000000000000000000" name="WeatherCache"/></field_ref></index>
+  <index kind="regular" uuid="C0150002000000000000000000000000" type="3"><field_ref uuid="F0150002000000000000000000000000" name="retrievedOn"><table_ref uuid="A0150000000000000000000000000000" name="WeatherCache"/></field_ref></index>
+  <index kind="regular" unique_keys="true" uuid="C0160001000000000000000000000000" type="7"><field_ref uuid="F0160001000000000000000000000000" name="ID"><table_ref uuid="A0160000000000000000000000000000" name="SupplyObservations"/></field_ref></index>
+  <index kind="regular" uuid="C0160002000000000000000000000000" type="3"><field_ref uuid="F0160002000000000000000000000000" name="seasonID"><table_ref uuid="A0160000000000000000000000000000" name="SupplyObservations"/></field_ref></index>
+  <index kind="regular" unique_keys="true" uuid="C0160008000000000000000000000000" type="1"><field_ref uuid="F0160008000000000000000000000000" name="operationKey"><table_ref uuid="A0160000000000000000000000000000" name="SupplyObservations"/></field_ref></index>
+  <index kind="regular" uuid="C0060005000000000000000000000000" type="3"><field_ref uuid="F0060005000000000000000000000000" name="pumpID"><table_ref uuid="A0060000000000000000000000000000" name="Channels"/></field_ref></index>
+  <index kind="regular" unique_keys="true" uuid="C0170001000000000000000000000000" type="7"><field_ref uuid="F0170001000000000000000000000000" name="ID"><table_ref uuid="A0170000000000000000000000000000" name="Pumps"/></field_ref></index>
+  <index kind="regular" unique_keys="true" uuid="C0170002000000000000000000000000" type="1"><field_ref uuid="F0170002000000000000000000000000" name="pumpCode"><table_ref uuid="A0170000000000000000000000000000" name="Pumps"/></field_ref></index>
+  <index kind="regular" unique_keys="true" uuid="C0180001000000000000000000000000" type="7"><field_ref uuid="F0180001000000000000000000000000" name="ID"><table_ref uuid="A0180000000000000000000000000000" name="PumpOutages"/></field_ref></index>
+  <index kind="regular" uuid="C0180002000000000000000000000000" type="3"><field_ref uuid="F0180002000000000000000000000000" name="pumpID"><table_ref uuid="A0180000000000000000000000000000" name="PumpOutages"/></field_ref></index>
+  <index kind="regular" unique_keys="true" uuid="C0180007000000000000000000000000" type="1"><field_ref uuid="F0180007000000000000000000000000" name="operationKey"><table_ref uuid="A0180000000000000000000000000000" name="PumpOutages"/></field_ref></index>
+  <index kind="regular" unique_keys="true" uuid="C0190001000000000000000000000000" type="7"><field_ref uuid="F0190001000000000000000000000000" name="ID"><table_ref uuid="A0190000000000000000000000000000" name="BookingCancellations"/></field_ref></index>
+  <index kind="regular" unique_keys="true" uuid="C0190002000000000000000000000000" type="3"><field_ref uuid="F0190002000000000000000000000000" name="bookingID"><table_ref uuid="A0190000000000000000000000000000" name="BookingCancellations"/></field_ref></index>
+  <index kind="regular" unique_keys="true" uuid="C0190004000000000000000000000000" type="1"><field_ref uuid="F0190004000000000000000000000000" name="operationKey"><table_ref uuid="A0190000000000000000000000000000" name="BookingCancellations"/></field_ref></index>
+  <index kind="regular" unique_keys="true" uuid="C0200001000000000000000000000000" type="7"><field_ref uuid="F0200001000000000000000000000000" name="ID"><table_ref uuid="A0200000000000000000000000000000" name="EntitlementChanges"/></field_ref></index>
+  <index kind="regular" uuid="C0200002000000000000000000000000" type="3"><field_ref uuid="F0200002000000000000000000000000" name="memberID"><table_ref uuid="A0200000000000000000000000000000" name="EntitlementChanges"/></field_ref></index>
+  <index kind="regular" uuid="C0200003000000000000000000000000" type="3"><field_ref uuid="F0200003000000000000000000000000" name="approverID"><table_ref uuid="A0200000000000000000000000000000" name="EntitlementChanges"/></field_ref></index>
+  <index kind="regular" unique_keys="true" uuid="C0200009000000000000000000000000" type="1"><field_ref uuid="F0200009000000000000000000000000" name="operationKey"><table_ref uuid="A0200000000000000000000000000000" name="EntitlementChanges"/></field_ref></index>
   <base_extra><journal_file journal_file_enabled="false"/></base_extra>
 </base>

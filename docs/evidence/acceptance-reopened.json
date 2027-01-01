@@ -7,5 +7,128 @@
 	"invalidRejected": true,
 	"simulationDidNotChangeMemberCount": true,
 	"seedAgain": true,
+	"proportionalExact": true,
+	"priorityExact": true,
+	"zeroAndAmple": true,
+	"invalidPoliciesRejected": true,
+	"policy": {
+		"bootstrapTested": false,
+		"bootstrapSafe": true,
+		"deniedUnauthorized": true,
+		"firstApproved": true,
+		"duplicateIdempotent": true,
+		"staleRejected": true,
+		"secondApproved": true,
+		"previousVersionRetained": true,
+		"exactWriteCounts": true,
+		"transactionRollback": true,
+		"allPassed": true
+	},
+	"booking": {
+		"firstBooked": true,
+		"duplicateIdempotent": true,
+		"touchingWindowsAllowed": true,
+		"disjointOverlapsAllowed": true,
+		"overCapacityRejected": true,
+		"unallocatedRejected": true,
+		"impossibleVolumeRejected": true,
+		"exactWriteCount": true,
+		"firstBookingID": 8,
+		"commitmentPreserved": true,
+		"allPassed": true
+	},
+	"delivery": {
+		"postedActualAndCharge": true,
+		"postDuplicateIdempotent": true,
+		"balanceUsesActual": true,
+		"reasonRequired": true,
+		"correctionAndCharge": true,
+		"correctionDuplicateIdempotent": true,
+		"staleRejected": true,
+		"auditRetainsOriginal": true,
+		"effectiveDatedTariff": true,
+		"allPassed": true
+	},
+	"restriction": {
+		"applied": true,
+		"membersIdentified": true,
+		"bookingsIdentified": true,
+		"duplicateIdempotent": true,
+		"keyMismatchRejected": true,
+		"newOverlapRejected": true,
+		"outsideWindowAllowed": true,
+		"existingBookingsPreserved": true,
+		"impactPersisted": true,
+		"allPassed": true
+	},
+	"pump": {
+		"sharedPumpCapacityEnforced": true,
+		"conflictRejected": true,
+		"recorded": true,
+		"idempotent": true,
+		"outageEnforced": true,
+		"touchingAllowed": true,
+		"commitmentsPreserved": true,
+		"allPassed": true
+	},
+	"cancellation": {
+		"reasonRequired": true,
+		"postedRejected": true,
+		"cancelled": true,
+		"idempotent": true,
+		"balanceReleased": true,
+		"auditRetained": true,
+		"impactRetained": true,
+		"oldRequestNotRebooked": true,
+		"allPassed": true
+	},
+	"documents": {
+		"certificateBuilt": true,
+		"statementBuilt": true,
+		"reconciliationBuilt": true,
+		"unknownRejected": true,
+		"allPassed": true
+	},
+	"supply": {
+		"recorded": true,
+		"idempotent": true,
+		"keyMismatchRejected": true,
+		"invalidRejected": true,
+		"oneRecord": true,
+		"policyUnchanged": true,
+		"allPassed": true
+	},
+	"weatherParsing": {
+		"validParsed": true,
+		"wrongTypeRejected": true,
+		"missingRejected": true,
+		"badRangeRejected": true,
+		"allPassed": true
+	},
+	"preferences": {
+		"missingDefaultsToSystem": true,
+		"saved": true,
+		"persisted": true,
+		"invalidRejected": true,
+		"corruptReported": true,
+		"allPassed": true
+	},
+	"search": {
+		"nameFound": true,
+		"codeFound": true,
+		"noMatch": true,
+		"clearRestoresAll": true,
+		"allPassed": true
+	},
+	"rights": {
+		"unauthorizedRejected": true,
+		"changed": true,
+		"idempotent": true,
+		"staleRejected": true,
+		"snapshotUnchanged": true,
+		"restored": true,
+		"auditCount": true,
+		"allPassed": true
+	},
 	"allPassed": true
 }

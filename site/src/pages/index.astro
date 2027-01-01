@@ -6,7 +6,7 @@ const base = import.meta.env.BASE_URL;
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="description" content="Waterwise is an early native 4D prototype exploring transparent water allocation for irrigation cooperatives." />
+    <meta name="description" content="Waterwise is a native 4D prototype for transparent irrigation allocation, scheduling, metering and member reports." />
     <title>Waterwise — A clearer view of water</title>
     <style>
       :root { color-scheme: light; --ink:#163c38; --muted:#506b60; --cream:#f6f5ea; --acid:#d5e493; --line:#b6c8b7; }
@@ -49,6 +49,7 @@ const base = import.meta.env.BASE_URL;
       figure { margin:0; }
       figure img { width:100%; display:block; border:1px solid #b9c9b9; border-radius:5px; box-shadow:0 20px 55px #183e371a; }
       figcaption { color:var(--muted); font-size:12px; margin-top:15px; line-height:1.5; }
+      .gallery { display:grid; grid-template-columns:repeat(2,1fr); gap:28px; margin-top:60px; }
       .status { background:#f4e3cb; border-left:4px solid #c17a49; padding:20px 24px; line-height:1.6; font-size:14px; margin-top:35px; }
       .status strong { display:block; }
       .closing { display:flex; justify-content:space-between; gap:40px; align-items:end; }
@@ -61,7 +62,7 @@ const base = import.meta.env.BASE_URL;
         .hero:after { background:linear-gradient(90deg,rgba(246,245,234,.97),rgba(246,245,234,.75) 65%,rgba(246,245,234,.25)); }
         .strap .wrap { flex-wrap:wrap; } .strap span:last-child { display:none; }
         section { padding-block:70px; } .section-head,.shot { grid-template-columns:1fr; gap:25px; }
-        .features { grid-template-columns:1fr; } .feature { min-height:0; } .closing { display:block; } .closing .button { margin-top:30px; }
+        .features,.gallery { grid-template-columns:1fr; } .feature { min-height:0; } .closing { display:block; } .closing .button { margin-top:30px; }
         footer .wrap { display:block; } footer .wrap span { display:block; margin-top:10px; }
       }
     </style>
@@ -77,7 +78,7 @@ const base = import.meta.env.BASE_URL;
         <div class="wrap" style="width:100%"><div class="hero-content">
           <div class="eyebrow">A water cooperative, in balance</div>
           <h1>A clearer view<br />of water.</h1>
-          <p class="intro">Exploring a more transparent way to understand seasonal water supply and member entitlements.</p>
+          <p class="intro">A native workspace connecting seasonal supply, member shares and the deliveries that depend on them.</p>
           <a class="button" href="#prototype">Explore the prototype <span>↘</span></a>
         </div></div>
       </div>
@@ -85,14 +86,18 @@ const base = import.meta.env.BASE_URL;
       <section id="approach" class="wrap">
         <div class="section-head"><div class="eyebrow">01 / The opportunity</div><div><h2>Every drop has a story.<br />Every share needs a basis.</h2><p>In a dry season, a cooperative needs more than a number. It needs a clear account of the water available and the people who depend on it.</p></div></div>
         <div class="features">
-          <article class="feature"><span class="number">01 / UNDERSTAND</span><h3>Start with supply</h3><p>Separate the season's source volume from its reserve to reveal the water available for distribution.</p></article>
-          <article class="feature"><span class="number">02 / EXPLORE</span><h3>Compare a scenario</h3><p>See how a reduced supply would affect proportional shares without writing approved allocations.</p></article>
-          <article class="feature"><span class="number">03 / EXPLAIN</span><h3>Keep the basis visible</h3><p>Connect an entitlement to a calculation, making a complex decision easier to discuss with members.</p></article>
+          <article class="feature"><span class="number">01 / UNDERSTAND</span><h3>Start with supply</h3><p>Record an inspection, separate source water from reserves, and explore proportional or priority-based shares.</p></article>
+          <article class="feature"><span class="number">02 / OPERATE</span><h3>Protect commitments</h3><p>Approve a versioned policy, schedule against allocation and capacity, and retain restriction impacts.</p></article>
+          <article class="feature"><span class="number">03 / EXPLAIN</span><h3>Keep the basis visible</h3><p>Post actual meter readings, retain corrections, and generate member and season reports from stored data.</p></article>
         </div>
       </section>
       <section id="prototype" class="showcase"><div class="wrap">
-        <div class="shot"><div><div class="eyebrow">02 / In the application</div><h2>Built for the desk, not the browser.</h2><p>The current native 4D prototype seeds a small demonstration season and calculates a read-only proportional scenario from stored member entitlements.</p><div class="status"><strong>Early prototype</strong>Scheduling, approved allocations, billing, documents, API integration and the other operational workflows are not implemented. Do not use for real water decisions.</div></div>
-          <figure><img src={`${base}images/season-runtime.png`} alt="The actual Waterwise 4D season workspace showing the demonstration season and a button to simulate reduced supply." /><figcaption>Actual 4D runtime form capture, composited onto a light background. The screen shows the initial state, before running the scenario.</figcaption></figure>
+        <div class="shot"><div><div class="eyebrow">02 / In the application</div><h2>Built for the desk, not the browser.</h2><p>The native 4D prototype connects a synthetic season, member allocations, delivery schedules, meter readings and native PDF reports. Weather context comes from Open-Meteo and is not used to make allocation decisions.</p><div class="status"><strong>Work in progress</strong>This is not operational software. Important business workflows, production administration and full GUI acceptance testing remain incomplete.</div></div>
+          <figure><img src={`${base}images/season-runtime.png`} alt="Actual Waterwise 4D season workspace displaying a priority allocation scenario." /><figcaption>Actual 4D runtime form capture with synthetic data, composited onto a light background. It is not a mouse-driven acceptance test.</figcaption></figure>
+        </div>
+        <div class="gallery">
+          <figure><img src={`${base}images/schedule-runtime.png`} alt="Actual 4D delivery schedule listing synthetic bookings and their states." /><figcaption>Delivery schedule and capacity workflow.</figcaption></figure>
+          <figure><img src={`${base}images/memberregister-runtime.png`} alt="Actual 4D member register listing synthetic members." /><figcaption>Member search and data-driven report export.</figcaption></figure>
         </div>
       </div></section>
       <section class="wrap closing"><div><div class="eyebrow">03 / A shared resource</div><h2 style="margin-top:22px">Better decisions begin<br />with a clearer picture.</h2><p>See the project notes and implementation boundary, or take the illustrated overview with you.</p></div><a class="button" href={`${base}brochure/`}>Open the brochure <span>↗</span></a></section>

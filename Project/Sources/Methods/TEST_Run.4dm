@@ -4,11 +4,104 @@ var $result : Object
 var $invalid : Object
 var $before : Integer
 var $report : Object
+var $calculator : cs.AllocationScenario
+var $priority : Object
+var $zero : Object
+var $ample : Object
+var $fractional : Object
+var $unknown : Object
+var $i : Integer
+var $rowsValid : Boolean
+var $row : Object
+var $sum : Real
+var $policyReport : Object
+var $bookingReport : Object
+var $deliveryReport : Object
+var $restrictionReport : Object
+var $weatherReport : Object
+var $documentReport : Object
+var $supplyReport : Object
+var $preferencesReport : Object
+var $searchReport : Object
+var $pumpReport : Object
+var $cancelReport : Object
+var $rightsReport : Object
 $ok:=Seed_Ensure()
 $before:=ds.Members.all().length
 $result:=Simulation_Proportional(700; 100)
 $invalid:=Simulation_Proportional(10; 20)
+$calculator:=cs.AllocationScenario.new()
+$priority:=$calculator.calculate(700; 100; "priority")
+$zero:=$calculator.calculate(100; 100; "proportional")
+$ample:=$calculator.calculate(2000; 100; "proportional")
+$fractional:=$calculator.calculate(1.0001; 0; "priority")
+$unknown:=$calculator.calculate(700; 100; "unknown")
+$sum:=0
+$rowsValid:=True
+For ($i; 0; $priority.rows.length-1)
+	$row:=$priority.rows[$i]
+	$sum:=$sum+$row.allocationKL
+	If (($row.allocationKL<0) | ($row.allocationKL>$row.entitlementKL))
+		$rowsValid:=False
+	End if
+End for
 $report:=New object("seeded"; $ok; "memberCount"; $before; "simulationOK"; $result.ok; "availableML"; $result.available; "entitlementML"; $result.entitlement; "invalidRejected"; Not($invalid.ok); "simulationDidNotChangeMemberCount"; (ds.Members.all().length=$before); "seedAgain"; Seed_Ensure())
-$report.allPassed:=$ok & ($before=12) & $result.ok & ($result.available=600) & ($result.entitlement=1260) & (Not($invalid.ok)) & $report.simulationDidNotChangeMemberCount & $report.seedAgain
+$report.proportionalExact:=($result.allocatedKL=600000)
+$report.priorityExact:=($priority.ok & ($priority.allocatedKL=600000) & ($sum=600000) & $rowsValid & ($priority.rows[0].allocationKL=50000) & ($priority.rows[8].allocationKL=0))
+$report.zeroAndAmple:=($zero.ok & ($zero.allocatedKL=0) & $ample.ok & ($ample.allocatedKL=1260000))
+$report.invalidPoliciesRejected:=(Not($fractional.ok) & Not($unknown.ok))
+$policyReport:=TEST_Policy()
+$report.policy:=$policyReport
+If ($policyReport.allPassed)
+	$bookingReport:=TEST_Booking()
+Else
+	$bookingReport:=New object("allPassed"; False; "error"; "Policy prerequisite failed.")
+End if
+$report.booking:=$bookingReport
+If ($bookingReport.allPassed)
+	$deliveryReport:=TEST_Delivery($bookingReport.firstBookingID)
+Else
+	$deliveryReport:=New object("allPassed"; False; "error"; "Booking prerequisite failed.")
+End if
+$report.delivery:=$deliveryReport
+If ($deliveryReport.allPassed)
+	$restrictionReport:=TEST_Restriction($bookingReport.firstBookingID)
+Else
+	$restrictionReport:=New object("allPassed"; False; "error"; "Delivery prerequisite failed.")
+End if
+$report.restriction:=$restrictionReport
+If ($restrictionReport.allPassed)
+	$pumpReport:=TEST_Pump($bookingReport.firstBookingID)
+Else
+	$pumpReport:=New object("allPassed"; False; "error"; "Restriction prerequisite failed.")
+End if
+$report.pump:=$pumpReport
+If ($pumpReport.allPassed)
+	$cancelReport:=TEST_Cancel($bookingReport.firstBookingID)
+Else
+	$cancelReport:=New object("allPassed"; False; "error"; "Pump prerequisite failed.")
+End if
+$report.cancellation:=$cancelReport
+If ($deliveryReport.allPassed)
+	$documentReport:=TEST_Reports($bookingReport.firstBookingID)
+Else
+	$documentReport:=New object("allPassed"; False; "error"; "Delivery prerequisite failed.")
+End if
+$report.documents:=$documentReport
+$supplyReport:=TEST_Supply()
+$report.supply:=$supplyReport
+$weatherReport:=TEST_Weather()
+$report.weatherParsing:=$weatherReport
+$preferencesReport:=TEST_Preferences()
+$report.preferences:=$preferencesReport
+$searchReport:=TEST_MemberSearch()
+$report.search:=$searchReport
+If ($policyReport.allPassed)
+	$rightsReport:=TEST_Rights()
+Else
+	$rightsReport:=New object("allPassed"; False; "error"; "Policy prerequisite failed.")
+End if
+$report.rights:=$rightsReport
+$report.allPassed:=$ok & ($before=12) & $result.ok & ($result.available=600) & ($result.entitlement=1260) & (Not($invalid.ok)) & $report.simulationDidNotChangeMemberCount & $report.seedAgain & $report.proportionalExact & $report.priorityExact & $report.zeroAndAmple & $report.invalidPoliciesRejected & $policyReport.allPassed & $bookingReport.allPassed & $deliveryReport.allPassed & $restrictionReport.allPassed & $pumpReport.allPassed & $cancelReport.allPassed & $documentReport.allPassed & $supplyReport.allPassed & $weatherReport.allPassed & $preferencesReport.allPassed & $searchReport.allPassed & $rightsReport.allPassed
 File("/PACKAGE/test-report.json").setText(JSON Stringify($report; *))
 QUIT 4D

@@ -32,8 +32,44 @@ The latter is better for reconciling scarce supply and preserving a clear
 audit trail without making geographic data a prerequisite. A map could later
 complement, rather than replace, the operational ledger.
 
+## Implemented model and services
+
+`Members` have many `DeliveryPoints`; each point belongs to a `Channel`, and
+channels can share a `Pump`. A `Season` has many `PolicyVersions`, each with
+immutable `AllocationLines` snapshotting entitlement, priority and allocated
+volume. `Bookings` connect a point to a season and time window. `Tariffs` are
+effective-dated; each posted `DeliveryReading` snapshots the rate and charge.
+`MeterCorrections` link the original and corrected reading and approver.
+`Restrictions` record channel/date/time capacity limits and retain junction
+rows for potentially affected members and scheduled bookings.
+`BookingCancellations` retain reason and operation identifier.
+`EntitlementChanges` retain the old and new entitlement and priority, reason
+and approver; changes affect future simulations, not approved snapshots.
+`SupplyObservations` are historical total supply measurements, not additive
+reservoir inventories. `PumpOutages` record unavailable windows. `WeatherCache`
+contains contextual external model data, not business supply.
+
+The `AllocationScenario` class is read-only and calculates whole kL, with
+deterministic residual distribution. `Policy_Commit` recomputes a preview,
+checks the expected revision and current obligations, then creates the policy
+and all member snapshots in one transaction. Booking checks the maximum
+simultaneous channel flow and shared-pump flow at interval boundaries, as well
+as restrictions, outages and member obligations. Delivery posting replaces a
+scheduled volume with actual metered volume for balances; corrections append
+revisions. The stored charge is the rounded product of actual kL and the
+effective cents-per-ML rate divided by 1,000. A measured over-allocation is
+retained and flagged instead of being suppressed.
+
+Services use a common global semaphore and entity locks to serialize
+cooperating operations; they do not prevent arbitrary direct database writes.
+Operation identifiers protect retries, and transactions protect multi-record
+state changes. A local bootstrap approver uses 4D password hashing, but there
+is no role administration, recovery or production security assessment.
+Documents are generated from live records and are not issued-document
+snapshots; loss is explicitly unavailable without upstream measurements.
+
 ## Implementation boundary
 
-The domain above is the intended model, not a claim that every entity or
-workflow is implemented. Refer to the README for the current executable scope
-and validation evidence.
+The business model above is the intended model, not a claim that every entity
+or workflow is implemented. Refer to the README for missing features,
+deployment limitations and validation evidence.
