@@ -3,9 +3,11 @@ var $property : cs.PropertiesEntity
 var $season : cs.SeasonsEntity
 var $crop : cs.CropPlansEntity
 var $change : cs.CropPlanChangesEntity
+var $agreementChange : cs.AgreementChangesEntity
 var $agreement; $nextAgreement : cs.ServiceAgreementsEntity
 var $badArea; $cropResult; $cropRepeat; $cropMismatch; $badDates; $agreementResult; $agreementRepeat; $overlap; $next; $status; $amended; $amendRepeat; $amendMismatch; $stale; $noReason; $recordRetry; $seedAmend; $seedRestore : Object
-var $cropKey; $agreementKey; $code; $nextCode; $amendKey : Text
+var $agreementAmend; $agreementAmendRepeat; $agreementAmendMismatch; $agreementStale; $agreementNoReason; $agreementOverlap; $agreementRecordRetry; $seedAgreementAmend; $seedAgreementRestore : Object
+var $cropKey; $agreementKey; $code; $nextCode; $amendKey; $agreementAmendKey; $seedTerms : Text
 var $cleanupOK : Boolean
 var $seedArea : Real
 $property:=ds.Properties.all().first()
@@ -51,6 +53,27 @@ $report.cropHistoryRetained:=False
 If ($change#Null)
 	$report.cropHistoryRetained:=($change.previousName="Test crop") & ($change.previousAreaHa=12.5) & ($change.newName="Changed crop") & ($change.newAreaHa=14) & ($change.changeReason="Revised plan")
 End if
+$agreementAmendKey:=Generate UUID
+$agreementNoReason:=Agreement_Amend($agreement.ID; !2029/01/01!; !2029/01/31!; "Test terms"; !2029/01/01!; !2029/01/31!; "Revised terms"; ""; Generate UUID)
+$agreementOverlap:=Agreement_Amend($agreement.ID; !2029/01/01!; !2029/01/31!; "Test terms"; !2029/01/01!; !2029/02/01!; "Revised terms"; "Revision"; Generate UUID)
+$agreementAmend:=Agreement_Amend($agreement.ID; !2029/01/01!; !2029/01/31!; "Test terms"; !2029/01/01!; !2029/01/31!; "Revised terms"; "Revision"; $agreementAmendKey)
+$agreementAmendRepeat:=Agreement_Amend($agreement.ID; !2029/01/01!; !2029/01/31!; "Test terms"; !2029/01/01!; !2029/01/31!; "Revised terms"; "Revision"; $agreementAmendKey)
+$agreementAmendMismatch:=Agreement_Amend($agreement.ID; !2029/01/01!; !2029/01/31!; "Test terms"; !2029/01/01!; !2029/01/31!; "Different terms"; "Revision"; $agreementAmendKey)
+$agreementStale:=Agreement_Amend($agreement.ID; !2029/01/01!; !2029/01/31!; "Test terms"; !2029/01/01!; !2029/01/31!; "Stale terms"; "Late"; Generate UUID)
+$agreementRecordRetry:=Agreement_Record($property.ID; $code; !2029/01/01!; !2029/01/31!; "Test terms"; $agreementKey)
+$agreement:=ds.ServiceAgreements.get($agreement.ID)
+$agreementChange:=ds.AgreementChanges.query("operationKey === :1"; $agreementAmendKey).first()
+$report.agreementAmended:=($agreementAmend.ok & ($agreement.terms="Revised terms"))
+$report.agreementReasonRequired:=Not($agreementNoReason.ok)
+$report.agreementOverlapRejected:=Not($agreementOverlap.ok)
+$report.agreementAmendIdempotent:=($agreementAmendRepeat.ok & $agreementAmendRepeat.alreadySaved)
+$report.agreementAmendMismatchRejected:=Not($agreementAmendMismatch.ok)
+$report.agreementStaleRejected:=Not($agreementStale.ok)
+$report.agreementRecordRetryAfterAmendment:=($agreementRecordRetry.ok & $agreementRecordRetry.alreadySaved & ($agreementRecordRetry.agreementID=$agreement.ID))
+$report.agreementHistoryRetained:=False
+If ($agreementChange#Null)
+	$report.agreementHistoryRetained:=($agreementChange.previousTerms="Test terms") & ($agreementChange.newTerms="Revised terms") & ($agreementChange.changeReason="Revision")
+End if
 $cleanupOK:=True
 If ($change#Null)
 	$status:=$change.drop()
@@ -58,6 +81,10 @@ If ($change#Null)
 End if
 $status:=$crop.drop()
 $cleanupOK:=$cleanupOK & $status.success
+If ($agreementChange#Null)
+	$status:=$agreementChange.drop()
+	$cleanupOK:=$cleanupOK & $status.success
+End if
 $status:=$agreement.drop()
 $cleanupOK:=$cleanupOK & $status.success
 If ($next.ok)
@@ -74,4 +101,12 @@ If ($seedAmend.ok)
 	$seedRestore:=Crop_Amend($crop.ID; $crop.cropName; $seedArea+1; $crop.cropName; $seedArea; "Restore test data"; Generate UUID)
 End if
 $report.seedCropRestored:=($seedAmend.ok & $seedRestore.ok)
-$report.allPassed:=$report.invalidAreaRejected & $report.cropPersisted & $report.cropIdempotent & $report.cropKeyMismatchRejected & $report.cropAmended & $report.amendmentReasonRequired & $report.amendmentIdempotent & $report.amendmentKeyMismatchRejected & $report.staleAmendmentRejected & $report.cropRecordRetryAfterAmendment & $report.cropHistoryRetained & $report.invalidDatesRejected & $report.agreementPersisted & $report.agreementIdempotent & $report.inclusiveOverlapRejected & $report.nextDayAllowed & $report.fixtureRemoved & $report.seedCropRestored
+$agreement:=ds.ServiceAgreements.query("propertyID = :1 order by ID asc"; $property.ID).first()
+$seedTerms:=$agreement.terms
+$seedAgreementAmend:=Agreement_Amend($agreement.ID; $agreement.startsOn; $agreement.endsOn; $seedTerms; $agreement.startsOn; $agreement.endsOn; $seedTerms+" test"; "Test revision"; Generate UUID)
+$seedAgreementRestore:=New object("ok"; False)
+If ($seedAgreementAmend.ok)
+	$seedAgreementRestore:=Agreement_Amend($agreement.ID; $agreement.startsOn; $agreement.endsOn; $seedTerms+" test"; $agreement.startsOn; $agreement.endsOn; $seedTerms; "Restore test data"; Generate UUID)
+End if
+$report.seedAgreementRestored:=($seedAgreementAmend.ok & $seedAgreementRestore.ok)
+$report.allPassed:=$report.invalidAreaRejected & $report.cropPersisted & $report.cropIdempotent & $report.cropKeyMismatchRejected & $report.cropAmended & $report.amendmentReasonRequired & $report.amendmentIdempotent & $report.amendmentKeyMismatchRejected & $report.staleAmendmentRejected & $report.cropRecordRetryAfterAmendment & $report.cropHistoryRetained & $report.invalidDatesRejected & $report.agreementPersisted & $report.agreementIdempotent & $report.inclusiveOverlapRejected & $report.nextDayAllowed & $report.agreementAmended & $report.agreementReasonRequired & $report.agreementOverlapRejected & $report.agreementAmendIdempotent & $report.agreementAmendMismatchRejected & $report.agreementStaleRejected & $report.agreementRecordRetryAfterAmendment & $report.agreementHistoryRetained & $report.fixtureRemoved & $report.seedCropRestored & $report.seedAgreementRestored

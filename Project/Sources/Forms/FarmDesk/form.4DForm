@@ -22,6 +22,7 @@
         {"name":"seasonColumn","dataSource":"This.season.seasonName","width":225,"minWidth":150,"enterable":false,"header":{"name":"seasonHeader","text":"Season"}}
       ]},
       "agreementHeading":{"type":"text","text":"Service agreements","left":30,"top":365,"width":500,"height":24,"fontSize":18,"fontWeight":"bold"},
+      "amendAgreement":{"type":"button","text":"Amend selected","left":690,"top":362,"width":160,"height":30,"method":"ObjectMethods/amendAgreement.4dm","events":["onClick"]},
       "agreementLabel":{"type":"text","text":"Reference","left":30,"top":405,"width":100,"height":22},
       "agreement":{"type":"input","dataSource":"Form.agreementCode","dataSourceTypeHint":"text","left":130,"top":400,"width":170,"height":28},
       "startLabel":{"type":"text","text":"From","left":325,"top":405,"width":55,"height":22},
@@ -31,7 +32,7 @@
       "termsLabel":{"type":"text","text":"Terms","left":30,"top":450,"width":100,"height":22},
       "terms":{"type":"input","dataSource":"Form.terms","dataSourceTypeHint":"text","left":130,"top":445,"width":520,"height":28},
       "addAgreement":{"type":"button","text":"Add agreement","left":690,"top":444,"width":160,"height":30,"method":"ObjectMethods/addAgreement.4dm","events":["onClick"]},
-      "agreements":{"type":"listbox","listboxType":"collection","dataSource":"Form.agreements","selectionMode":"single","resizingMode":"legacy","rowHeight":"26px","verticalAlign":"middle","left":30,"top":490,"width":820,"height":110,"columns":[
+      "agreements":{"type":"listbox","listboxType":"collection","dataSource":"Form.agreements","currentItemSource":"Form.selectedAgreement","selectionMode":"single","resizingMode":"legacy","rowHeight":"26px","verticalAlign":"middle","left":30,"top":490,"width":820,"height":110,"columns":[
         {"name":"agreementColumn","dataSource":"This.agreementCode","width":180,"minWidth":120,"enterable":false,"header":{"name":"agreementHeader","text":"Reference"}},
         {"name":"startColumn","dataSource":"This.startsOn","width":140,"minWidth":100,"enterable":false,"header":{"name":"startHeader","text":"From"}},
         {"name":"endColumn","dataSource":"This.endsOn","width":140,"minWidth":100,"enterable":false,"header":{"name":"endHeader","text":"To"}},

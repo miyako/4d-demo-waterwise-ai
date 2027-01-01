@@ -1,15 +1,17 @@
 #DECLARE($propertyID : Integer; $agreementCode : Text; $startsOn : Date; $endsOn : Date; $terms : Text; $operationKey : Text) -> $result : Object
 var $property : cs.PropertiesEntity
 var $agreement : cs.ServiceAgreementsEntity
+var $firstChange : cs.AgreementChangesEntity
 var $status : Object
-var $reason : Text
+var $reason; $originalTerms : Text
+var $originalStart; $originalEnd : Date
 var $guardHeld; $locked : Boolean
 $result:=New object("ok"; False; "message"; "")
 $guardHeld:=False
 $locked:=False
 $reason:="The service agreement could not be saved."
 Try
-	If ((Length(Replace string($agreementCode; " "; ""))=0) | (Length($agreementCode)>30) | (Length(Replace string($terms; " "; ""))=0) | ($startsOn=!00/00/00!) | ($endsOn=!00/00/00!) | ($endsOn<$startsOn) | ($operationKey="") | (Length($operationKey)>80))
+	If ((Length(Replace string($agreementCode; " "; ""))=0) | (Length($agreementCode)>30) | (Not(Agreement_Valid($startsOn; $endsOn; $terms))) | ($operationKey="") | (Length($operationKey)>80))
 		$reason:="Enter an agreement code, valid inclusive dates and terms."
 		throw(3501; $reason)
 	End if
@@ -20,7 +22,16 @@ Try
 	$guardHeld:=True
 	$agreement:=ds.ServiceAgreements.query("operationKey === :1"; $operationKey).first()
 	If ($agreement#Null)
-		If (($agreement.propertyID#$propertyID) | ($agreement.agreementCode#$agreementCode) | ($agreement.startsOn#$startsOn) | ($agreement.endsOn#$endsOn) | ($agreement.terms#$terms))
+		$originalStart:=$agreement.startsOn
+		$originalEnd:=$agreement.endsOn
+		$originalTerms:=$agreement.terms
+		$firstChange:=ds.AgreementChanges.query("agreementID = :1 order by ID asc"; $agreement.ID).first()
+		If ($firstChange#Null)
+			$originalStart:=$firstChange.previousStart
+			$originalEnd:=$firstChange.previousEnd
+			$originalTerms:=$firstChange.previousTerms
+		End if
+		If (($agreement.propertyID#$propertyID) | ($agreement.agreementCode#$agreementCode) | ($originalStart#$startsOn) | ($originalEnd#$endsOn) | ($originalTerms#$terms))
 			$reason:="This operation identifier belongs to another agreement."
 			throw(3503; $reason)
 		End if

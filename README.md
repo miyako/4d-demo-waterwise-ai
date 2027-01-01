@@ -17,8 +17,9 @@ a light background. [Dark appearance](site/public/images/season-dark-runtime.png
 [property desk](site/public/images/propertydesk-runtime.png),
 [property name history](site/public/images/propertyhistory-runtime.png) and
 [crop plans and agreements](site/public/images/farmdesk-runtime.png),
-[crop amendments](site/public/images/cropamend-runtime.png), and
-[water-use desk](site/public/images/channelbalance-runtime.png), and
+[crop amendments](site/public/images/cropamend-runtime.png),
+[agreement amendments](site/public/images/agreementamend-runtime.png),
+[water-use desk](site/public/images/channelbalance-runtime.png),
 [issued-document history](site/public/images/documenthistory-runtime.png) and
 [tariff desk](site/public/images/tariffdesk-runtime.png)
 captures are also available. They are not evidence of mouse-driven acceptance testing.
@@ -77,8 +78,8 @@ endpoint is for non-commercial use under its [terms](https://open-meteo.com/en/t
 [reopened-data](docs/evidence/acceptance-reopened.json) tests cover
 calculations, approval and rollback, capacity, restrictions, meter correction,
 tariff approval and effective dates, supply observations, cancellation, entitlement changes, field-event
-transitions, member and property registration and rename history, crop amendments
-and agreement records,
+transitions, member and property registration and rename history, crop and
+agreement amendments and their retained histories,
 measured channel balances and latest-revision delivery totals,
 issued-document snapshots and reprints, report calculations, search and
 preference persistence. These are
@@ -154,9 +155,9 @@ occurrence times. Dispatch retains the booking's full capacity and allocation
 reservation until the actual reading is posted; dispatched bookings cannot be
 cancelled. Operator names are self-reported, not authenticated.
 Crop plans and agreements are informational and do not enforce eligibility or
-change allocations. Crop amendments retain their previous values and reason;
-agreements cannot yet be amended or revoked, and new agreements for the same
-property cannot overlap. Older unlinked points can be linked when
+change allocations. Amendments retain their previous values and reason, but
+operator attribution is not authenticated. Agreements cannot yet be revoked,
+and agreement periods for the same property cannot overlap. Older unlinked points can be linked when
 registering a property, provided member and channel match. New properties
 currently have one point; member removal and property transfers are unavailable.
 Channel balances are apparent differences between operator-entered inflow and
@@ -170,10 +171,10 @@ rate would supersede it. Tariffs cannot yet be amended or withdrawn.
 
 ## Work measurement
 
-At 2027-01-01 17:12:57 JST, elapsed wall time since this session began at
-15:49:29 was 1 hour 23 minutes 28 seconds. The local session usage log at that
-boundary recorded 65,508,573 input tokens (including 64,768,153 cache-read
-and 739,004 cache-write tokens) and 312,552 output tokens across 472 model
+At 2027-01-01 17:16:55 JST, elapsed wall time since this session began at
+15:49:29 was 1 hour 27 minutes 26 seconds. The local session usage log at that
+boundary recorded 69,250,724 input tokens (including 68,464,864 cache-read
+and 784,375 cache-write tokens) and 327,213 output tokens across 495 model
 requests. These are cumulative request tokens, not unique context; later work
 and separate image-generation usage are excluded. This is a snapshot, not a
 complete final tally.
