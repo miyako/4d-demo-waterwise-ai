@@ -62,7 +62,10 @@ and timestamp; the current period must not overlap another agreement for the
 same property. Creation retries compare against the original values after
 amendments. Neither crop nor agreement amendment attribution is authenticated.
 `SupplyObservations` are historical total supply measurements, not additive
-reservoir inventories. `ChannelMeasurements` retain daily measured inflow,
+reservoir inventories. `Reservoirs` and `ReservoirReadings` separately retain
+individual storage observations, bounded by the registered capacity; they do
+not automatically determine available supply or allocation.
+`ChannelMeasurements` retain daily measured inflow,
 total outflow, observer and source note. Dated water-use reports show posted
 member deliveries separately from apparent inflow-minus-outflow balances,
 report measurement coverage and do not sum potentially connected channels.

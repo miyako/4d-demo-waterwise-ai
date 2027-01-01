@@ -1,0 +1,47 @@
+{
+  "$4d":{"version":"1","kind":"form"},
+  "windowSizingX":"fixed","windowSizingY":"fixed","windowMinWidth":1020,"windowMinHeight":790,
+  "windowTitle":"Waterwise - reservoir readings","destination":"detailScreen",
+  "method":"method.4dm","events":["onLoad"],
+  "pages":[
+    {"objects":{}},
+    {"objects":{
+      "brand":{"type":"text","text":"WATERWISE   /   SUPPLY","left":30,"top":25,"width":940,"height":22,"fontSize":12,"fontWeight":"bold"},
+      "title":{"type":"text","text":"Reservoirs & storage","left":30,"top":62,"width":940,"height":38,"fontSize":27,"fontWeight":"bold"},
+      "intro":{"type":"text","text":"Storage observations are separate from the cooperative-wide available supply used in scenarios.","left":30,"top":110,"width":940,"height":22,"fontSize":12},
+      "codeLabel":{"type":"text","text":"Code","left":30,"top":155,"width":100,"height":20},
+      "code":{"type":"input","dataSource":"Form.code","dataSourceTypeHint":"text","left":30,"top":180,"width":140,"height":28},
+      "nameLabel":{"type":"text","text":"Name","left":185,"top":155,"width":100,"height":20},
+      "name":{"type":"input","dataSource":"Form.name","dataSourceTypeHint":"text","left":185,"top":180,"width":250,"height":28},
+      "capacityLabel":{"type":"text","text":"Capacity kL","left":450,"top":155,"width":130,"height":20},
+      "capacity":{"type":"input","dataSource":"Form.capacityKL","dataSourceTypeHint":"number","left":450,"top":180,"width":150,"height":28},
+      "register":{"type":"button","text":"Register reservoir","left":620,"top":179,"width":180,"height":30,"method":"ObjectMethods/register.4dm","events":["onClick"]},
+      "reservoirs":{"type":"listbox","listboxType":"collection","dataSource":"Form.reservoirs","selectionMode":"single","resizingMode":"legacy","rowHeight":"26px","verticalAlign":"middle","left":30,"top":225,"width":940,"height":120,"columns":[
+        {"name":"codeColumn","dataSource":"This.reservoirCode","width":160,"minWidth":100,"enterable":false,"header":{"name":"codeHeader","text":"Code"}},
+        {"name":"nameColumn","dataSource":"This.reservoirName","width":400,"minWidth":200,"enterable":false,"header":{"name":"nameHeader","text":"Reservoir"}},
+        {"name":"capacityColumn","dataSource":"This.capacityKL","width":200,"minWidth":120,"enterable":false,"header":{"name":"capacityHeader","text":"Capacity kL"}}
+      ]},
+      "heading":{"type":"text","text":"Record storage observation","left":30,"top":365,"width":700,"height":24,"fontSize":18,"fontWeight":"bold"},
+      "readingCodeLabel":{"type":"text","text":"Reservoir code","left":30,"top":405,"width":140,"height":20},
+      "readingCode":{"type":"input","dataSource":"Form.readingCode","dataSourceTypeHint":"text","left":30,"top":430,"width":140,"height":28},
+      "dateLabel":{"type":"text","text":"Observed on","left":185,"top":405,"width":130,"height":20},
+      "date":{"type":"input","dataSource":"Form.observedOn","dataSourceTypeHint":"date","left":185,"top":430,"width":140,"height":28},
+      "storageLabel":{"type":"text","text":"Storage kL","left":340,"top":405,"width":130,"height":20},
+      "storage":{"type":"input","dataSource":"Form.storageKL","dataSourceTypeHint":"number","left":340,"top":430,"width":130,"height":28},
+      "observerLabel":{"type":"text","text":"Observer","left":485,"top":405,"width":120,"height":20},
+      "observer":{"type":"input","dataSource":"Form.observer","dataSourceTypeHint":"text","left":485,"top":430,"width":150,"height":28},
+      "noteLabel":{"type":"text","text":"Note","left":650,"top":405,"width":100,"height":20},
+      "note":{"type":"input","dataSource":"Form.note","dataSourceTypeHint":"text","left":650,"top":430,"width":155,"height":28},
+      "record":{"type":"button","text":"Record","left":820,"top":429,"width":150,"height":30,"method":"ObjectMethods/record.4dm","events":["onClick"]},
+      "readings":{"type":"listbox","listboxType":"collection","dataSource":"Form.readings","selectionMode":"single","resizingMode":"legacy","rowHeight":"26px","verticalAlign":"middle","left":30,"top":480,"width":940,"height":175,"columns":[
+        {"name":"reservoirColumn","dataSource":"This.reservoir.reservoirCode","width":150,"minWidth":100,"enterable":false,"header":{"name":"reservoirHeader","text":"Reservoir"}},
+        {"name":"dateColumn","dataSource":"This.observedOn","width":150,"minWidth":100,"enterable":false,"header":{"name":"dateHeader","text":"Observed"}},
+        {"name":"storageColumn","dataSource":"This.storageKL","width":160,"minWidth":100,"enterable":false,"header":{"name":"storageHeader","text":"Storage kL"}},
+        {"name":"observerColumn","dataSource":"This.observer","width":180,"minWidth":120,"enterable":false,"header":{"name":"observerHeader","text":"Observer"}},
+        {"name":"noteColumn","dataSource":"This.readingNote","width":280,"minWidth":140,"enterable":false,"header":{"name":"noteHeader","text":"Note"}}
+      ]},
+      "notice":{"type":"input","dataSource":"Form.notice","dataSourceTypeHint":"text","enterable":false,"borderStyle":"none","left":30,"top":675,"width":940,"height":24},
+      "close":{"type":"button","text":"Close","left":860,"top":740,"width":110,"height":28,"action":"cancel"}
+    }}
+  ]
+}

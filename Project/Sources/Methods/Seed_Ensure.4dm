@@ -11,9 +11,10 @@ var $property : cs.PropertiesEntity
 var $crop : cs.CropPlansEntity
 var $agreement : cs.ServiceAgreementsEntity
 var $tariff : cs.TariffsEntity
+var $reservoir : cs.ReservoirsEntity
 var $i : Integer
 $ok:=False
-If (ds.ChannelMeasurementCorrections.all().length>0)
+If ((ds.ChannelMeasurementCorrections.all().length>0) | (ds.Reservoirs.all().length>0) | (ds.ReservoirReadings.all().length>0))
 	return ((ds.Members.all().length>0) & (ds.Seasons.all().length>0))
 End if
 If ((ds.Members.all().length>0) | (ds.Seasons.all().length>0) | (ds.Approvers.all().length>0) | (ds.PolicyVersions.all().length>0) | (ds.AllocationLines.all().length>0) | (ds.Channels.all().length>0) | (ds.DeliveryPoints.all().length>0) | (ds.Bookings.all().length>0) | (ds.Tariffs.all().length>0) | (ds.DeliveryReadings.all().length>0) | (ds.MeterCorrections.all().length>0) | (ds.Restrictions.all().length>0) | (ds.RestrictionMembers.all().length>0) | (ds.RestrictionBookings.all().length>0) | (ds.SupplyObservations.all().length>0) | (ds.Pumps.all().length>0) | (ds.PumpOutages.all().length>0) | (ds.BookingCancellations.all().length>0) | (ds.EntitlementChanges.all().length>0) | (ds.FieldEvents.all().length>0) | (ds.MemberChanges.all().length>0) | (ds.Properties.all().length>0) | (ds.CropPlans.all().length>0) | (ds.ServiceAgreements.all().length>0) | (ds.ChannelMeasurements.all().length>0) | (ds.IssuedDocuments.all().length>0) | (ds.TariffApprovals.all().length>0) | (ds.PropertyChanges.all().length>0) | (ds.CropPlanChanges.all().length>0) | (ds.AgreementChanges.all().length>0))
@@ -31,6 +32,17 @@ Else
 		If (Not($status.success))
 			throw(1001; "Could not save demonstration season")
 		End if
+		For ($i; 1; 2)
+			$reservoir:=ds.Reservoirs.new()
+			$reservoir.reservoirCode:="RES-"+String($i)
+			$reservoir.reservoirName:="Valley reservoir "+String($i)
+			$reservoir.capacityKL:=600000+($i*300000)
+			$reservoir.operationKey:="seed-reservoir-"+String($i)
+			$status:=$reservoir.save()
+			If (Not($status.success))
+				throw(1011; "Could not save demonstration reservoir")
+			End if
+		End for
 		$tariff:=ds.Tariffs.new()
 		$tariff.tariffName:="2026 demonstration tariff"
 		$tariff.effectiveOn:=!2026/01/01!

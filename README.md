@@ -4,7 +4,7 @@
 
 Waterwise is a native 4D desktop exploration of seasonal irrigation supply,
 allocation and delivery. A synthetic cooperative has 12 members and properties,
-crop plans and agreements, three channels and pumps, delivery points and
+crop plans and agreements, two reservoirs, three channels and pumps, delivery points and
 effective-dated tariffs.
 
 ![Native 4D season workspace showing a priority allocation scenario](site/public/images/season-runtime.png)
@@ -13,6 +13,7 @@ The image is a real 4D form capture using synthetic test data, composited onto
 a light background. [Dark appearance](site/public/images/season-dark-runtime.png),
 [delivery schedule](site/public/images/schedule-runtime.png),
 [channel capacity plan](site/public/images/capacityplan-runtime.png),
+[reservoir desk](site/public/images/reservoir-runtime.png),
 [meter desk](site/public/images/meterdesk-runtime.png) and
 [field log](site/public/images/fieldlog-runtime.png),
 [property desk](site/public/images/propertydesk-runtime.png),
@@ -39,7 +40,9 @@ are not implemented.
    preview with the local approver to save a policy revision and allocation
    snapshots. **Policy history** displays earlier revisions.
 2. Record an observation in **Supply ledger** and copy it to a scenario.
-   approval is a separate action. Use **Delivery schedule** to book against
+   The ledger's **Reservoir readings** desk separately registers reservoirs
+   and records their measured storage. An individual reading is not treated
+   as total available supply. Approval is a separate action. Use **Delivery schedule** to book against
    remaining allocation, concurrent channel and shared-pump capacity, pump
    outages and channel restrictions. **Capacity plan** shows the selected
    channel's interval-by-interval headroom, overcommitments and bookings.
@@ -83,7 +86,7 @@ endpoint is for non-commercial use under its [terms](https://open-meteo.com/en/t
 [Fresh-data](docs/evidence/acceptance-fresh.json) and
 [reopened-data](docs/evidence/acceptance-reopened.json) tests cover
 calculations, approval and rollback, capacity and its interval plan, restrictions, meter correction,
-tariff approval and effective dates, supply observations, cancellation, entitlement changes, field-event
+tariff approval and effective dates, supply and reservoir observations, cancellation, entitlement changes, field-event
 transitions, member and property registration and rename history, crop and
 agreement amendments and their retained histories,
 measured channel balances, channel corrections and latest-revision delivery totals,
@@ -160,6 +163,10 @@ The capacity plan includes scheduled and posted bookings across seasons, as
 the booking check does. Shared-pump flow includes other channels, while the
 booking list shows only the selected channel. The plan does not reserve
 capacity or establish member allocation; recalculate after operational changes.
+Reservoir readings retain storage observations and their self-reported observers,
+but do not calculate usable supply, reservoir loss or transfers. Reservoir
+capacity and readings cannot yet be amended or removed. Reservoirs are seeded
+only in new stores; register them manually in existing data files.
 
 Field-event times are submission timestamps, not independently verified
 occurrence times. Dispatch retains the booking's full capacity and allocation
@@ -184,10 +191,10 @@ rate would supersede it. Tariffs cannot yet be amended or withdrawn.
 
 ## Work measurement
 
-At 2027-01-01 17:24:51 JST, elapsed wall time since this session began at
-15:49:29 was 1 hour 35 minutes 22 seconds. The local session usage log at that
-boundary recorded 74,678,005 input tokens (including 73,818,535 cache-read
-and 857,823 cache-write tokens) and 356,565 output tokens across 549 model
+At 2027-01-01 17:27:48 JST, elapsed wall time since this session began at
+15:49:29 was 1 hour 38 minutes 19 seconds. The local session usage log at that
+boundary recorded 76,801,483 input tokens (including 75,922,649 cache-read
+and 877,142 cache-write tokens) and 368,256 output tokens across 564 model
 requests. These are cumulative request tokens, not unique context; later work
 and separate image-generation usage are excluded. This is a snapshot, not a
 complete final tally.

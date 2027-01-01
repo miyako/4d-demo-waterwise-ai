@@ -190,6 +190,23 @@
 		"policyUnchanged": true,
 		"allPassed": true
 	},
+	"reservoirs": {
+		"registered": true,
+		"registrationRetry": true,
+		"registrationMismatchRejected": true,
+		"duplicateCodeRejected": true,
+		"invalidCapacityRejected": true,
+		"readingRecorded": true,
+		"readingRetry": true,
+		"readingMismatchRejected": true,
+		"invalidReadingsRejected": true,
+		"sameDayHistoryAllowed": true,
+		"readingLinked": true,
+		"policyUnchanged": true,
+		"allPassed": true
+	},
+	"priorReservoirReadingObserved": false,
+	"priorReservoirReadingRetained": true,
 	"weatherParsing": {
 		"validParsed": true,
 		"wrongTypeRejected": true,

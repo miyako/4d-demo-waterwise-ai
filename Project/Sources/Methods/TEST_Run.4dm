@@ -21,6 +21,7 @@ var $restrictionReport : Object
 var $weatherReport : Object
 var $documentReport : Object
 var $supplyReport : Object
+var $reservoirReport : Object
 var $preferencesReport : Object
 var $searchReport : Object
 var $pumpReport : Object
@@ -43,6 +44,7 @@ var $priorPropertyChange : cs.PropertyChangesEntity
 var $priorCropChange : cs.CropPlanChangesEntity
 var $priorAgreementChange : cs.AgreementChangesEntity
 var $priorChannelCorrection : cs.ChannelMeasurementCorrectionsEntity
+var $priorReservoirReading : cs.ReservoirReadingsEntity
 var $priorFieldID : Integer
 var $priorDocumentID : Integer
 var $priorSnapshot : Text
@@ -56,6 +58,15 @@ var $priorAgreementChangeID : Integer
 var $priorAgreementTerms : Text
 var $priorChannelCorrectionID : Integer
 var $priorChannelInflow : Real
+var $priorReservoirReadingID : Integer
+var $priorReservoirStorage : Real
+$priorReservoirReading:=ds.ReservoirReadings.all().first()
+$priorReservoirReadingID:=0
+$priorReservoirStorage:=0
+If ($priorReservoirReading#Null)
+	$priorReservoirReadingID:=$priorReservoirReading.ID
+	$priorReservoirStorage:=$priorReservoirReading.storageKL
+End if
 $priorChannelCorrection:=ds.ChannelMeasurementCorrections.all().first()
 $priorChannelCorrectionID:=0
 $priorChannelInflow:=0
@@ -220,6 +231,18 @@ If ($priorDocumentID>0)
 End if
 $supplyReport:=TEST_Supply()
 $report.supply:=$supplyReport
+$reservoirReport:=TEST_Reservoirs()
+$report.reservoirs:=$reservoirReport
+$report.priorReservoirReadingObserved:=($priorReservoirReadingID>0)
+$report.priorReservoirReadingRetained:=True
+If ($priorReservoirReadingID>0)
+	$priorReservoirReading:=ds.ReservoirReadings.get($priorReservoirReadingID)
+	If ($priorReservoirReading=Null)
+		$report.priorReservoirReadingRetained:=False
+	Else
+		$report.priorReservoirReadingRetained:=($priorReservoirReading.storageKL=$priorReservoirStorage)
+	End if
+End if
 $weatherReport:=TEST_Weather()
 $report.weatherParsing:=$weatherReport
 $preferencesReport:=TEST_Preferences()
@@ -285,6 +308,6 @@ If ($priorTariffID>0)
 	End if
 End if
 $report.allPassed:=$ok & $seedLinksReport.allPassed & ($before=12) & $result.ok & ($result.available=600) & ($result.entitlement=1260) & (Not($invalid.ok)) & $report.simulationDidNotChangeMemberCount & $report.seedAgain & $report.proportionalExact & $report.priorityExact & $report.zeroAndAmple & $report.invalidPoliciesRejected & $policyReport.allPassed & $bookingReport.allPassed & $fieldReport.allPassed & $report.priorFieldHistoryRetained & $deliveryReport.allPassed & $usageReport.allPassed & $restrictionReport.allPassed & $pumpReport.allPassed & $cancelReport.allPassed & $documentReport.allPassed & $wrapReport.allPassed & $issuanceReport.allPassed & $report.priorDocumentRetained & $supplyReport.allPassed & $weatherReport.allPassed & $preferencesReport.allPassed & $searchReport.allPassed & $rightsReport.allPassed & $memberSaveReport.allPassed & $propertyReport.allPassed & $report.priorPropertyChangeRetained & $farmReport.allPassed & $report.priorCropChangeRetained & $report.priorAgreementChangeRetained & $tariffReport.allPassed & $report.priorTariffRetained
-$report.allPassed:=$report.allPassed & $report.priorChannelCorrectionRetained & $capacityReport.allPassed
+$report.allPassed:=$report.allPassed & $report.priorChannelCorrectionRetained & $capacityReport.allPassed & $reservoirReport.allPassed & $report.priorReservoirReadingRetained
 File("/PACKAGE/test-report.json").setText(JSON Stringify($report; *))
 QUIT 4D

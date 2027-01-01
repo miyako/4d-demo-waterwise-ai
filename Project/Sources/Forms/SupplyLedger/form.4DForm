@@ -27,6 +27,7 @@
       "status":{"type":"input","dataSource":"Form.status","dataSourceTypeHint":"text","enterable":false,"borderStyle":"none","left":30,"top":540,"width":945,"height":24},
       "new":{"type":"button","text":"New observation","left":30,"top":590,"width":170,"height":28,"method":"ObjectMethods/newObservation.4dm","events":["onClick"]},
       "use":{"type":"button","text":"Use in scenario","left":210,"top":590,"width":170,"height":28,"method":"ObjectMethods/use.4dm","events":["onClick"]},
+      "reservoirs":{"type":"button","text":"Reservoir readings","left":400,"top":590,"width":190,"height":28,"method":"ObjectMethods/reservoirs.4dm","events":["onClick"]},
       "close":{"type":"button","text":"Close","left":865,"top":590,"width":110,"height":28,"action":"cancel"}
     }}
   ]
