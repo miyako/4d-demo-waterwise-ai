@@ -53,7 +53,7 @@
 		"unallocatedRejected": true,
 		"impossibleVolumeRejected": true,
 		"exactWriteCount": true,
-		"firstBookingID": 10,
+		"firstBookingID": 11,
 		"commitmentPreserved": true,
 		"allPassed": true
 	},
@@ -129,6 +129,18 @@
 		"outageEnforced": true,
 		"touchingAllowed": true,
 		"commitmentsPreserved": true,
+		"allPassed": true
+	},
+	"capacityPlan": {
+		"invalidInputsRejected": true,
+		"readOnly": true,
+		"beforeRestriction": true,
+		"restrictionOvercommit": true,
+		"afterRestriction": true,
+		"pumpOutage": true,
+		"outageEndExclusive": true,
+		"noPumpExplicit": true,
+		"sharedPumpCounted": true,
 		"allPassed": true
 	},
 	"cancellation": {

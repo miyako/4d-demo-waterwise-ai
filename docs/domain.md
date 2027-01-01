@@ -92,6 +92,11 @@ revisions. The stored charge is the rounded product of actual kL and the
 effective cents-per-ML rate divided by 1,000. A measured over-allocation is
 retained and flagged instead of being suppressed.
 
+The channel capacity plan partitions a day at all relevant booking,
+restriction and shared-pump outage boundaries. It shows the minimum remaining
+channel and pump flow and flags existing overcommitment; it is read-only and
+does not replace the booking service's checks.
+
 Dispatch does not release the reserved capacity or alter the booked volume.
 After dispatch the operator must post the actual meter reading rather than
 cancel the booking; interruptions require a reason and may be resumed.

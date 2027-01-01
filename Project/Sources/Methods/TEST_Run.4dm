@@ -24,6 +24,7 @@ var $supplyReport : Object
 var $preferencesReport : Object
 var $searchReport : Object
 var $pumpReport : Object
+var $capacityReport : Object
 var $cancelReport : Object
 var $rightsReport : Object
 var $fieldReport : Object
@@ -182,6 +183,12 @@ Else
 End if
 $report.pump:=$pumpReport
 If ($pumpReport.allPassed)
+	$capacityReport:=TEST_CapacityPlan($bookingReport.firstBookingID)
+Else
+	$capacityReport:=New object("allPassed"; False; "error"; "Pump prerequisite failed.")
+End if
+$report.capacityPlan:=$capacityReport
+If ($pumpReport.allPassed)
 	$cancelReport:=TEST_Cancel($bookingReport.firstBookingID)
 Else
 	$cancelReport:=New object("allPassed"; False; "error"; "Pump prerequisite failed.")
@@ -278,6 +285,6 @@ If ($priorTariffID>0)
 	End if
 End if
 $report.allPassed:=$ok & $seedLinksReport.allPassed & ($before=12) & $result.ok & ($result.available=600) & ($result.entitlement=1260) & (Not($invalid.ok)) & $report.simulationDidNotChangeMemberCount & $report.seedAgain & $report.proportionalExact & $report.priorityExact & $report.zeroAndAmple & $report.invalidPoliciesRejected & $policyReport.allPassed & $bookingReport.allPassed & $fieldReport.allPassed & $report.priorFieldHistoryRetained & $deliveryReport.allPassed & $usageReport.allPassed & $restrictionReport.allPassed & $pumpReport.allPassed & $cancelReport.allPassed & $documentReport.allPassed & $wrapReport.allPassed & $issuanceReport.allPassed & $report.priorDocumentRetained & $supplyReport.allPassed & $weatherReport.allPassed & $preferencesReport.allPassed & $searchReport.allPassed & $rightsReport.allPassed & $memberSaveReport.allPassed & $propertyReport.allPassed & $report.priorPropertyChangeRetained & $farmReport.allPassed & $report.priorCropChangeRetained & $report.priorAgreementChangeRetained & $tariffReport.allPassed & $report.priorTariffRetained
-$report.allPassed:=$report.allPassed & $report.priorChannelCorrectionRetained
+$report.allPassed:=$report.allPassed & $report.priorChannelCorrectionRetained & $capacityReport.allPassed
 File("/PACKAGE/test-report.json").setText(JSON Stringify($report; *))
 QUIT 4D

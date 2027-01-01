@@ -11,7 +11,8 @@ effective-dated tariffs.
 
 The image is a real 4D form capture using synthetic test data, composited onto
 a light background. [Dark appearance](site/public/images/season-dark-runtime.png),
-[delivery schedule](site/public/images/schedule-runtime.png) and
+[delivery schedule](site/public/images/schedule-runtime.png),
+[channel capacity plan](site/public/images/capacityplan-runtime.png),
 [meter desk](site/public/images/meterdesk-runtime.png) and
 [field log](site/public/images/fieldlog-runtime.png),
 [property desk](site/public/images/propertydesk-runtime.png),
@@ -38,9 +39,11 @@ are not implemented.
    preview with the local approver to save a policy revision and allocation
    snapshots. **Policy history** displays earlier revisions.
 2. Record an observation in **Supply ledger** and copy it to a scenario.
-   Approval is a separate action. Use **Delivery schedule** to book against
+   approval is a separate action. Use **Delivery schedule** to book against
    remaining allocation, concurrent channel and shared-pump capacity, pump
-   outages and channel restrictions.
+   outages and channel restrictions. **Capacity plan** shows the selected
+   channel's interval-by-interval headroom, overcommitments and bookings.
+   It is a read-only snapshot; booking rechecks all constraints.
 3. Select a delivery and open the meter desk. Its field log records dispatch,
    interruptions and resumption with operator notes; post readings or approve a
    correction at the desk. A tariff effective on the delivery date determines
@@ -79,7 +82,7 @@ endpoint is for non-commercial use under its [terms](https://open-meteo.com/en/t
 [compile result](docs/evidence/compile-4d-21-3.json).
 [Fresh-data](docs/evidence/acceptance-fresh.json) and
 [reopened-data](docs/evidence/acceptance-reopened.json) tests cover
-calculations, approval and rollback, capacity, restrictions, meter correction,
+calculations, approval and rollback, capacity and its interval plan, restrictions, meter correction,
 tariff approval and effective dates, supply observations, cancellation, entitlement changes, field-event
 transitions, member and property registration and rename history, crop and
 agreement amendments and their retained histories,
@@ -153,6 +156,11 @@ cross-platform validation remain outstanding. Semaphores protect cooperating
 services, not direct writes that bypass them. Appearance depends on the
 platform's 4D theme support.
 
+The capacity plan includes scheduled and posted bookings across seasons, as
+the booking check does. Shared-pump flow includes other channels, while the
+booking list shows only the selected channel. The plan does not reserve
+capacity or establish member allocation; recalculate after operational changes.
+
 Field-event times are submission timestamps, not independently verified
 occurrence times. Dispatch retains the booking's full capacity and allocation
 reservation until the actual reading is posted; dispatched bookings cannot be
@@ -176,10 +184,10 @@ rate would supersede it. Tariffs cannot yet be amended or withdrawn.
 
 ## Work measurement
 
-At 2027-01-01 17:20:37 JST, elapsed wall time since this session began at
-15:49:29 was 1 hour 31 minutes 8 seconds. The local session usage log at that
-boundary recorded 71,156,311 input tokens (including 70,333,548 cache-read
-and 821,206 cache-write tokens) and 341,444 output tokens across 519 model
+At 2027-01-01 17:24:51 JST, elapsed wall time since this session began at
+15:49:29 was 1 hour 35 minutes 22 seconds. The local session usage log at that
+boundary recorded 74,678,005 input tokens (including 73,818,535 cache-read
+and 857,823 cache-write tokens) and 356,565 output tokens across 549 model
 requests. These are cumulative request tokens, not unique context; later work
 and separate image-generation usage are excluded. This is a snapshot, not a
 complete final tally.
