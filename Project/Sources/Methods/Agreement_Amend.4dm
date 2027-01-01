@@ -47,11 +47,15 @@ Try
 			$reason:="The agreement changed. Refresh before amending."
 			throw(4207; $reason)
 		End if
+		If (ds.AgreementRevocations.query("agreementID = :1"; $agreement.ID).length>0)
+			$reason:="A revoked agreement cannot be amended."
+			throw(4212; $reason)
+		End if
 		If (($newStart=$expectedStart) & ($newEnd=$expectedEnd) & ($newTerms=$expectedTerms))
 			$reason:="Enter a change before amending."
 			throw(4208; $reason)
 		End if
-		If (ds.ServiceAgreements.query("propertyID = :1 and ID != :2 and startsOn <= :3 and endsOn >= :4"; $agreement.propertyID; $agreement.ID; $newEnd; $newStart).length>0)
+		If (Agreement_Overlaps($agreement.propertyID; $agreement.ID; $newStart; $newEnd))
 			$reason:="Another agreement covers part of that period."
 			throw(4209; $reason)
 		End if

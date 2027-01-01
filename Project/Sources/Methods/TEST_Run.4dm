@@ -34,6 +34,7 @@ var $fieldReport : Object
 var $memberSaveReport : Object
 var $propertyReport : Object
 var $farmReport : Object
+var $agreementRevocationReport : Object
 var $seedLinksReport : Object
 var $usageReport : Object
 var $issuanceReport : Object
@@ -45,6 +46,7 @@ var $priorTariffApproval : cs.TariffApprovalsEntity
 var $priorPropertyChange : cs.PropertyChangesEntity
 var $priorCropChange : cs.CropPlanChangesEntity
 var $priorAgreementChange : cs.AgreementChangesEntity
+var $priorAgreementRevocation : cs.AgreementRevocationsEntity
 var $priorChannelCorrection : cs.ChannelMeasurementCorrectionsEntity
 var $priorReservoirReading : cs.ReservoirReadingsEntity
 var $priorSeasonRegistration : cs.SeasonRegistrationsEntity
@@ -59,6 +61,8 @@ var $priorPropertyName : Text
 var $priorCropChangeID : Integer
 var $priorCropArea : Real
 var $priorAgreementChangeID : Integer
+var $priorAgreementRevocationID : Integer
+var $priorRevocationDate : Date
 var $priorAgreementTerms : Text
 var $priorChannelCorrectionID : Integer
 var $priorChannelInflow : Real
@@ -114,6 +118,12 @@ $priorCropChange:=ds.CropPlanChanges.all().first()
 $priorCropChangeID:=0
 $priorCropArea:=0
 $priorAgreementChange:=ds.AgreementChanges.all().first()
+$priorAgreementRevocation:=ds.AgreementRevocations.all().first()
+$priorAgreementRevocationID:=0
+If ($priorAgreementRevocation#Null)
+	$priorAgreementRevocationID:=$priorAgreementRevocation.ID
+	$priorRevocationDate:=$priorAgreementRevocation.effectiveOn
+End if
 $priorAgreementChangeID:=0
 $priorAgreementTerms:=""
 If ($priorAgreementChange#Null)
@@ -293,6 +303,18 @@ If ($priorPropertyChangeID>0)
 End if
 $farmReport:=TEST_FarmRecords()
 $report.farmRecords:=$farmReport
+$agreementRevocationReport:=TEST_AgreementRevoke()
+$report.agreementRevocation:=$agreementRevocationReport
+$report.priorAgreementRevocationObserved:=($priorAgreementRevocationID>0)
+$report.priorAgreementRevocationRetained:=True
+If ($priorAgreementRevocationID>0)
+	$priorAgreementRevocation:=ds.AgreementRevocations.get($priorAgreementRevocationID)
+	If ($priorAgreementRevocation=Null)
+		$report.priorAgreementRevocationRetained:=False
+	Else
+		$report.priorAgreementRevocationRetained:=($priorAgreementRevocation.effectiveOn=$priorRevocationDate)
+	End if
+End if
 $report.priorCropChangeObserved:=($priorCropChangeID>0)
 $report.priorCropChangeRetained:=True
 If ($priorCropChangeID>0)
@@ -354,6 +376,6 @@ If ($priorApproverEventID>0)
 		$report.priorApproverEventRetained:=($priorApproverEvent.eventType=$priorApproverEventType)
 	End if
 End if
-$report.allPassed:=$report.allPassed & $report.priorChannelCorrectionRetained & $capacityReport.allPassed & $reservoirReport.allPassed & $report.priorReservoirReadingRetained & $seasonReport.allPassed & $report.priorSeasonRegistrationRetained & $approverReport.allPassed & $report.priorApproverEventRetained
+$report.allPassed:=$report.allPassed & $report.priorChannelCorrectionRetained & $capacityReport.allPassed & $reservoirReport.allPassed & $report.priorReservoirReadingRetained & $seasonReport.allPassed & $report.priorSeasonRegistrationRetained & $approverReport.allPassed & $report.priorApproverEventRetained & $agreementRevocationReport.allPassed & $report.priorAgreementRevocationRetained
 File("/PACKAGE/test-report.json").setText(JSON Stringify($report; *))
 QUIT 4D

@@ -53,7 +53,7 @@ Try
 			$reason:="The property could not be refreshed."
 			throw(3506; $reason)
 		End if
-		If (ds.ServiceAgreements.query("propertyID = :1 and startsOn <= :2 and endsOn >= :3"; $propertyID; $endsOn; $startsOn).length>0)
+		If (Agreement_Overlaps($propertyID; 0; $startsOn; $endsOn))
 			$reason:="An agreement already covers part of that period."
 			throw(3507; $reason)
 		End if

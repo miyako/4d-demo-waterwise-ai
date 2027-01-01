@@ -63,7 +63,11 @@ recording retries compare against the original values after amendments.
 `AgreementChanges` retain previous and new terms and effective dates, a reason
 and timestamp; the current period must not overlap another agreement for the
 same property. Creation retries compare against the original values after
-amendments. Neither crop nor agreement amendment attribution is authenticated.
+amendments. `AgreementRevocations` permanently end coverage before an
+effective date while retaining the original terms and prior coverage. New or
+amended agreements may occupy the released period, but cannot overlap remaining
+coverage. Revocations are not backdated or reversible, and their operator is
+self-reported. Neither crop nor agreement amendment attribution is authenticated.
 `SupplyObservations` are historical total supply measurements, not additive
 reservoir inventories. `Reservoirs` and `ReservoirReadings` separately retain
 individual storage observations, bounded by the registered capacity; they do

@@ -23,6 +23,7 @@ a light background. [Dark appearance](site/public/images/season-dark-runtime.png
 [crop plans and agreements](site/public/images/farmdesk-runtime.png),
 [crop amendments](site/public/images/cropamend-runtime.png),
 [agreement amendments](site/public/images/agreementamend-runtime.png),
+[agreement revocation](site/public/images/agreementrevoke-runtime.png),
 [water-use desk](site/public/images/channelbalance-runtime.png),
 [channel corrections](site/public/images/channelcorrection-runtime.png),
 [issued-document history](site/public/images/documenthistory-runtime.png) and
@@ -68,7 +69,8 @@ approver has the same account-management authority.
 4. Search the persisted **Members & reports** register, create or rename a
    member, register properties and their delivery points, rename properties
    with retained name history, and record or amend crop plans
-   or service agreements. A new member begins with zero entitlement; an
+   or service agreements. **Revocation** records an effective date, operator
+   and reason while retaining the agreement and its prior coverage. A new member begins with zero entitlement; an
    approver must change rights and approve a new allocation before booking.
    Issue an allocation certificate or member account with approver credentials;
    the application retains a numbered content snapshot for later reprinting.
@@ -94,7 +96,7 @@ endpoint is for non-commercial use under its [terms](https://open-meteo.com/en/t
 calculations, season registration and date bounds, approval and rollback, capacity and its interval plan, restrictions, meter correction,
 tariff approval and effective dates, supply and reservoir observations, cancellation, entitlement changes, field-event
 transitions, member and property registration and rename history, crop and
-agreement amendments and their retained histories,
+agreement amendments and revocations and their retained histories,
 measured channel balances, channel corrections and latest-revision delivery totals,
 issued-document snapshots and reprints, approver changes, report calculations, search and
 preference persistence. These are
@@ -108,8 +110,8 @@ pages with all numbered lines and characters present.
 One additional 4D process held the shared guard while an approval was
 attempted; the approval was rejected without writing a policy. This is not a
 comprehensive concurrency test.
-An existing pre-season-schema test data file was also opened with the new
-schema and retained its reservoir readings.
+Existing pre-season-schema and pre-revocation-schema test data files were
+also opened with newer schemas and retained their prior records.
 [A separate fresh-data check](docs/evidence/approver-last.json) confirms that
 the last enabled approver cannot be disabled.
 
@@ -130,6 +132,7 @@ disposable approver accounts.
 ```sh
 TOOL4D="/Applications/4D 21.3 LTS (100719)/tool4d.app/Contents/MacOS/tool4d"
 mkdir -p Data
+rm -f compile.json test-report.json approver-last-report.json
 "$TOOL4D" --project "$PWD/Project/Waterwise.4DProject" \
   --startup-method=COMPILE_Check --dataless --skip-onstartup
 "$TOOL4D" --project "$PWD/Project/Waterwise.4DProject" \
@@ -140,9 +143,11 @@ mkdir -p Data
   --create-data --skip-onstartup
 ```
 
-Inspect `compile.json`, `test-report.json` and `approver-last-report.json`; a zero process exit alone is
-not proof. Repeat the test command without `--create-data` to exercise the
-same persisted records. Tests run interpreted by tool4d; compilation is
+Inspect `compile.json`, `test-report.json` and `approver-last-report.json`; a
+zero process exit or a stale report is not proof. To test reopening, remove
+`test-report.json` and repeat the `TEST_Run` command without `--create-data`,
+then inspect the newly generated report. `TEST_ApproverLast` requires a
+separate fresh data file. Tests run interpreted by tool4d; compilation is
 separate. No compiled-mode execution or GUI click test is claimed.
 
 ## Feature site and brochure
@@ -197,8 +202,10 @@ reservation until the actual reading is posted; dispatched bookings cannot be
 cancelled. Operator names are self-reported, not authenticated.
 Crop plans and agreements are informational and do not enforce eligibility or
 change allocations. Amendments retain their previous values and reason, but
-operator attribution is not authenticated. Agreements cannot yet be revoked,
-and agreement periods for the same property cannot overlap. Older unlinked points can be linked when
+operator attribution is not authenticated. Revocation ends coverage before its
+effective date, which must be today or later and within the original period.
+Revocations cannot be reversed or amended; their operator is self-reported.
+Remaining agreement coverage for the same property cannot overlap. Older unlinked points can be linked when
 registering a property, provided member and channel match. New properties
 currently have one point; member removal and property transfers are unavailable.
 Channel balances are apparent differences between operator-entered inflow and
@@ -214,10 +221,10 @@ rate would supersede it. Tariffs cannot yet be amended or withdrawn.
 
 ## Work measurement
 
-At 2027-01-01 17:37:54 JST, elapsed wall time since this session began at
-15:49:29 was 1 hour 48 minutes 25 seconds. The local session usage log at that
-boundary recorded 86,476,663 input tokens (including 85,537,162 cache-read
-and 937,650 cache-write tokens) and 405,780 output tokens across 617 model
+At 2027-01-01 17:44:57 JST, elapsed wall time since this session began at
+15:49:29 was 1 hour 55 minutes 28 seconds. The local session usage log at that
+boundary recorded 92,840,033 input tokens (including 91,822,372 cache-read
+and 1,015,612 cache-write tokens) and 429,649 output tokens across 683 model
 requests. These are cumulative request tokens, not unique context; later work
 and separate image-generation usage are excluded. This is a snapshot, not a
 complete final tally.

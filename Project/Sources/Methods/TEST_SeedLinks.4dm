@@ -13,7 +13,7 @@ For ($i; 101; 112)
 		If ($point.property=Null)
 			$linksOK:=False
 		Else
-			If ($point.property.memberID#$point.memberID)
+			If (($point.property.memberID#$point.memberID) | ($point.property.propertyCode#("FARM-"+String($i))))
 				$linksOK:=False
 			End if
 			If ((ds.CropPlans.query("propertyID = :1"; $point.propertyID).length=0) | (ds.ServiceAgreements.query("propertyID = :1"; $point.propertyID).length=0))
@@ -22,5 +22,5 @@ For ($i; 101; 112)
 		End if
 	End if
 End for
-$report:=New object("twelvePoints"; ($pointsFound=12); "twelveProperties"; (ds.Properties.all().length=12); "twelveCropPlans"; (ds.CropPlans.all().length=12); "twelveAgreements"; (ds.ServiceAgreements.all().length=12); "relatedToMembers"; $linksOK)
+$report:=New object("twelvePoints"; ($pointsFound=12); "twelveProperties"; (ds.Properties.all().length>=12); "twelveCropPlans"; (ds.CropPlans.all().length>=12); "twelveAgreements"; (ds.ServiceAgreements.all().length>=12); "relatedToMembers"; $linksOK)
 $report.allPassed:=$report.twelvePoints & $report.twelveProperties & $report.twelveCropPlans & $report.twelveAgreements & $report.relatedToMembers

@@ -21,7 +21,8 @@
         {"name":"areaColumn","dataSource":"This.areaHa","width":180,"minWidth":100,"enterable":false,"header":{"name":"areaHeader","text":"Hectares"}},
         {"name":"seasonColumn","dataSource":"This.season.seasonName","width":225,"minWidth":150,"enterable":false,"header":{"name":"seasonHeader","text":"Season"}}
       ]},
-      "agreementHeading":{"type":"text","text":"Service agreements","left":30,"top":365,"width":500,"height":24,"fontSize":18,"fontWeight":"bold"},
+      "agreementHeading":{"type":"text","text":"Service agreements","left":30,"top":365,"width":360,"height":24,"fontSize":18,"fontWeight":"bold"},
+      "revokeAgreement":{"type":"button","text":"Revocation","left":530,"top":362,"width":145,"height":30,"method":"ObjectMethods/revokeAgreement.4dm","events":["onClick"]},
       "amendAgreement":{"type":"button","text":"Amend selected","left":690,"top":362,"width":160,"height":30,"method":"ObjectMethods/amendAgreement.4dm","events":["onClick"]},
       "agreementLabel":{"type":"text","text":"Reference","left":30,"top":405,"width":100,"height":22},
       "agreement":{"type":"input","dataSource":"Form.agreementCode","dataSourceTypeHint":"text","left":130,"top":400,"width":170,"height":28},
@@ -36,7 +37,8 @@
         {"name":"agreementColumn","dataSource":"This.agreementCode","width":180,"minWidth":120,"enterable":false,"header":{"name":"agreementHeader","text":"Reference"}},
         {"name":"startColumn","dataSource":"This.startsOn","width":140,"minWidth":100,"enterable":false,"header":{"name":"startHeader","text":"From"}},
         {"name":"endColumn","dataSource":"This.endsOn","width":140,"minWidth":100,"enterable":false,"header":{"name":"endHeader","text":"To"}},
-        {"name":"termsColumn","dataSource":"This.terms","width":345,"minWidth":150,"enterable":false,"header":{"name":"termsHeader","text":"Terms"}}
+        {"name":"termsColumn","dataSource":"This.terms","width":230,"minWidth":120,"enterable":false,"header":{"name":"termsHeader","text":"Terms"}},
+        {"name":"stateColumn","dataSource":"This.state","width":200,"minWidth":150,"enterable":false,"header":{"name":"stateHeader","text":"Revocation"}}
       ]},
       "notice":{"type":"input","dataSource":"Form.notice","dataSourceTypeHint":"text","enterable":false,"borderStyle":"none","left":30,"top":620,"width":820,"height":40},
       "close":{"type":"button","text":"Close","left":740,"top":685,"width":110,"height":28,"action":"cancel"}
