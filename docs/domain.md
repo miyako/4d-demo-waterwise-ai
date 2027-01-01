@@ -61,6 +61,9 @@ report measurement coverage and do not sum potentially connected channels.
 These balances are not verified leakage and can reflect storage change.
 `PumpOutages` record unavailable windows. `WeatherCache`
 contains contextual external model data, not business supply.
+`IssuedDocuments` retain the content, number, policy, member, issue time and
+approver for authorized certificates and member accounts. Reprints rebuild
+from the saved content snapshot; the original PDF bytes are not retained.
 
 The `AllocationScenario` class is read-only and calculates whole kL, with
 deterministic residual distribution. `Policy_Commit` recomputes a preview,
@@ -82,8 +85,8 @@ cooperating operations; they do not prevent arbitrary direct database writes.
 Operation identifiers protect retries, and transactions protect multi-record
 state changes. A local bootstrap approver uses 4D password hashing, but there
 is no role administration, recovery or production security assessment.
-Documents are generated from live records and are not issued-document
-snapshots; loss is explicitly unavailable without upstream measurements.
+Season reconciliation and water-use reports are generated from current records;
+loss is explicitly unavailable without upstream measurements.
 
 ## Implementation boundary
 

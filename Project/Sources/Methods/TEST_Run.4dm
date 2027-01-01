@@ -32,12 +32,24 @@ var $propertyReport : Object
 var $farmReport : Object
 var $seedLinksReport : Object
 var $usageReport : Object
+var $issuanceReport : Object
+var $wrapReport : Object
 var $priorFieldEvent : cs.FieldEventsEntity
+var $priorDocument : cs.IssuedDocumentsEntity
 var $priorFieldID : Integer
+var $priorDocumentID : Integer
+var $priorSnapshot : Text
 $priorFieldEvent:=ds.FieldEvents.all().first()
 $priorFieldID:=0
 If ($priorFieldEvent#Null)
 	$priorFieldID:=$priorFieldEvent.ID
+End if
+$priorDocument:=ds.IssuedDocuments.all().first()
+$priorDocumentID:=0
+$priorSnapshot:=""
+If ($priorDocument#Null)
+	$priorDocumentID:=$priorDocument.ID
+	$priorSnapshot:=$priorDocument.snapshot
 End if
 $ok:=Seed_Ensure()
 $seedLinksReport:=TEST_SeedLinks()
@@ -120,6 +132,24 @@ Else
 	$documentReport:=New object("allPassed"; False; "error"; "Delivery prerequisite failed.")
 End if
 $report.documents:=$documentReport
+$wrapReport:=TEST_ReportWrap()
+$report.reportWrapping:=$wrapReport
+If ($documentReport.allPassed)
+	$issuanceReport:=TEST_Issuance($bookingReport.firstBookingID)
+Else
+	$issuanceReport:=New object("allPassed"; False; "error"; "Document prerequisite failed.")
+End if
+$report.issuance:=$issuanceReport
+$report.priorDocumentObserved:=($priorDocumentID>0)
+$report.priorDocumentRetained:=True
+If ($priorDocumentID>0)
+	$priorDocument:=ds.IssuedDocuments.get($priorDocumentID)
+	If ($priorDocument=Null)
+		$report.priorDocumentRetained:=False
+	Else
+		$report.priorDocumentRetained:=($priorDocument.snapshot=$priorSnapshot)
+	End if
+End if
 $supplyReport:=TEST_Supply()
 $report.supply:=$supplyReport
 $weatherReport:=TEST_Weather()
@@ -140,6 +170,6 @@ $propertyReport:=TEST_Property()
 $report.propertyRegistration:=$propertyReport
 $farmReport:=TEST_FarmRecords()
 $report.farmRecords:=$farmReport
-$report.allPassed:=$ok & $seedLinksReport.allPassed & ($before=12) & $result.ok & ($result.available=600) & ($result.entitlement=1260) & (Not($invalid.ok)) & $report.simulationDidNotChangeMemberCount & $report.seedAgain & $report.proportionalExact & $report.priorityExact & $report.zeroAndAmple & $report.invalidPoliciesRejected & $policyReport.allPassed & $bookingReport.allPassed & $fieldReport.allPassed & $report.priorFieldHistoryRetained & $deliveryReport.allPassed & $usageReport.allPassed & $restrictionReport.allPassed & $pumpReport.allPassed & $cancelReport.allPassed & $documentReport.allPassed & $supplyReport.allPassed & $weatherReport.allPassed & $preferencesReport.allPassed & $searchReport.allPassed & $rightsReport.allPassed & $memberSaveReport.allPassed & $propertyReport.allPassed & $farmReport.allPassed
+$report.allPassed:=$ok & $seedLinksReport.allPassed & ($before=12) & $result.ok & ($result.available=600) & ($result.entitlement=1260) & (Not($invalid.ok)) & $report.simulationDidNotChangeMemberCount & $report.seedAgain & $report.proportionalExact & $report.priorityExact & $report.zeroAndAmple & $report.invalidPoliciesRejected & $policyReport.allPassed & $bookingReport.allPassed & $fieldReport.allPassed & $report.priorFieldHistoryRetained & $deliveryReport.allPassed & $usageReport.allPassed & $restrictionReport.allPassed & $pumpReport.allPassed & $cancelReport.allPassed & $documentReport.allPassed & $wrapReport.allPassed & $issuanceReport.allPassed & $report.priorDocumentRetained & $supplyReport.allPassed & $weatherReport.allPassed & $preferencesReport.allPassed & $searchReport.allPassed & $rightsReport.allPassed & $memberSaveReport.allPassed & $propertyReport.allPassed & $farmReport.allPassed
 File("/PACKAGE/test-report.json").setText(JSON Stringify($report; *))
 QUIT 4D

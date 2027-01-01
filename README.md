@@ -16,8 +16,9 @@ a light background. [Dark appearance](site/public/images/season-dark-runtime.png
 [field log](site/public/images/fieldlog-runtime.png),
 [property desk](site/public/images/propertydesk-runtime.png) and
 [crop plans and agreements](site/public/images/farmdesk-runtime.png), and
-[water-use desk](site/public/images/channelbalance-runtime.png) captures are also
-available. They are not evidence of mouse-driven acceptance testing.
+[water-use desk](site/public/images/channelbalance-runtime.png), and
+[issued-document history](site/public/images/documenthistory-runtime.png)
+captures are also available. They are not evidence of mouse-driven acceptance testing.
 
 ## Run and explore
 
@@ -47,10 +48,12 @@ are not implemented.
    member, register properties and their delivery points, and record crop plans
    or service agreements. A new member begins with zero entitlement; an
    approver must change rights and approve a new allocation before booking.
-   Export an
-   allocation certificate, member account or season reconciliation PDF to
-   the user's Documents folder. **Appearance** saves light, dark or inherited
-   settings outside business data.
+   Issue an allocation certificate or member account with approver credentials;
+   the application retains a numbered content snapshot for later reprinting.
+   If PDF export fails, the issued document remains available in **Issued
+   documents**. Season reconciliation and water-use PDFs use current data.
+   Exports go to the user's Documents folder. **Appearance** saves light, dark
+   or inherited settings outside business data.
 
 The **Weather** action fetches illustrative current conditions for the
 Shepparton area from [Open-Meteo](https://open-meteo.com/) with 4D's HTTP
@@ -70,18 +73,22 @@ calculations, approval and rollback, capacity, restrictions, meter correction,
 tariffs, supply observations, cancellation, entitlement changes, field-event
 transitions, member and property registration, crop and agreement records,
 measured channel balances and latest-revision delivery totals,
-report calculations, search and preference persistence. These are
+issued-document snapshots and reprints, report calculations, search and
+preference persistence. These are
 **targeted automated tests**, not the full business acceptance suite. The live weather request and subsequent cache reuse
 were exercised separately. Native PDF output was opened and inspected; a
-42-line pagination check produced three pages with all lines present.
+42-line pagination check with a 100-character unbroken value produced two
+pages with all numbered lines and characters present.
 
 Sample native PDFs generated from synthetic persisted records:
 [allocation certificate](docs/evidence/sample-pdfs/allocation-certificate.pdf),
 [member account](docs/evidence/sample-pdfs/member-account.pdf), and
 [season reconciliation](docs/evidence/sample-pdfs/season-reconciliation.pdf),
 and [water use and channel balance](docs/evidence/sample-pdfs/water-use-channel-balance.pdf).
-They are live-data demonstration reports, not numbered, issued or historically
-preserved documents.
+The certificate and account are numbered issued snapshots; the other two
+are live-data demonstration reports. Reprinting rebuilds a PDF from the saved
+content, not the original PDF bytes, so identical future rendering is not
+guaranteed.
 
 To reproduce the automated tests with the installed macOS tool4d, use a
 **disposable new data file**: the tests create approvals, bookings and
@@ -119,7 +126,7 @@ npm run build
 
 See [domain and architecture notes](docs/domain.md). Full member and
 infrastructure maintenance, reservoir loss measurement, comprehensive analytics,
-issued-document snapshots and production security administration are not
+and production security administration are not
 implemented. Pump outages overlapping scheduled deliveries are rejected until
 the commitments are reviewed and cancelled; channel restrictions instead
 retain an impact snapshot. Bookings and restrictions are same-day windows.
@@ -146,10 +153,10 @@ per channel and date is supported; corrections and removal are not yet available
 
 ## Work measurement
 
-At 2027-01-01 16:51:18 JST, elapsed wall time since this session began at
-15:49:29 was 1 hour 1 minute 49 seconds. The local session usage log at that
-boundary recorded 47,223,127 input tokens (including 46,668,359 cache-read
-and 553,601 cache-write tokens) and 237,159 output tokens across 341 model
+At 2027-01-01 16:58:59 JST, elapsed wall time since this session began at
+15:49:29 was 1 hour 9 minutes 30 seconds. The local session usage log at that
+boundary recorded 52,821,755 input tokens (including 52,199,826 cache-read
+and 620,786 cache-write tokens) and 261,575 output tokens across 381 model
 requests. These are cumulative request tokens, not unique context; later work
 and separate image-generation usage are excluded. This is a snapshot, not a
 complete final tally.

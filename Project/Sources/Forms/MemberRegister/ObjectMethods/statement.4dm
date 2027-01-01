@@ -1,1 +1,1 @@
-Member_ExportReport(Form; "statement")
+Member_OpenIssue(Form; "statement")

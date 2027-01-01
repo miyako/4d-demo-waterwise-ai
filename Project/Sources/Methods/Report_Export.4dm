@@ -1,9 +1,10 @@
 #DECLARE($report : Object; $path : Text) -> $result : Object
 var $file : 4D.File
 var $page : Object
-var $body; $reason : Text
+var $body; $reason; $sourceLabel : Text
 var $height; $i; $pageNumber; $pageCount; $last : Integer
 var $jobOpen : Boolean
+var $wrapped : Collection
 $result:=New object("ok"; False; "message"; "")
 $jobOpen:=False
 $reason:="The PDF could not be created."
@@ -24,20 +25,25 @@ Try
 		throw(2722; $reason)
 	End if
 	$jobOpen:=True
-	$pageCount:=Int(($report.lines.length+17)/18)
+	$wrapped:=Report_WrapLines($report.lines)
+	$sourceLabel:="Live operational data"
+	If (Value type($report.sourceLabel)=Is text)
+		$sourceLabel:=$report.sourceLabel
+	End if
+	$pageCount:=Int(($wrapped.length+23)/24)
 	If ($pageCount<1)
 		$pageCount:=1
 	End if
 	For ($pageNumber; 1; $pageCount)
 		$body:=""
-		$last:=($pageNumber*18)-1
-		If ($last>=($report.lines.length-1))
-			$last:=$report.lines.length-1
+		$last:=($pageNumber*24)-1
+		If ($last>=($wrapped.length-1))
+			$last:=$wrapped.length-1
 		End if
-		For ($i; (($pageNumber-1)*18); $last)
-			$body:=$body+$report.lines[$i]+Char(Carriage return)
+		For ($i; (($pageNumber-1)*24); $last)
+			$body:=$body+$wrapped[$i]+Char(Carriage return)
 		End for
-		$page:=New object("title"; $report.title; "generated"; "Generated "+$report.generatedAt+"  /  Live operational data"; "body"; $body; "footer"; "Waterwise  /  Demonstration document  /  Page "+String($pageNumber)+" of "+String($pageCount))
+		$page:=New object("title"; $report.title; "generated"; "Generated "+$report.generatedAt+"  /  "+$sourceLabel; "body"; $body; "footer"; "Waterwise  /  Demonstration document  /  Page "+String($pageNumber)+" of "+String($pageCount))
 		$height:=Print form("ReportPage"; $page; 0; 680)
 		If ($pageNumber<$pageCount)
 			PAGE BREAK

@@ -1,0 +1,21 @@
+{
+  "$4d":{"version":"1","kind":"form"},
+  "windowSizingX":"fixed","windowSizingY":"fixed","windowMinWidth":680,"windowMinHeight":370,
+  "windowTitle":"Waterwise - issue document","destination":"detailScreen",
+  "method":"method.4dm","events":["onLoad"],
+  "pages":[
+    {"objects":{}},
+    {"objects":{
+      "brand":{"type":"text","text":"WATERWISE   /   MEMBER SERVICES","left":30,"top":25,"width":600,"height":22,"fontSize":12,"fontWeight":"bold"},
+      "title":{"type":"input","dataSource":"Form.title","dataSourceTypeHint":"text","enterable":false,"borderStyle":"none","left":30,"top":62,"width":600,"height":38,"fontSize":25,"fontWeight":"bold"},
+      "member":{"type":"input","dataSource":"Form.memberLabel","dataSourceTypeHint":"text","enterable":false,"borderStyle":"none","left":30,"top":115,"width":600,"height":24},
+      "accountLabel":{"type":"text","text":"Approver","left":30,"top":170,"width":130,"height":22},
+      "account":{"type":"input","dataSource":"Form.accountName","dataSourceTypeHint":"text","left":160,"top":165,"width":170,"height":28},
+      "passwordLabel":{"type":"text","text":"Password","left":360,"top":170,"width":90,"height":22},
+      "password":{"type":"input","dataSource":"Form.password","dataSourceTypeHint":"text","fontFamily":"%password","left":450,"top":165,"width":170,"height":28},
+      "notice":{"type":"text","text":"Issue records a snapshot first. The PDF is saved to your Documents folder.","left":30,"top":235,"width":600,"height":40,"fontSize":12},
+      "issue":{"type":"button","text":"Issue & export PDF","left":30,"top":310,"width":190,"height":28,"method":"ObjectMethods/issue.4dm","events":["onClick"]},
+      "close":{"type":"button","text":"Close","left":510,"top":310,"width":110,"height":28,"action":"cancel"}
+    }}
+  ]
+}

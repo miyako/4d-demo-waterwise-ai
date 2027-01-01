@@ -1,1 +1,1 @@
-Member_ExportReport(Form; "certificate")
+Member_OpenIssue(Form; "certificate")

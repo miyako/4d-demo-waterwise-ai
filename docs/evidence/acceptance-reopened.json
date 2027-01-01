@@ -126,6 +126,26 @@
 		"unknownRejected": true,
 		"allPassed": true
 	},
+	"reportWrapping": {
+		"longLinePreserved": true,
+		"bounded": true,
+		"lineBreaksCounted": true,
+		"allPassed": true
+	},
+	"issuance": {
+		"credentialsRequired": true,
+		"issued": true,
+		"idempotent": true,
+		"keyMismatchRejected": true,
+		"renameAndRestore": true,
+		"readAfterChange": true,
+		"certificateIssued": true,
+		"twoSnapshotsOnly": true,
+		"snapshotUnchanged": true,
+		"allPassed": true
+	},
+	"priorDocumentObserved": true,
+	"priorDocumentRetained": true,
 	"supply": {
 		"recorded": true,
 		"idempotent": true,
