@@ -3,12 +3,12 @@ If (FORM Event.code=On Load)
 	var $season : cs.SeasonsEntity
 	FORM GOTO PAGE(1; *)
 	$property:=ds.Properties.get(Form.propertyID)
-	$season:=ds.Seasons.all().first()
+	$season:=ds.Seasons.get(Form.seasonID)
 	Form.propertyLabel:="Property or season unavailable."
-	Form.seasonID:=0
 	If (($property#Null) & ($season#Null))
 		Form.propertyLabel:=$property.propertyCode+" / "+$property.propertyName+"  |  "+$season.seasonName
-		Form.seasonID:=$season.ID
+	Else
+		Form.seasonID:=0
 	End if
 	Form.cropName:=""
 	Form.areaHa:=0

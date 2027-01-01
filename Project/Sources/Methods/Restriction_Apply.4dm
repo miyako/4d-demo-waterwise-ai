@@ -70,6 +70,10 @@ Try
 		$reason:="The season could not be refreshed."
 		throw(2510; $reason)
 	End if
+	If (Not(Season_ContainsDate($season; $serviceDate)))
+		$reason:="The restriction date is outside the season."
+		throw(2518; $reason)
+	End if
 	$status:=$channel.lock()
 	If (Not($status.success))
 		$reason:="The channel is busy."

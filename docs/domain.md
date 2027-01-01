@@ -12,6 +12,9 @@ A season has supply observations, reserves and a succession of approved policy
 versions. An allocation version records the policy and the entitlement and
 distributable-supply basis used to calculate each member's volume. Those
 snapshots must be retained, rather than recalculated using today's rights.
+New season registrations record an approver, initial supply and reserve, and
+inclusive dates. Booking, restriction and total-supply observation dates must
+fall within those bounds. Legacy seasons without dates remain unbounded.
 Bookings reserve member allocation and channel capacity for a time interval;
 dispatch and meter readings establish actual delivery. Corrections are
 append-only, attributed and approved. Posted deliveries are charged using the
@@ -80,6 +83,8 @@ contains contextual external model data, not business supply.
 approver for authorized certificates and member accounts. Reprints rebuild
 from the saved content snapshot; the original PDF bytes are not retained.
 `TariffApprovals` link new future-effective rates to an approver and timestamp.
+`SeasonRegistrations` link newly created seasons to their approver and operation
+identifier; the seeded legacy season predates this audit.
 The synthetic starting tariffs predate that audit and are explicitly labeled.
 To avoid retroactively changing posted charges, a new tariff is rejected if
 any delivery is already posted on or after its effective date.

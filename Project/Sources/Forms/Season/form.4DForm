@@ -14,6 +14,7 @@
       "title": {"type":"text","text":"A clearer view of water.","left":32,"top":62,"width":800,"height":46,"fontSize":30,"fontWeight":"bold"},
       "subtitle": {"type":"text","text":"SEASON WORKSPACE  /  DEMONSTRATION DATA","left":32,"top":116,"width":700,"height":22,"fontSize":11,"fontWeight":"bold"},
       "context": {"type":"input","dataSource":"Form.context","dataSourceTypeHint":"text","enterable":false,"borderStyle":"none","left":32,"top":153,"width":860,"height":54,"fontSize":15},
+      "seasonPicker": {"type":"button","text":"Change season","left":745,"top":213,"width":150,"height":28,"method":"ObjectMethods/seasonPicker.4dm","events":["onClick"]},
       "supplyLabel": {"type":"text","text":"Scenario source (ML)","left":32,"top":217,"width":155,"height":22,"fontSize":12},
       "supplyInput": {"type":"input","dataSource":"Form.scenarioSupply","dataSourceTypeHint":"number","left":190,"top":212,"width":110,"height":28},
       "reserveLabel": {"type":"text","text":"Reserve (ML)","left":325,"top":217,"width":110,"height":22,"fontSize":12},

@@ -14,6 +14,7 @@ a light background. [Dark appearance](site/public/images/season-dark-runtime.png
 [delivery schedule](site/public/images/schedule-runtime.png),
 [channel capacity plan](site/public/images/capacityplan-runtime.png),
 [reservoir desk](site/public/images/reservoir-runtime.png),
+[season selector](site/public/images/seasonpicker-runtime.png),
 [meter desk](site/public/images/meterdesk-runtime.png) and
 [field log](site/public/images/fieldlog-runtime.png),
 [property desk](site/public/images/propertydesk-runtime.png),
@@ -35,7 +36,9 @@ are empty; it never resets an existing store. Create the first local approver
 when prompted and retain the credentials: account recovery and administration
 are not implemented.
 
-1. Use **Walkthrough** in the season workspace for the demonstration. Preview
+1. Use **Change season** to select a season or register one with approver
+   credentials and inclusive dates. New seasons require an approved policy
+   before bookings. Use **Walkthrough** in the season workspace for the demonstration. Preview
    proportional and priority allocations; previews are read-only. Approve a
    preview with the local approver to save a policy revision and allocation
    snapshots. **Policy history** displays earlier revisions.
@@ -85,7 +88,7 @@ endpoint is for non-commercial use under its [terms](https://open-meteo.com/en/t
 [compile result](docs/evidence/compile-4d-21-3.json).
 [Fresh-data](docs/evidence/acceptance-fresh.json) and
 [reopened-data](docs/evidence/acceptance-reopened.json) tests cover
-calculations, approval and rollback, capacity and its interval plan, restrictions, meter correction,
+calculations, season registration and date bounds, approval and rollback, capacity and its interval plan, restrictions, meter correction,
 tariff approval and effective dates, supply and reservoir observations, cancellation, entitlement changes, field-event
 transitions, member and property registration and rename history, crop and
 agreement amendments and their retained histories,
@@ -102,6 +105,8 @@ pages with all numbered lines and characters present.
 One additional 4D process held the shared guard while an approval was
 attempted; the approval was rejected without writing a policy. This is not a
 comprehensive concurrency test.
+An existing pre-season-schema test data file was also opened with the new
+schema and retained its reservoir readings.
 
 Sample native PDFs generated from synthetic persisted records:
 [allocation certificate](docs/evidence/sample-pdfs/allocation-certificate.pdf),
@@ -163,6 +168,9 @@ The capacity plan includes scheduled and posted bookings across seasons, as
 the booking check does. Shared-pump flow includes other channels, while the
 booking list shows only the selected channel. The plan does not reserve
 capacity or establish member allocation; recalculate after operational changes.
+New season dates bound delivery bookings, total-supply observations and
+restrictions, but overlapping seasons are permitted and dates cannot yet be
+amended. The original demonstration season and older data have no date bounds.
 Reservoir readings retain storage observations and their self-reported observers,
 but do not calculate usable supply, reservoir loss or transfers. Reservoir
 capacity and readings cannot yet be amended or removed. Reservoirs are seeded
@@ -191,10 +199,10 @@ rate would supersede it. Tariffs cannot yet be amended or withdrawn.
 
 ## Work measurement
 
-At 2027-01-01 17:27:48 JST, elapsed wall time since this session began at
-15:49:29 was 1 hour 38 minutes 19 seconds. The local session usage log at that
-boundary recorded 76,801,483 input tokens (including 75,922,649 cache-read
-and 877,142 cache-write tokens) and 368,256 output tokens across 564 model
+At 2027-01-01 17:32:46 JST, elapsed wall time since this session began at
+15:49:29 was 1 hour 43 minutes 17 seconds. The local session usage log at that
+boundary recorded 81,904,902 input tokens (including 80,991,118 cache-read
+and 912,002 cache-write tokens) and 386,609 output tokens across 594 model
 requests. These are cumulative request tokens, not unique context; later work
 and separate image-generation usage are excluded. This is a snapshot, not a
 complete final tally.

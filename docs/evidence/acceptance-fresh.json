@@ -322,5 +322,23 @@
 	},
 	"priorTariffObserved": false,
 	"priorTariffRetained": true,
+	"seasonRegistration": {
+		"unauthorizedRejected": true,
+		"invalidDatesRejected": true,
+		"registered": true,
+		"idempotent": true,
+		"keyMismatchRejected": true,
+		"duplicateNameRejected": true,
+		"inclusiveDateBounds": true,
+		"outsideRestrictionRejected": true,
+		"newSeasonApproved": true,
+		"insideBookingAllowed": true,
+		"outsideBookingRejected": true,
+		"priorSeasonUnchanged": true,
+		"registrationRetained": true,
+		"allPassed": true
+	},
+	"priorSeasonRegistrationObserved": false,
+	"priorSeasonRegistrationRetained": true,
 	"allPassed": true
 }

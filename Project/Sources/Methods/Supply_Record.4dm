@@ -26,6 +26,10 @@ Try
 		$reason:="The selected season no longer exists."
 		throw(2804; $reason)
 	End if
+	If (Not(Season_ContainsDate($season; $observedOn)))
+		$reason:="The observation date is outside the season."
+		throw(2807; $reason)
+	End if
 	$observation:=ds.SupplyObservations.query("operationKey === :1"; $operationKey).first()
 	If ($observation#Null)
 		If (($observation.seasonID#$seasonID) | ($observation.observedOn#$observedOn) | ($observation.sourceName#$sourceName) | ($observation.availableKL#$availableKL) | ($observation.observationNote#$note))

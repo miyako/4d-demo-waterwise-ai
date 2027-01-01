@@ -56,6 +56,10 @@ Try
 		$reason:="The season could not be refreshed."
 		throw(2207; $reason)
 	End if
+	If (Not(Season_ContainsDate($season; $serviceDate)))
+		$reason:="The delivery date is outside the season."
+		throw(2226; $reason)
+	End if
 	$status:=$point.lock()
 	If (Not($status.success))
 		$reason:="The delivery point is busy."

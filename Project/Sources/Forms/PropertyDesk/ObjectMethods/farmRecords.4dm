@@ -6,7 +6,7 @@ Else
 		ALERT("This existing delivery point is not linked to a property.")
 	Else
 		$window:=Open form window("FarmDesk"; Plain form window)
-		DIALOG("FarmDesk"; New object("propertyID"; Form.selectedPoint.propertyID))
+		DIALOG("FarmDesk"; New object("propertyID"; Form.selectedPoint.propertyID; "seasonID"; Form.seasonID))
 		CLOSE WINDOW($window)
 	End if
 End if

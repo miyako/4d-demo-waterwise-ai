@@ -53,7 +53,7 @@
 		"unallocatedRejected": true,
 		"impossibleVolumeRejected": true,
 		"exactWriteCount": true,
-		"firstBookingID": 11,
+		"firstBookingID": 12,
 		"commitmentPreserved": true,
 		"allPassed": true
 	},
@@ -322,5 +322,23 @@
 	},
 	"priorTariffObserved": true,
 	"priorTariffRetained": true,
+	"seasonRegistration": {
+		"unauthorizedRejected": true,
+		"invalidDatesRejected": true,
+		"registered": true,
+		"idempotent": true,
+		"keyMismatchRejected": true,
+		"duplicateNameRejected": true,
+		"inclusiveDateBounds": true,
+		"outsideRestrictionRejected": true,
+		"newSeasonApproved": true,
+		"insideBookingAllowed": true,
+		"outsideBookingRejected": true,
+		"priorSeasonUnchanged": true,
+		"registrationRetained": true,
+		"allPassed": true
+	},
+	"priorSeasonRegistrationObserved": true,
+	"priorSeasonRegistrationRetained": true,
 	"allPassed": true
 }
