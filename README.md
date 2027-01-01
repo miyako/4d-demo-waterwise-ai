@@ -100,7 +100,10 @@ endpoint is for non-commercial use under its [terms](https://open-meteo.com/en/t
 4D 21.3 LTS build 100719 compiled the project:
 [compile result](docs/evidence/compile-4d-21-3.json).
 [Fresh-data](docs/evidence/acceptance-fresh.json) and
-[reopened-data](docs/evidence/acceptance-reopened.json) tests cover
+[reopened-data](docs/evidence/acceptance-reopened.json) interpreted tests, and
+[fresh](docs/evidence/acceptance-compiled-fresh.json) and
+[reopened](docs/evidence/acceptance-compiled-reopened.json) compiled-mode
+tests, cover
 calculations, season registration and date bounds, approval and rollback, capacity and its interval plan, restrictions, meter correction,
 tariff approval and effective dates, supply and reservoir observations and corrections, cancellation, entitlement changes, field-event
 transitions, member and property registration, rename and transfer history, crop and
@@ -144,11 +147,13 @@ TOOL4D="/Applications/4D 21.3 LTS (100719)/tool4d.app/Contents/MacOS/tool4d"
 mkdir -p Data
 rm -f compile.json test-report.json approver-last-report.json
 "$TOOL4D" --project "$PWD/Project/Waterwise.4DProject" \
-  --startup-method=COMPILE_Check --dataless --skip-onstartup
+  --opening-mode=interpreted --startup-method=COMPILE_Check --dataless --skip-onstartup
 "$TOOL4D" --project "$PWD/Project/Waterwise.4DProject" \
+  --opening-mode=interpreted \
   --startup-method=TEST_Run --data "$PWD/Data/Acceptance.4DD" \
   --create-data --skip-onstartup
 "$TOOL4D" --project "$PWD/Project/Waterwise.4DProject" \
+  --opening-mode=interpreted \
   --startup-method=TEST_ApproverLast --data "$PWD/Data/ApproverLast.4DD" \
   --create-data --skip-onstartup
 ```
@@ -157,8 +162,11 @@ Inspect `compile.json`, `test-report.json` and `approver-last-report.json`; a
 zero process exit or a stale report is not proof. To test reopening, remove
 `test-report.json` and repeat the `TEST_Run` command without `--create-data`,
 then inspect the newly generated report. `TEST_ApproverLast` requires a
-separate fresh data file. Tests run interpreted by tool4d; compilation is
-separate. No compiled-mode execution or GUI click test is claimed.
+separate fresh data file. To test compiled mode, first compile as above,
+remove `test-report.json`, and run `TEST_Run` with `--opening-mode=compiled`
+and a separate new data file, then remove the report and reopen that file.
+Inspect `compiledMode` and `allPassed` in each newly generated report.
+No GUI click test is claimed.
 
 ## Feature site and brochure
 
@@ -243,10 +251,10 @@ rate would supersede it. Tariffs cannot yet be amended or withdrawn.
 
 ## Work measurement
 
-At 2027-01-01 18:05:10 JST, elapsed wall time since this session began at
-15:49:29 was 2 hours 15 minutes 41 seconds. The local session usage log at that
-boundary recorded 112,990,267 input tokens (including 111,794,637 cache-read
-and 1,193,152 cache-write tokens) and 493,942 output tokens across 826 model
+At 2027-01-01 18:07:54 JST, elapsed wall time since this session began at
+15:49:29 was 2 hours 18 minutes 25 seconds. The local session usage log at that
+boundary recorded 115,392,981 input tokens (including 114,186,299 cache-read
+and 1,204,138 cache-write tokens) and 500,528 output tokens across 848 model
 requests. These are cumulative request tokens, not unique context; later work
 and separate image-generation usage are excluded. This is a snapshot, not a
 complete final tally.

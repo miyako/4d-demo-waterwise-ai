@@ -191,6 +191,7 @@ For ($i; 0; $priority.rows.length-1)
 	End if
 End for
 $report:=New object("seeded"; $ok; "memberCount"; $before; "simulationOK"; $result.ok; "availableML"; $result.available; "entitlementML"; $result.entitlement; "invalidRejected"; Not($invalid.ok); "simulationDidNotChangeMemberCount"; (ds.Members.all().length=$before); "seedAgain"; Seed_Ensure())
+$report.compiledMode:=Is compiled mode
 $report.seedLinks:=$seedLinksReport
 $report.proportionalExact:=($result.allocatedKL=600000)
 $report.priorityExact:=($priority.ok & ($priority.allocatedKL=600000) & ($sum=600000) & $rowsValid & ($priority.rows[0].allocationKL=50000) & ($priority.rows[8].allocationKL=0))
