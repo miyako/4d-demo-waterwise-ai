@@ -3,8 +3,9 @@ var $member : cs.MembersEntity
 var $property : cs.PropertiesEntity
 var $point : cs.DeliveryPointsEntity
 var $channel : cs.ChannelsEntity
+var $firstChange : cs.PropertyChangesEntity
 var $status : Object
-var $reason : Text
+var $reason; $originalName : Text
 var $guardHeld; $locked; $pointLocked; $transactionOpen : Boolean
 $result:=New object("ok"; False; "message"; "")
 $guardHeld:=False
@@ -29,7 +30,12 @@ Try
 			$reason:="The existing operation has no delivery point."
 			throw(3303; $reason)
 		End if
-		If (($property.memberID#$memberID) | ($property.propertyCode#$propertyCode) | ($property.propertyName#$propertyName) | ($point.pointCode#$pointCode) | ($point.channel.channelCode#$channelCode))
+		$originalName:=$property.propertyName
+		$firstChange:=ds.PropertyChanges.query("propertyID = :1 order by ID asc"; $property.ID).first()
+		If ($firstChange#Null)
+			$originalName:=$firstChange.previousName
+		End if
+		If (($property.memberID#$memberID) | ($property.propertyCode#$propertyCode) | ($originalName#$propertyName) | ($point.pointCode#$pointCode) | ($point.channel.channelCode#$channelCode))
 			$reason:="This operation identifier belongs to another property."
 			throw(3304; $reason)
 		End if

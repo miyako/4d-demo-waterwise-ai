@@ -27,6 +27,8 @@
       ]},
       "notice":{"type":"input","dataSource":"Form.notice","dataSourceTypeHint":"text","enterable":false,"borderStyle":"none","left":30,"top":502,"width":820,"height":34},
       "farmRecords":{"type":"button","text":"Crop plans & agreements","left":30,"top":545,"width":210,"height":28,"method":"ObjectMethods/farmRecords.4dm","events":["onClick"]},
+      "rename":{"type":"button","text":"Rename selected","left":255,"top":545,"width":170,"height":28,"method":"ObjectMethods/rename.4dm","events":["onClick"]},
+      "history":{"type":"button","text":"Name history","left":440,"top":545,"width":150,"height":28,"method":"ObjectMethods/history.4dm","events":["onClick"]},
       "close":{"type":"button","text":"Close","left":740,"top":545,"width":110,"height":28,"action":"cancel"}
     }}
   ]

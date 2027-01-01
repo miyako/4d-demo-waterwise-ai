@@ -53,6 +53,8 @@ booking, recording the operator, note and submission time.
 new members have zero rights until separately approved. `CropPlans` relate a
 property to a season; `ServiceAgreements` retain non-overlapping effective
 periods and terms. These latter records are informational, not booking gates.
+`PropertyChanges` record old and new names; property registration retries
+compare against the original name even after subsequent renames.
 `SupplyObservations` are historical total supply measurements, not additive
 reservoir inventories. `ChannelMeasurements` retain daily measured inflow,
 total outflow, observer and source note. Dated water-use reports show posted

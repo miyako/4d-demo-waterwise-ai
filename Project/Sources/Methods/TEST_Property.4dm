@@ -4,8 +4,9 @@ var $property : cs.PropertiesEntity
 var $point : cs.DeliveryPointsEntity
 var $legacyPoint : cs.DeliveryPointsEntity
 var $channel : cs.ChannelsEntity
-var $created; $repeat; $mismatch; $missingChannel; $duplicatePoint; $legacyLink; $wrongChannel; $status : Object
-var $key; $code; $pointCode; $legacyCode; $legacyPropertyCode : Text
+var $change : cs.PropertyChangesEntity
+var $created; $repeat; $mismatch; $missingChannel; $duplicatePoint; $legacyLink; $wrongChannel; $status; $renamed; $renameRepeat; $renameMismatch; $stale; $creationRepeat; $seedRename; $seedRestore : Object
+var $key; $code; $pointCode; $legacyCode; $legacyPropertyCode; $renameKey; $seedName : Text
 var $beforeProperties; $beforePoints : Integer
 var $cleanupOK : Boolean
 $member:=ds.Members.all().first()
@@ -25,8 +26,30 @@ $mismatch:=Property_Add($member.ID; $code; "Different property"; $pointCode; "CH
 $property:=ds.Properties.get($created.propertyID)
 $point:=ds.DeliveryPoints.get($created.pointID)
 $report:=New object("missingChannelRejected"; Not($missingChannel.ok); "duplicatePointRejected"; Not($duplicatePoint.ok); "onePairOnly"; ((ds.Properties.all().length=($beforeProperties+1)) & (ds.DeliveryPoints.all().length=($beforePoints+1))); "linkedToMemberAndChannel"; (($property.memberID=$member.ID) & ($point.memberID=$member.ID) & ($point.propertyID=$property.ID) & ($point.channel.channelCode="CH-1")); "idempotent"; ($repeat.ok & $repeat.alreadySaved & ($repeat.pointID=$point.ID)); "keyMismatchRejected"; Not($mismatch.ok))
+$renameKey:=Generate UUID
+$renamed:=Property_Rename($property.ID; "Test property"; "Renamed property"; $renameKey)
+$renameRepeat:=Property_Rename($property.ID; "Test property"; "Renamed property"; $renameKey)
+$renameMismatch:=Property_Rename($property.ID; "Test property"; "Different name"; $renameKey)
+$stale:=Property_Rename($property.ID; "Test property"; "Stale name"; Generate UUID)
+$creationRepeat:=Property_Add($member.ID; $code; "Test property"; $pointCode; "CH-1"; $key)
+$property:=ds.Properties.get($property.ID)
+$change:=ds.PropertyChanges.query("operationKey === :1"; $renameKey).first()
+$report.renamed:=($renamed.ok & ($property.propertyName="Renamed property"))
+$report.renameIdempotent:=($renameRepeat.ok & $renameRepeat.alreadySaved)
+$report.renameMismatchRejected:=Not($renameMismatch.ok)
+$report.staleRenameRejected:=Not($stale.ok)
+$report.registrationRetryAfterRename:=($creationRepeat.ok & $creationRepeat.alreadySaved & ($creationRepeat.propertyID=$property.ID))
+$report.renameHistoryRetained:=False
+If ($change#Null)
+	$report.renameHistoryRetained:=($change.previousName="Test property") & ($change.newName="Renamed property")
+End if
+$cleanupOK:=True
+If ($change#Null)
+	$status:=$change.drop()
+	$cleanupOK:=$status.success
+End if
 $status:=$point.drop()
-$cleanupOK:=$status.success
+$cleanupOK:=$cleanupOK & $status.success
 $status:=$property.drop()
 $cleanupOK:=$cleanupOK & $status.success
 $legacyCode:="L-"+Substring(Generate UUID; 1; 20)
@@ -56,4 +79,12 @@ If ($legacyLink.ok)
 	$cleanupOK:=$cleanupOK & $status.success
 End if
 $report.fixtureRemoved:=$cleanupOK
-$report.allPassed:=$report.missingChannelRejected & $report.duplicatePointRejected & $report.onePairOnly & $report.linkedToMemberAndChannel & $report.idempotent & $report.keyMismatchRejected & $report.wrongChannelRejected & $report.existingPointLinked & $report.fixtureRemoved
+$property:=ds.Properties.query("propertyCode === :1"; "FARM-101").first()
+$seedName:=$property.propertyName
+$seedRename:=Property_Rename($property.ID; $seedName; $seedName+" test"; Generate UUID)
+$seedRestore:=New object("ok"; False)
+If ($seedRename.ok)
+	$seedRestore:=Property_Rename($property.ID; $seedName+" test"; $seedName; Generate UUID)
+End if
+$report.seedNameRestored:=($seedRename.ok & $seedRestore.ok)
+$report.allPassed:=$report.missingChannelRejected & $report.duplicatePointRejected & $report.onePairOnly & $report.linkedToMemberAndChannel & $report.idempotent & $report.keyMismatchRejected & $report.renamed & $report.renameIdempotent & $report.renameMismatchRejected & $report.staleRenameRejected & $report.registrationRetryAfterRename & $report.renameHistoryRetained & $report.wrongChannelRejected & $report.existingPointLinked & $report.fixtureRemoved & $report.seedNameRestored

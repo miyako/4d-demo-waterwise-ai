@@ -14,7 +14,8 @@ a light background. [Dark appearance](site/public/images/season-dark-runtime.png
 [delivery schedule](site/public/images/schedule-runtime.png) and
 [meter desk](site/public/images/meterdesk-runtime.png) and
 [field log](site/public/images/fieldlog-runtime.png),
-[property desk](site/public/images/propertydesk-runtime.png) and
+[property desk](site/public/images/propertydesk-runtime.png),
+[property name history](site/public/images/propertyhistory-runtime.png) and
 [crop plans and agreements](site/public/images/farmdesk-runtime.png), and
 [water-use desk](site/public/images/channelbalance-runtime.png), and
 [issued-document history](site/public/images/documenthistory-runtime.png) and
@@ -48,7 +49,8 @@ are not implemented.
    inflow and total outflow, compares their apparent balance and exports a
    dated report alongside actual member deliveries.
 4. Search the persisted **Members & reports** register, create or rename a
-   member, register properties and their delivery points, and record crop plans
+   member, register properties and their delivery points, rename properties
+   with retained name history, and record crop plans
    or service agreements. A new member begins with zero entitlement; an
    approver must change rights and approve a new allocation before booking.
    Issue an allocation certificate or member account with approver credentials;
@@ -74,7 +76,7 @@ endpoint is for non-commercial use under its [terms](https://open-meteo.com/en/t
 [reopened-data](docs/evidence/acceptance-reopened.json) tests cover
 calculations, approval and rollback, capacity, restrictions, meter correction,
 tariff approval and effective dates, supply observations, cancellation, entitlement changes, field-event
-transitions, member and property registration, crop and agreement records,
+transitions, member and property registration and rename history, crop and agreement records,
 measured channel balances and latest-revision delivery totals,
 issued-document snapshots and reprints, report calculations, search and
 preference persistence. These are
@@ -165,10 +167,10 @@ rate would supersede it. Tariffs cannot yet be amended or withdrawn.
 
 ## Work measurement
 
-At 2027-01-01 17:05:38 JST, elapsed wall time since this session began at
-15:49:29 was 1 hour 16 minutes 9 seconds. The local session usage log at that
-boundary recorded 58,262,209 input tokens (including 57,565,849 cache-read
-and 695,070 cache-write tokens) and 285,535 output tokens across 430 model
+At 2027-01-01 17:09:23 JST, elapsed wall time since this session began at
+15:49:29 was 1 hour 19 minutes 54 seconds. The local session usage log at that
+boundary recorded 62,004,583 input tokens (including 61,281,757 cache-read
+and 721,467 cache-write tokens) and 299,391 output tokens across 453 model
 requests. These are cumulative request tokens, not unique context; later work
 and separate image-generation usage are excluded. This is a snapshot, not a
 complete final tally.
