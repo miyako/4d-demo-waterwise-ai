@@ -6,6 +6,7 @@ userPreferences.*/
 compile.json
 test-report.json
 approver-last-report.json
+constraint-legacy-report.json
 .DS_Store
 node_modules/
 site/dist/

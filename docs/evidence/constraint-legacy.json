@@ -1,0 +1,9 @@
+{
+	"legacyPolicyFound": true,
+	"legacyConstraintNull": true,
+	"legacyBasisNull": true,
+	"zeroWithholding": true,
+	"reconciliationOK": true,
+	"reconciliationTotals": true,
+	"allPassed": true
+}

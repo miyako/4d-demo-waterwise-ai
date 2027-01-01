@@ -108,7 +108,12 @@ To avoid retroactively changing posted charges, a new tariff is rejected if
 any delivery is already posted on or after its effective date.
 
 The `AllocationScenario` class is read-only and calculates whole kL, with
-deterministic residual distribution. `Policy_Commit` recomputes a preview,
+deterministic residual distribution. The operator may enter an additional
+volume withheld for operational constraints and must provide its basis.
+This is separate from reserves, is not derived automatically from network
+restrictions or reservoir readings, and must not double-count a reserve.
+`Policy_Commit` snapshots the amount and basis; legacy null values mean zero.
+It recomputes a preview,
 checks the expected revision and current obligations, then creates the policy
 and all member snapshots in one transaction. Booking checks the maximum
 simultaneous channel flow and shared-pump flow at interval boundaries, as well

@@ -2,7 +2,7 @@ var $result : Object
 If (Value type(Form.preview)#Is object)
 	ALERT("Run a scenario before requesting approval.")
 Else
-	If ((Round(Form.scenarioSupply*1000; 0)#Form.preview.sourceKL) | (Round(Form.scenarioReserve*1000; 0)#Form.preview.reserveKL))
+	If ((Abs((Form.scenarioSupply*1000)-Form.preview.sourceKL)>0.00001) | (Abs((Form.scenarioReserve*1000)-Form.preview.reserveKL)>0.00001) | (Abs((Form.scenarioConstraint*1000)-Form.preview.constraintKL)>0.00001) | (Form.scenarioConstraintNote#Form.preview.constraintNote))
 		ALERT("Scenario inputs changed. Run the scenario again before approval.")
 	Else
 		$result:=Policy_Commit(Form.seasonID; Form.expectedRevision; Form.operationKey; Form.preview; Form.accountName; Form.password)

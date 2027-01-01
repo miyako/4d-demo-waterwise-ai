@@ -45,9 +45,14 @@ approver has the same account-management authority.
 1. Use **Change season** to select a season or register one with approver
    credentials and inclusive dates. New seasons require an approved policy
    before bookings. Use **Walkthrough** in the season workspace for the demonstration. Preview
-   proportional and priority allocations; previews are read-only. Approve a
+   proportional and priority allocations; previews are read-only. Enter any
+   additional withholding in ML and explain its basis before previewing.
+   This manual deduction is separate from reserves: do not enter the same
+   volume twice. Approve a
    preview with the local approver to save a policy revision and allocation
-   snapshots. **Policy history** displays earlier revisions.
+   snapshots, including the withholding and its basis. **Policy history**
+   displays earlier revisions. Changing seasons resets the scenario withholding
+   to zero; re-enter it when needed.
 2. Record an observation in **Supply ledger** and copy it to a scenario.
    The ledger's **Reservoir readings** desk separately registers reservoirs
    and records their measured storage. Correct a selected reading with an
@@ -104,7 +109,7 @@ measured channel balances, channel corrections and latest-revision delivery tota
 issued-document snapshots and reprints, approver changes, report calculations, search and
 preference persistence. These are
 **targeted automated tests**, not the full business acceptance suite. They
-include a reduced-inspection scenario: approve a baseline, record reduced
+include a reduced-inspection scenario with a 25 ML additional withholding: approve a baseline, record reduced
 supply, compare both read-only policies, approve the new policy and verify
 the original allocation snapshot remains unchanged. The live weather request and subsequent cache reuse
 were exercised separately. Native PDF output was opened and inspected; a
@@ -114,7 +119,9 @@ One additional 4D process held the shared guard while an approval was
 attempted; the approval was rejected without writing a policy. This is not a
 comprehensive concurrency test.
 Existing pre-season-schema and pre-revocation-schema test data files were
-also opened with newer schemas and retained their prior records.
+also opened with newer schemas and retained their prior records. A
+[pre-withholding data file](docs/evidence/constraint-legacy.json) was opened
+with the newer schema; its null withholding is interpreted as zero.
 [A separate fresh-data check](docs/evidence/approver-last.json) confirms that
 the last enabled approver cannot be disabled.
 
@@ -180,6 +187,11 @@ cross-platform validation remain outstanding. Semaphores protect cooperating
 services, not direct writes that bypass them. Appearance depends on the
 platform's 4D theme support.
 
+Additional withholding is an operator-entered volume, not an automatic
+conversion of restrictions, pump capacity, outages or reservoir readings.
+It must be assessed separately from reserves and revisited when conditions
+change. Legacy policy versions predate this field and are reported as zero.
+
 Approver administration is local and single-role: all enabled approvers can
 create, disable and re-enable accounts. Password changes require the account's
 current password and are self-service only. There is no account recovery,
@@ -231,10 +243,10 @@ rate would supersede it. Tariffs cannot yet be amended or withdrawn.
 
 ## Work measurement
 
-At 2027-01-01 17:57:54 JST, elapsed wall time since this session began at
-15:49:29 was 2 hours 8 minutes 25 seconds. The local session usage log at that
-boundary recorded 106,079,141 input tokens (including 104,977,185 cache-read
-and 1,099,649 cache-write tokens) and 471,653 output tokens across 769 model
+At 2027-01-01 18:05:10 JST, elapsed wall time since this session began at
+15:49:29 was 2 hours 15 minutes 41 seconds. The local session usage log at that
+boundary recorded 112,990,267 input tokens (including 111,794,637 cache-read
+and 1,193,152 cache-write tokens) and 493,942 output tokens across 826 model
 requests. These are cumulative request tokens, not unique context; later work
 and separate image-generation usage are excluded. This is a snapshot, not a
 complete final tally.

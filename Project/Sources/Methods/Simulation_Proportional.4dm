@@ -4,7 +4,7 @@ var $row : Object
 var $lines : Text
 var $i : Integer
 $calculator:=cs.AllocationScenario.new()
-$result:=$calculator.calculate($supply; $reserve; "proportional")
+$result:=$calculator.calculate($supply; $reserve; "proportional"; 0)
 If ($result.ok)
 	$lines:=""
 	For ($i; 0; $result.rows.length-1)

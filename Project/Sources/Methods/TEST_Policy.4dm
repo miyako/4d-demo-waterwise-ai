@@ -1,11 +1,11 @@
 #DECLARE -> $report : Object
 var $account : cs.ApproversEntity
 var $season : cs.SeasonsEntity
-var $firstPolicy : cs.PolicyVersionsEntity
+var $firstPolicy; $secondPolicy : cs.PolicyVersionsEntity
 var $baselineLine; $oldLine; $newLine : cs.AllocationLinesEntity
 var $observation : cs.SupplyObservationsEntity
 var $calculator : cs.AllocationScenario
-var $firstPreview; $proportionalPreview; $secondPreview; $first; $repeat; $second; $stale; $denied; $status; $bootstrap; $secondBootstrap; $inspection; $guard : Object
+var $firstPreview; $proportionalPreview; $secondPreview; $first; $repeat; $second; $secondRepeat; $constraintMismatch; $noteMismatch; $missingNote; $stale; $denied; $status; $bootstrap; $secondBootstrap; $inspection; $guard : Object
 var $accountName; $password; $firstKey; $secondKey : Text
 var $baseRevision; $beforePolicies; $beforeLines; $beforeSimulationPolicies; $beforeSimulationLines : Integer
 var $baselineAllocation : Real
@@ -38,7 +38,7 @@ $baseRevision:=$season.currentRevision
 $beforePolicies:=ds.PolicyVersions.all().length
 $beforeLines:=ds.AllocationLines.all().length
 $calculator:=cs.AllocationScenario.new()
-$firstPreview:=$calculator.calculate(1000; 100; "proportional")
+$firstPreview:=$calculator.calculate(1000; 100; "proportional"; 0)
 $guard:=TEST_Guard($season.ID; $baseRevision; $firstPreview; $accountName; $password)
 $denied:=Policy_Commit($season.ID; $baseRevision; Generate UUID; $firstPreview; $accountName; "not-the-test-password")
 $guardReleasedAfterDenied:=Not(Test semaphore("WaterwiseAllocation"))
@@ -59,21 +59,32 @@ End if
 $observation:=ds.SupplyObservations.get($inspection.observationID)
 $beforeSimulationPolicies:=ds.PolicyVersions.all().length
 $beforeSimulationLines:=ds.AllocationLines.all().length
-$proportionalPreview:=$calculator.calculate($observation.availableKL/1000; 100; "proportional")
-$secondPreview:=$calculator.calculate($observation.availableKL/1000; 100; "priority")
+$proportionalPreview:=$calculator.calculate($observation.availableKL/1000; 100; "proportional"; 25)
+$secondPreview:=$calculator.calculate($observation.availableKL/1000; 100; "priority"; 25)
+$proportionalPreview.constraintNote:="Network delivery constraint"
+$secondPreview.constraintNote:="Network delivery constraint"
 $season:=ds.Seasons.get($season.ID)
 $simulationReadOnly:=($season.currentRevision=($baseRevision+1)) & (ds.PolicyVersions.all().length=$beforeSimulationPolicies) & (ds.AllocationLines.all().length=$beforeSimulationLines)
 $repeat:=Policy_Commit($season.ID; $baseRevision; $firstKey; $firstPreview; $accountName; $password)
 $guardReleasedAfterRepeat:=Not(Test semaphore("WaterwiseAllocation"))
 $stale:=Policy_Commit($season.ID; $baseRevision; Generate UUID; $secondPreview; $accountName; $password)
 $guardReleasedAfterStale:=Not(Test semaphore("WaterwiseAllocation"))
+$secondPreview.constraintNote:=""
+$missingNote:=Policy_Commit($season.ID; $baseRevision+1; Generate UUID; $secondPreview; $accountName; $password)
+$secondPreview.constraintNote:="Network delivery constraint"
 $second:=Policy_Commit($season.ID; $baseRevision+1; $secondKey; $secondPreview; $accountName; $password)
+$secondRepeat:=Policy_Commit($season.ID; $baseRevision+1; $secondKey; $secondPreview; $accountName; $password)
+$constraintMismatch:=New object("policy"; $secondPreview.policy; "sourceKL"; $secondPreview.sourceKL; "reserveKL"; $secondPreview.reserveKL; "constraintKL"; 26000; "constraintNote"; $secondPreview.constraintNote)
+$constraintMismatch:=Policy_Commit($season.ID; $baseRevision+1; $secondKey; $constraintMismatch; $accountName; $password)
+$noteMismatch:=New object("policy"; $secondPreview.policy; "sourceKL"; $secondPreview.sourceKL; "reserveKL"; $secondPreview.reserveKL; "constraintKL"; $secondPreview.constraintKL; "constraintNote"; "Changed basis")
+$noteMismatch:=Policy_Commit($season.ID; $baseRevision+1; $secondKey; $noteMismatch; $accountName; $password)
 $guardReleasedAfterSecond:=Not(Test semaphore("WaterwiseAllocation"))
 If ((Not($repeat.ok)) | (Not($second.ok)))
 	return New object("allPassed"; False; "error"; "Repeat: "+$repeat.message+"; second approval: "+$second.message)
 End if
 $season:=ds.Seasons.get($season.ID)
 $firstPolicy:=ds.PolicyVersions.get($first.policyID)
+$secondPolicy:=ds.PolicyVersions.get($second.policyID)
 $oldLine:=ds.AllocationLines.query("policyID = :1 and memberID = :2"; $first.policyID; $firstPreview.rows[0].memberID).first()
 $newLine:=ds.AllocationLines.query("policyID = :1 and memberID = :2"; $second.policyID; $firstPreview.rows[0].memberID).first()
 $report:=New object()
@@ -85,11 +96,14 @@ $report.firstApproved:=($first.ok & ($first.revision=($baseRevision+1)))
 $report.duplicateIdempotent:=($repeat.ok & $repeat.alreadyCommitted & ($repeat.policyID=$first.policyID))
 $report.staleRejected:=Not($stale.ok)
 $report.secondApproved:=($second.ok & ($second.revision=($baseRevision+2)))
+$report.constraintBasisRequired:=Not($missingNote.ok)
+$report.constraintRetained:=($secondPolicy.constraintKL=25000) & ($secondPolicy.constraintNote="Network delivery constraint") & (Policy_Constraints($firstPolicy)=0)
+$report.constraintRetry:=($secondRepeat.ok & $secondRepeat.alreadyCommitted & Not($constraintMismatch.ok) & Not($noteMismatch.ok))
 $report.previousVersionRetained:=($firstPolicy#Null)
 If ($firstPolicy#Null)
 	$report.previousVersionRetained:=($firstPolicy.revision=($baseRevision+1)) & ($firstPolicy.allocationLines.length=12)
 End if
-$report.reducedInspectionCompared:=($observation.availableKL=700000) & $proportionalPreview.ok & $secondPreview.ok & ($proportionalPreview.allocatedKL=600000) & ($secondPreview.allocatedKL=600000) & ($proportionalPreview.rows[0].allocationKL#$secondPreview.rows[0].allocationKL)
+$report.reducedInspectionCompared:=($observation.availableKL=700000) & $proportionalPreview.ok & $secondPreview.ok & ($proportionalPreview.allocatedKL=575000) & ($secondPreview.allocatedKL=575000) & ($proportionalPreview.rows[0].allocationKL#$secondPreview.rows[0].allocationKL)
 $report.scenariosReadOnly:=$simulationReadOnly
 $report.priorAllocationUnchanged:=False
 If (($oldLine#Null) & ($newLine#Null))
@@ -106,4 +120,4 @@ $status:=$account.save()
 $transactionRolledBack:=$status.success
 ds.cancelTransaction()
 $report.transactionRollback:=($transactionRolledBack & (ds.Approvers.query("accountName = :1"; $account.accountName).length=0))
-$report.allPassed:=$report.bootstrapSafe & $guard.allPassed & $report.deniedUnauthorized & $report.firstApproved & $report.duplicateIdempotent & $report.staleRejected & $report.secondApproved & $report.previousVersionRetained & $report.reducedInspectionCompared & $report.scenariosReadOnly & $report.priorAllocationUnchanged & $report.exactWriteCounts & $report.guardReleasedAfterEveryOutcome & $report.transactionRollback
+$report.allPassed:=$report.bootstrapSafe & $guard.allPassed & $report.deniedUnauthorized & $report.firstApproved & $report.duplicateIdempotent & $report.staleRejected & $report.secondApproved & $report.constraintBasisRequired & $report.constraintRetained & $report.constraintRetry & $report.previousVersionRetained & $report.reducedInspectionCompared & $report.scenariosReadOnly & $report.priorAllocationUnchanged & $report.exactWriteCounts & $report.guardReleasedAfterEveryOutcome & $report.transactionRollback

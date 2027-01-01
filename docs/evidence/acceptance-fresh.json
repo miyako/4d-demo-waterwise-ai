@@ -19,6 +19,7 @@
 	"priorityExact": true,
 	"zeroAndAmple": true,
 	"invalidPoliciesRejected": true,
+	"constraintCalculation": true,
 	"policy": {
 		"bootstrapTested": true,
 		"bootstrapSafe": true,
@@ -35,6 +36,9 @@
 		"duplicateIdempotent": true,
 		"staleRejected": true,
 		"secondApproved": true,
+		"constraintBasisRequired": true,
+		"constraintRetained": true,
+		"constraintRetry": true,
 		"previousVersionRetained": true,
 		"reducedInspectionCompared": true,
 		"scenariosReadOnly": true,
@@ -159,6 +163,7 @@
 		"statementBuilt": true,
 		"reconciliationBuilt": true,
 		"unknownRejected": true,
+		"constraintShown": true,
 		"allPassed": true
 	},
 	"reportWrapping": {

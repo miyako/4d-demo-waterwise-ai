@@ -31,6 +31,12 @@ Try
 	$lines.push("Season: "+$season.seasonName+"   |   Policy revision: "+String($policy.revision))
 	$lines.push("Policy: "+$policy.policyName+"   |   Approved: "+$policy.approvedAt)
 	$lines.push("Source: "+String($policy.sourceKL)+" kL   |   Reserve: "+String($policy.reserveKL)+" kL")
+	$lines.push("Additional withholding: "+String(Policy_Constraints($policy))+" kL")
+	If ($policy.constraintNote#Null)
+		If ($policy.constraintNote#"")
+			$lines.push("Withholding basis: "+$policy.constraintNote)
+		End if
+	End if
 	$lines.push("")
 	$totalKL:=0
 	$totalCents:=0
@@ -114,9 +120,9 @@ Try
 						throw(2709; $reason)
 				End case
 			End for
-			$lines.push("Distributable supply: "+String($policy.sourceKL-$policy.reserveKL)+" kL")
+			$lines.push("Distributable supply: "+String(($policy.sourceKL-$policy.reserveKL)-Policy_Constraints($policy))+" kL")
 			$lines.push("Allocated to members: "+String($allocatedKL)+" kL")
-			$lines.push("Unallocated: "+String($policy.sourceKL-$policy.reserveKL-$allocatedKL)+" kL")
+			$lines.push("Unallocated: "+String((($policy.sourceKL-$policy.reserveKL)-Policy_Constraints($policy))-$allocatedKL)+" kL")
 			$lines.push("")
 			$lines.push("Scheduled commitments: "+String($scheduledKL)+" kL")
 			$lines.push("Posted deliveries: "+String($totalKL)+" kL")

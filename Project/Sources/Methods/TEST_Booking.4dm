@@ -35,7 +35,7 @@ If (Not($status.success))
 	return New object("allPassed"; False; "error"; "Could not create disposable test approver.")
 End if
 $calculator:=cs.AllocationScenario.new()
-$zeroPreview:=$calculator.calculate(100; 100; "priority")
+$zeroPreview:=$calculator.calculate(100; 100; "priority"; 0)
 $season:=ds.Seasons.get($season.ID)
 $policyRejected:=Policy_Commit($season.ID; $season.currentRevision; Generate UUID; $zeroPreview; $accountName; $password)
 $report:=New object("firstBooked"; $first.ok; "duplicateIdempotent"; ($repeat.ok & $repeat.alreadyBooked); "touchingWindowsAllowed"; $touching.ok; "disjointOverlapsAllowed"; $shared.ok; "overCapacityRejected"; Not($over.ok); "unallocatedRejected"; Not($noBalance.ok); "impossibleVolumeRejected"; Not($badVolume.ok); "exactWriteCount"; ((ds.Bookings.all().length-$before)=3))

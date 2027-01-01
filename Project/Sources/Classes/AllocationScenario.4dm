@@ -1,4 +1,4 @@
-Function calculate($supply : Real; $reserve : Real; $policy : Text) : Object
+Function calculate($supply : Real; $reserve : Real; $policy : Text; $constraint : Real) : Object
 	var $result : Object
 	var $members : cs.MembersSelection
 	var $member : cs.MembersEntity
@@ -7,8 +7,8 @@ Function calculate($supply : Real; $reserve : Real; $policy : Text) : Object
 	var $totalKL; $availableKL; $entitlementKL; $tierKL; $budgetKL; $assignedKL; $remainingKL; $shareKL : Real
 	var $i; $j; $end; $rank : Integer
 	$result:=New object("ok"; False; "message"; "")
-	If (($supply<0) | ($reserve<0) | ($reserve>$supply))
-		$result.message:="Supply and reserve must be non-negative, and reserve cannot exceed supply."
+	If (($supply<0) | ($reserve<0) | ($constraint<0) | (($reserve+$constraint)>$supply))
+		$result.message:="Supply, reserve and withholding must be non-negative; their combined deductions cannot exceed supply."
 		return $result
 	End if
 	If ($supply>90000)
@@ -19,8 +19,8 @@ Function calculate($supply : Real; $reserve : Real; $policy : Text) : Object
 		$result.message:="Unknown shortage policy."
 		return $result
 	End if
-	If ((Abs(($supply*1000)-Round($supply*1000; 0))>0.00001) | (Abs(($reserve*1000)-Round($reserve*1000; 0))>0.00001))
-		$result.message:="Supply and reserve must be specified to the nearest kilolitre (0.001 ML)."
+	If ((Abs(($supply*1000)-Round($supply*1000; 0))>0.00001) | (Abs(($reserve*1000)-Round($reserve*1000; 0))>0.00001) | (Abs(($constraint*1000)-Round($constraint*1000; 0))>0.00001))
+		$result.message:="Supply, reserve and withholding must be specified to the nearest kilolitre (0.001 ML)."
 		return $result
 	End if
 	$members:=ds.Members.all().orderBy("priorityRank asc, memberCode asc")
@@ -52,7 +52,7 @@ Function calculate($supply : Real; $reserve : Real; $policy : Text) : Object
 		$result.message:="There are no positive entitlements to distribute."
 		return $result
 	End if
-	$availableKL:=Round(($supply-$reserve)*1000; 0)
+	$availableKL:=Round((($supply-$reserve)-$constraint)*1000; 0)
 	$remainingKL:=$availableKL
 	$i:=0
 	While ($i<$rows.length)
@@ -94,6 +94,8 @@ Function calculate($supply : Real; $reserve : Real; $policy : Text) : Object
 	$result.availableKL:=$availableKL
 	$result.sourceKL:=Round($supply*1000; 0)
 	$result.reserveKL:=Round($reserve*1000; 0)
+	$result.constraintKL:=Round($constraint*1000; 0)
+	$result.constraintNote:=""
 	$result.entitlementKL:=$totalKL
 	$result.allocatedKL:=$availableKL-$remainingKL
 	$result.rows:=$rows

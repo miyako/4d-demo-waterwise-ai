@@ -10,6 +10,7 @@ var $zero : Object
 var $ample : Object
 var $fractional : Object
 var $unknown : Object
+var $invalidConstraint; $fractionalConstraint; $negativeConstraint; $constrained : Object
 var $i : Integer
 var $rowsValid : Boolean
 var $row : Object
@@ -171,11 +172,15 @@ $before:=ds.Members.all().length
 $result:=Simulation_Proportional(700; 100)
 $invalid:=Simulation_Proportional(10; 20)
 $calculator:=cs.AllocationScenario.new()
-$priority:=$calculator.calculate(700; 100; "priority")
-$zero:=$calculator.calculate(100; 100; "proportional")
-$ample:=$calculator.calculate(2000; 100; "proportional")
-$fractional:=$calculator.calculate(1.0001; 0; "priority")
-$unknown:=$calculator.calculate(700; 100; "unknown")
+$priority:=$calculator.calculate(700; 100; "priority"; 0)
+$zero:=$calculator.calculate(100; 100; "proportional"; 0)
+$ample:=$calculator.calculate(2000; 100; "proportional"; 0)
+$fractional:=$calculator.calculate(1.0001; 0; "priority"; 0)
+$unknown:=$calculator.calculate(700; 100; "unknown"; 0)
+$invalidConstraint:=$calculator.calculate(700; 100; "priority"; 601)
+$fractionalConstraint:=$calculator.calculate(700; 100; "priority"; 0.0001)
+$negativeConstraint:=$calculator.calculate(700; 100; "priority"; -1)
+$constrained:=$calculator.calculate(700; 100; "proportional"; 25)
 $sum:=0
 $rowsValid:=True
 For ($i; 0; $priority.rows.length-1)
@@ -191,6 +196,7 @@ $report.proportionalExact:=($result.allocatedKL=600000)
 $report.priorityExact:=($priority.ok & ($priority.allocatedKL=600000) & ($sum=600000) & $rowsValid & ($priority.rows[0].allocationKL=50000) & ($priority.rows[8].allocationKL=0))
 $report.zeroAndAmple:=($zero.ok & ($zero.allocatedKL=0) & $ample.ok & ($ample.allocatedKL=1260000))
 $report.invalidPoliciesRejected:=(Not($fractional.ok) & Not($unknown.ok))
+$report.constraintCalculation:=($constrained.ok & ($constrained.availableKL=575000) & ($constrained.allocatedKL=575000) & Not($invalidConstraint.ok) & Not($fractionalConstraint.ok) & Not($negativeConstraint.ok))
 $policyReport:=TEST_Policy()
 $report.policy:=$policyReport
 If ($policyReport.allPassed)
@@ -417,6 +423,6 @@ If ($priorApproverEventID>0)
 		$report.priorApproverEventRetained:=($priorApproverEvent.eventType=$priorApproverEventType)
 	End if
 End if
-$report.allPassed:=$report.allPassed & $report.priorChannelCorrectionRetained & $capacityReport.allPassed & $reservoirReport.allPassed & $report.priorReservoirReadingRetained & $report.priorReservoirCorrectionRetained & $seasonReport.allPassed & $report.priorSeasonRegistrationRetained & $approverReport.allPassed & $report.priorApproverEventRetained & $agreementRevocationReport.allPassed & $report.priorAgreementRevocationRetained & $propertyTransferReport.allPassed & $report.priorPropertyTransferRetained
+$report.allPassed:=$report.allPassed & $report.constraintCalculation & $report.priorChannelCorrectionRetained & $capacityReport.allPassed & $reservoirReport.allPassed & $report.priorReservoirReadingRetained & $report.priorReservoirCorrectionRetained & $seasonReport.allPassed & $report.priorSeasonRegistrationRetained & $approverReport.allPassed & $report.priorApproverEventRetained & $agreementRevocationReport.allPassed & $report.priorAgreementRevocationRetained & $propertyTransferReport.allPassed & $report.priorPropertyTransferRetained
 File("/PACKAGE/test-report.json").setText(JSON Stringify($report; *))
 QUIT 4D

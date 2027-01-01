@@ -14,6 +14,7 @@ var $committedKL : Real
 var $transactionOpen : Boolean
 var $guardHeld : Boolean
 var $reason : Text
+var $priorConstraintNote : Text
 $result:=New object("ok"; False; "message"; "Approval failed.")
 $locked:=New collection()
 $transactionOpen:=False
@@ -67,7 +68,11 @@ Try
 	End if
 	$policy:=ds.PolicyVersions.query("operationKey === :1"; $operationKey).first()
 	If ($policy#Null)
-		If (($policy.seasonID#$seasonID) | ($policy.approverID#$approver.ID) | ($policy.policyName#$preview.policy) | ($policy.sourceKL#$preview.sourceKL) | ($policy.reserveKL#$preview.reserveKL))
+		$priorConstraintNote:=""
+		If ($policy.constraintNote#Null)
+			$priorConstraintNote:=$policy.constraintNote
+		End if
+		If (($policy.seasonID#$seasonID) | ($policy.approverID#$approver.ID) | ($policy.policyName#$preview.policy) | ($policy.sourceKL#$preview.sourceKL) | ($policy.reserveKL#$preview.reserveKL) | (Policy_Constraints($policy)#$preview.constraintKL) | ($priorConstraintNote#$preview.constraintNote))
 			$reason:="This operation identifier belongs to a different approval."
 			throw(2007; $reason)
 		End if
@@ -88,10 +93,14 @@ Try
 			$locked.push($member)
 		End for
 		$calculator:=cs.AllocationScenario.new()
-		$current:=$calculator.calculate($preview.sourceKL/1000; $preview.reserveKL/1000; $preview.policy)
+		$current:=$calculator.calculate($preview.sourceKL/1000; $preview.reserveKL/1000; $preview.policy; $preview.constraintKL/1000)
 		If (Not($current.ok))
 			$reason:=$current.message
 			throw(2010; $reason)
+		End if
+		If (($current.constraintKL>0) & (Length(Replace string($preview.constraintNote; " "; ""))=0))
+			$reason:="Explain the additional withholding before approval."
+			throw(2021; $reason)
 		End if
 		If ($current.rows.length#$preview.rows.length)
 			$reason:="Member entitlements changed. Recalculate before approval."
@@ -125,6 +134,8 @@ Try
 		$policy.policyName:=$current.policy
 		$policy.sourceKL:=$current.sourceKL
 		$policy.reserveKL:=$current.reserveKL
+		$policy.constraintKL:=$current.constraintKL
+		$policy.constraintNote:=$preview.constraintNote
 		$policy.approvedAt:=Timestamp
 		$status:=$policy.save()
 		If (Not($status.success))

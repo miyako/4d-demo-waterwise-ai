@@ -7,8 +7,13 @@ var $lines : Text
 var $i : Integer
 $calculator:=cs.AllocationScenario.new()
 $form.preview:=Null
-$result:=$calculator.calculate($form.scenarioSupply; $form.scenarioReserve; $policy)
+$result:=$calculator.calculate($form.scenarioSupply; $form.scenarioReserve; $policy; $form.scenarioConstraint)
 If ($result.ok)
+	If (($result.constraintKL>0) & (Length(Replace string($form.scenarioConstraintNote; " "; ""))=0))
+		ALERT("Explain the additional withholding before previewing.")
+		return
+	End if
+	$result.constraintNote:=$form.scenarioConstraintNote
 	$season:=ds.Seasons.get($form.seasonID)
 	If ($season=Null)
 		ALERT("This season no longer exists.")
