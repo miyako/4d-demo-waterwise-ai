@@ -45,7 +45,7 @@
 		"unallocatedRejected": true,
 		"impossibleVolumeRejected": true,
 		"exactWriteCount": true,
-		"firstBookingID": 8,
+		"firstBookingID": 10,
 		"commitmentPreserved": true,
 		"allPassed": true
 	},
@@ -229,5 +229,20 @@
 		"fixtureRemoved": true,
 		"allPassed": true
 	},
+	"tariffApproval": {
+		"credentialsRequired": true,
+		"backdatingRejected": true,
+		"fractionalRateRejected": true,
+		"postedDeliveryProtectsRate": true,
+		"approved": true,
+		"idempotent": true,
+		"keyMismatchRejected": true,
+		"duplicateDateRejected": true,
+		"newRateApplied": true,
+		"approvalRetained": true,
+		"allPassed": true
+	},
+	"priorTariffObserved": true,
+	"priorTariffRetained": true,
 	"allPassed": true
 }

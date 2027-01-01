@@ -64,6 +64,10 @@ contains contextual external model data, not business supply.
 `IssuedDocuments` retain the content, number, policy, member, issue time and
 approver for authorized certificates and member accounts. Reprints rebuild
 from the saved content snapshot; the original PDF bytes are not retained.
+`TariffApprovals` link new future-effective rates to an approver and timestamp.
+The synthetic starting tariffs predate that audit and are explicitly labeled.
+To avoid retroactively changing posted charges, a new tariff is rejected if
+any delivery is already posted on or after its effective date.
 
 The `AllocationScenario` class is read-only and calculates whole kL, with
 deterministic residual distribution. `Policy_Commit` recomputes a preview,

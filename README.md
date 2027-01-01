@@ -17,7 +17,8 @@ a light background. [Dark appearance](site/public/images/season-dark-runtime.png
 [property desk](site/public/images/propertydesk-runtime.png) and
 [crop plans and agreements](site/public/images/farmdesk-runtime.png), and
 [water-use desk](site/public/images/channelbalance-runtime.png), and
-[issued-document history](site/public/images/documenthistory-runtime.png)
+[issued-document history](site/public/images/documenthistory-runtime.png) and
+[tariff desk](site/public/images/tariffdesk-runtime.png)
 captures are also available. They are not evidence of mouse-driven acceptance testing.
 
 ## Run and explore
@@ -38,7 +39,9 @@ are not implemented.
    outages and channel restrictions.
 3. Select a delivery and open the meter desk. Its field log records dispatch,
    interruptions and resumption with operator notes; post readings or approve a
-   correction at the desk. A tariff effective on the delivery date determines the charge.
+   correction at the desk. A tariff effective on the delivery date determines
+   the charge. **Tariffs** in the schedule lets an approver add a future rate;
+   the preloaded demonstration rates have no approval record.
    Restrictions snapshot affected members and scheduled bookings; cancellation
    requires a reason and retains both the booking and its impact history.
    The schedule's **Water use & loss** desk records measured daily channel
@@ -70,7 +73,7 @@ endpoint is for non-commercial use under its [terms](https://open-meteo.com/en/t
 [Fresh-data](docs/evidence/acceptance-fresh.json) and
 [reopened-data](docs/evidence/acceptance-reopened.json) tests cover
 calculations, approval and rollback, capacity, restrictions, meter correction,
-tariffs, supply observations, cancellation, entitlement changes, field-event
+tariff approval and effective dates, supply observations, cancellation, entitlement changes, field-event
 transitions, member and property registration, crop and agreement records,
 measured channel balances and latest-revision delivery totals,
 issued-document snapshots and reprints, report calculations, search and
@@ -153,13 +156,16 @@ Channel balances are apparent differences between operator-entered inflow and
 measurements matter. Coverage is shown, missing data is not zero, and channel
 totals are not summed across a potentially connected network. One measurement
 per channel and date is supported; corrections and removal are not yet available.
+New tariffs start after the current date and are rejected if any delivery has
+already been posted on or after the proposed effective date, even if a later
+rate would supersede it. Tariffs cannot yet be amended or withdrawn.
 
 ## Work measurement
 
-At 2027-01-01 17:02:01 JST, elapsed wall time since this session began at
-15:49:29 was 1 hour 12 minutes 32 seconds. The local session usage log at that
-boundary recorded 55,517,122 input tokens (including 54,848,621 cache-read
-and 667,271 cache-write tokens) and 271,308 output tokens across 410 model
+At 2027-01-01 17:05:38 JST, elapsed wall time since this session began at
+15:49:29 was 1 hour 16 minutes 9 seconds. The local session usage log at that
+boundary recorded 58,262,209 input tokens (including 57,565,849 cache-read
+and 695,070 cache-write tokens) and 285,535 output tokens across 430 model
 requests. These are cumulative request tokens, not unique context; later work
 and separate image-generation usage are excluded. This is a snapshot, not a
 complete final tally.

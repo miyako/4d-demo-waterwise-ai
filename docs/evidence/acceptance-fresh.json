@@ -229,5 +229,20 @@
 		"fixtureRemoved": true,
 		"allPassed": true
 	},
+	"tariffApproval": {
+		"credentialsRequired": true,
+		"backdatingRejected": true,
+		"fractionalRateRejected": true,
+		"postedDeliveryProtectsRate": true,
+		"approved": true,
+		"idempotent": true,
+		"keyMismatchRejected": true,
+		"duplicateDateRejected": true,
+		"newRateApplied": true,
+		"approvalRetained": true,
+		"allPassed": true
+	},
+	"priorTariffObserved": false,
+	"priorTariffRetained": true,
 	"allPassed": true
 }

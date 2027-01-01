@@ -1,0 +1,33 @@
+{
+  "$4d":{"version":"1","kind":"form"},
+  "windowSizingX":"fixed","windowSizingY":"fixed","windowMinWidth":850,"windowMinHeight":640,
+  "windowTitle":"Waterwise - tariffs","destination":"detailScreen",
+  "method":"method.4dm","events":["onLoad"],
+  "pages":[
+    {"objects":{}},
+    {"objects":{
+      "brand":{"type":"text","text":"WATERWISE   /   FINANCE","left":30,"top":25,"width":780,"height":22,"fontSize":12,"fontWeight":"bold"},
+      "title":{"type":"text","text":"Effective tariffs","left":30,"top":62,"width":780,"height":38,"fontSize":27,"fontWeight":"bold"},
+      "intro":{"type":"text","text":"New rates require approval and start after today. Existing demonstration rates are seeded.","left":30,"top":112,"width":780,"height":22,"fontSize":12},
+      "tariffs":{"type":"listbox","listboxType":"collection","dataSource":"Form.tariffs","selectionMode":"single","resizingMode":"legacy","rowHeight":"28px","verticalAlign":"middle","left":30,"top":155,"width":780,"height":190,"columns":[
+        {"name":"nameColumn","dataSource":"This.tariffName","width":220,"minWidth":120,"enterable":false,"header":{"name":"nameHeader","text":"Tariff"}},
+        {"name":"dateColumn","dataSource":"This.effectiveOn","width":140,"minWidth":100,"enterable":false,"header":{"name":"dateHeader","text":"Effective from"}},
+        {"name":"rateColumn","dataSource":"This.centsPerML","width":130,"minWidth":100,"enterable":false,"header":{"name":"rateHeader","text":"Cents per ML"}},
+        {"name":"basisColumn","dataSource":"This.basis","width":275,"minWidth":150,"enterable":false,"header":{"name":"basisHeader","text":"Approval / recorded at"}}
+      ]},
+      "nameLabel":{"type":"text","text":"Name","left":30,"top":373,"width":80,"height":20},
+      "name":{"type":"input","dataSource":"Form.tariffName","dataSourceTypeHint":"text","left":110,"top":368,"width":255,"height":28},
+      "dateLabel":{"type":"text","text":"Effective","left":385,"top":373,"width":80,"height":20},
+      "date":{"type":"input","dataSource":"Form.effectiveOn","dataSourceTypeHint":"date","left":465,"top":368,"width":145,"height":28},
+      "rateLabel":{"type":"text","text":"Cents / ML","left":30,"top":417,"width":80,"height":20},
+      "rate":{"type":"input","dataSource":"Form.rate","dataSourceTypeHint":"number","left":110,"top":412,"width":150,"height":28},
+      "accountLabel":{"type":"text","text":"Approver","left":30,"top":462,"width":80,"height":20},
+      "account":{"type":"input","dataSource":"Form.accountName","dataSourceTypeHint":"text","left":110,"top":457,"width":200,"height":28},
+      "passwordLabel":{"type":"text","text":"Password","left":335,"top":462,"width":80,"height":20},
+      "password":{"type":"input","dataSource":"Form.password","dataSourceTypeHint":"text","fontFamily":"%password","fontSize":13,"left":415,"top":457,"width":195,"height":28},
+      "approve":{"type":"button","text":"Approve future tariff","left":630,"top":456,"width":180,"height":30,"method":"ObjectMethods/approve.4dm","events":["onClick"]},
+      "notice":{"type":"input","dataSource":"Form.notice","dataSourceTypeHint":"text","enterable":false,"multiLine":true,"borderStyle":"none","left":30,"top":515,"width":780,"height":50},
+      "close":{"type":"button","text":"Close","left":700,"top":585,"width":110,"height":28,"action":"cancel"}
+    }}
+  ]
+}
