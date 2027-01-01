@@ -1,15 +1,17 @@
 #DECLARE($channelCode : Text; $observedOn : Date; $inflowKL : Real; $outflowKL : Real; $observer : Text; $note : Text; $operationKey : Text) -> $result : Object
 var $channel : cs.ChannelsEntity
 var $measurement : cs.ChannelMeasurementsEntity
+var $firstCorrection : cs.ChannelMeasurementCorrectionsEntity
+var $originalInflow; $originalOutflow : Real
 var $status : Object
 var $reason : Text
 var $guardHeld; $locked : Boolean
-$result:=New object("ok"; False; "message"; "")
+$result:=New object("ok"; False; "alreadyRecorded"; False; "message"; "")
 $guardHeld:=False
 $locked:=False
 $reason:="The channel measurement could not be saved."
 Try
-	If (($observedOn=!00/00/00!) | (Length(Replace string($channelCode; " "; ""))=0) | (Length($channelCode)>30) | (Length(Replace string($observer; " "; ""))=0) | (Length($observer)>80) | ($operationKey="") | (Length($operationKey)>80) | ($inflowKL<0) | ($outflowKL<0) | ($inflowKL>90000000) | ($outflowKL>90000000) | ($inflowKL#Round($inflowKL; 0)) | ($outflowKL#Round($outflowKL; 0)))
+	If (($observedOn=!00/00/00!) | (Length(Replace string($channelCode; " "; ""))=0) | (Length($channelCode)>30) | (Length(Replace string($observer; " "; ""))=0) | (Length($observer)>80) | ($operationKey="") | (Length($operationKey)>80) | (Not(Channel_ValidVolumes($inflowKL; $outflowKL))))
 		$reason:="Enter a channel, date, observer and non-negative whole-kL measurements."
 		throw(3601; $reason)
 	End if
@@ -20,7 +22,14 @@ Try
 	$guardHeld:=True
 	$measurement:=ds.ChannelMeasurements.query("operationKey === :1"; $operationKey).first()
 	If ($measurement#Null)
-		If (($measurement.channel.channelCode#$channelCode) | ($measurement.observedOn#$observedOn) | ($measurement.inflowKL#$inflowKL) | ($measurement.outflowKL#$outflowKL) | ($measurement.observer#$observer) | ($measurement.measurementNote#$note))
+		$originalInflow:=$measurement.inflowKL
+		$originalOutflow:=$measurement.outflowKL
+		$firstCorrection:=ds.ChannelMeasurementCorrections.query("measurementID = :1 order by ID asc"; $measurement.ID).first()
+		If ($firstCorrection#Null)
+			$originalInflow:=$firstCorrection.previousInflowKL
+			$originalOutflow:=$firstCorrection.previousOutflowKL
+		End if
+		If (($measurement.channel.channelCode#$channelCode) | ($measurement.observedOn#$observedOn) | ($originalInflow#$inflowKL) | ($originalOutflow#$outflowKL) | ($measurement.observer#$observer) | ($measurement.measurementNote#$note))
 			$reason:="This operation identifier belongs to another measurement."
 			throw(3603; $reason)
 		End if

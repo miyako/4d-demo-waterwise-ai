@@ -22,8 +22,9 @@
       "noteLabel":{"type":"text","text":"Source / note","left":760,"top":155,"width":130,"height":20},
       "note":{"type":"input","dataSource":"Form.note","dataSourceTypeHint":"text","left":760,"top":180,"width":210,"height":28},
       "record":{"type":"button","text":"Record measurement","left":30,"top":220,"width":180,"height":28,"method":"ObjectMethods/record.4dm","events":["onClick"]},
-      "hint":{"type":"text","text":"Total outflow must include all exits, including member deliveries. Difference is apparent balance, not verified leakage.","left":225,"top":225,"width":745,"height":22,"fontSize":12},
-      "measurements":{"type":"listbox","listboxType":"collection","dataSource":"Form.measurements","selectionMode":"single","resizingMode":"legacy","rowHeight":"26px","verticalAlign":"middle","left":30,"top":265,"width":940,"height":155,"columns":[
+      "hint":{"type":"text","text":"Total outflow includes all exits. Difference is apparent balance, not verified leakage.","left":225,"top":225,"width":560,"height":22,"fontSize":12},
+      "correct":{"type":"button","text":"Correct selected","left":805,"top":220,"width":165,"height":28,"method":"ObjectMethods/correct.4dm","events":["onClick"]},
+      "measurements":{"type":"listbox","listboxType":"collection","dataSource":"Form.measurements","currentItemSource":"Form.selectedMeasurement","selectionMode":"single","resizingMode":"legacy","rowHeight":"26px","verticalAlign":"middle","left":30,"top":265,"width":940,"height":155,"columns":[
         {"name":"channelColumn","dataSource":"This.channel.channelCode","width":130,"minWidth":100,"enterable":false,"header":{"name":"channelHeader","text":"Channel"}},
         {"name":"dateColumn","dataSource":"This.observedOn","width":130,"minWidth":100,"enterable":false,"header":{"name":"dateHeader","text":"Date"}},
         {"name":"inColumn","dataSource":"This.inflowKL","width":130,"minWidth":100,"enterable":false,"header":{"name":"inHeader","text":"Inflow kL"}},

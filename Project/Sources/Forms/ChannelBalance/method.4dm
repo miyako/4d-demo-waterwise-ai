@@ -12,4 +12,5 @@ If (FORM Event.code=On Load)
 	Form.results:=New collection()
 	Form.notice:="No measurement is treated as unavailable, not zero loss."
 	Form.measurements:=ds.ChannelMeasurements.all().orderBy("observedOn desc, ID desc")
+	Form.selectedMeasurement:=Null
 End if

@@ -66,7 +66,11 @@ reservoir inventories. `ChannelMeasurements` retain daily measured inflow,
 total outflow, observer and source note. Dated water-use reports show posted
 member deliveries separately from apparent inflow-minus-outflow balances,
 report measurement coverage and do not sum potentially connected channels.
-These balances are not verified leakage and can reflect storage change.
+`ChannelMeasurementCorrections` retain prior and revised volumes, a reason,
+self-reported operator and timestamp; current report calculations use the
+latest volumes. Recording retries compare the original values even after
+correction. These balances are not verified leakage and can reflect storage
+change.
 `PumpOutages` record unavailable windows. `WeatherCache`
 contains contextual external model data, not business supply.
 `IssuedDocuments` retain the content, number, policy, member, issue time and

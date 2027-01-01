@@ -20,6 +20,7 @@ a light background. [Dark appearance](site/public/images/season-dark-runtime.png
 [crop amendments](site/public/images/cropamend-runtime.png),
 [agreement amendments](site/public/images/agreementamend-runtime.png),
 [water-use desk](site/public/images/channelbalance-runtime.png),
+[channel corrections](site/public/images/channelcorrection-runtime.png),
 [issued-document history](site/public/images/documenthistory-runtime.png) and
 [tariff desk](site/public/images/tariffdesk-runtime.png)
 captures are also available. They are not evidence of mouse-driven acceptance testing.
@@ -49,7 +50,9 @@ are not implemented.
    requires a reason and retains both the booking and its impact history.
    The schedule's **Water use & loss** desk records measured daily channel
    inflow and total outflow, compares their apparent balance and exports a
-   dated report alongside actual member deliveries.
+   dated report alongside actual member deliveries. Select a measurement to
+   correct its volumes with a reason and retained correction history; recalculate
+   the report to use the current values.
 4. Search the persisted **Members & reports** register, create or rename a
    member, register properties and their delivery points, rename properties
    with retained name history, and record or amend crop plans
@@ -80,7 +83,7 @@ calculations, approval and rollback, capacity, restrictions, meter correction,
 tariff approval and effective dates, supply observations, cancellation, entitlement changes, field-event
 transitions, member and property registration and rename history, crop and
 agreement amendments and their retained histories,
-measured channel balances and latest-revision delivery totals,
+measured channel balances, channel corrections and latest-revision delivery totals,
 issued-document snapshots and reprints, report calculations, search and
 preference persistence. These are
 **targeted automated tests**, not the full business acceptance suite. They
@@ -164,17 +167,19 @@ Channel balances are apparent differences between operator-entered inflow and
 **total** outflow, not verified leakage: storage changes and incomplete
 measurements matter. Coverage is shown, missing data is not zero, and channel
 totals are not summed across a potentially connected network. One measurement
-per channel and date is supported; corrections and removal are not yet available.
+per channel and date is supported; volumes can be corrected with retained
+history, but the channel, date, original observer and note cannot be changed,
+and measurements cannot be removed. Correction operator names are self-reported.
 New tariffs start after the current date and are rejected if any delivery has
 already been posted on or after the proposed effective date, even if a later
 rate would supersede it. Tariffs cannot yet be amended or withdrawn.
 
 ## Work measurement
 
-At 2027-01-01 17:16:55 JST, elapsed wall time since this session began at
-15:49:29 was 1 hour 27 minutes 26 seconds. The local session usage log at that
-boundary recorded 69,250,724 input tokens (including 68,464,864 cache-read
-and 784,375 cache-write tokens) and 327,213 output tokens across 495 model
+At 2027-01-01 17:20:37 JST, elapsed wall time since this session began at
+15:49:29 was 1 hour 31 minutes 8 seconds. The local session usage log at that
+boundary recorded 71,156,311 input tokens (including 70,333,548 cache-read
+and 821,206 cache-write tokens) and 341,444 output tokens across 519 model
 requests. These are cumulative request tokens, not unique context; later work
 and separate image-generation usage are excluded. This is a snapshot, not a
 complete final tally.

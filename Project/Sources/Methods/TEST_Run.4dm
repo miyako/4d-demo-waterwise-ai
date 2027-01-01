@@ -41,6 +41,7 @@ var $priorTariffApproval : cs.TariffApprovalsEntity
 var $priorPropertyChange : cs.PropertyChangesEntity
 var $priorCropChange : cs.CropPlanChangesEntity
 var $priorAgreementChange : cs.AgreementChangesEntity
+var $priorChannelCorrection : cs.ChannelMeasurementCorrectionsEntity
 var $priorFieldID : Integer
 var $priorDocumentID : Integer
 var $priorSnapshot : Text
@@ -52,6 +53,15 @@ var $priorCropChangeID : Integer
 var $priorCropArea : Real
 var $priorAgreementChangeID : Integer
 var $priorAgreementTerms : Text
+var $priorChannelCorrectionID : Integer
+var $priorChannelInflow : Real
+$priorChannelCorrection:=ds.ChannelMeasurementCorrections.all().first()
+$priorChannelCorrectionID:=0
+$priorChannelInflow:=0
+If ($priorChannelCorrection#Null)
+	$priorChannelCorrectionID:=$priorChannelCorrection.ID
+	$priorChannelInflow:=$priorChannelCorrection.previousInflowKL
+End if
 $priorFieldEvent:=ds.FieldEvents.all().first()
 $priorFieldID:=0
 If ($priorFieldEvent#Null)
@@ -149,6 +159,16 @@ Else
 	$usageReport:=New object("allPassed"; False; "error"; "Delivery prerequisite failed.")
 End if
 $report.waterUse:=$usageReport
+$report.priorChannelCorrectionObserved:=($priorChannelCorrectionID>0)
+$report.priorChannelCorrectionRetained:=True
+If ($priorChannelCorrectionID>0)
+	$priorChannelCorrection:=ds.ChannelMeasurementCorrections.get($priorChannelCorrectionID)
+	If ($priorChannelCorrection=Null)
+		$report.priorChannelCorrectionRetained:=False
+	Else
+		$report.priorChannelCorrectionRetained:=($priorChannelCorrection.previousInflowKL=$priorChannelInflow)
+	End if
+End if
 If ($deliveryReport.allPassed)
 	$restrictionReport:=TEST_Restriction($bookingReport.firstBookingID)
 Else
@@ -258,5 +278,6 @@ If ($priorTariffID>0)
 	End if
 End if
 $report.allPassed:=$ok & $seedLinksReport.allPassed & ($before=12) & $result.ok & ($result.available=600) & ($result.entitlement=1260) & (Not($invalid.ok)) & $report.simulationDidNotChangeMemberCount & $report.seedAgain & $report.proportionalExact & $report.priorityExact & $report.zeroAndAmple & $report.invalidPoliciesRejected & $policyReport.allPassed & $bookingReport.allPassed & $fieldReport.allPassed & $report.priorFieldHistoryRetained & $deliveryReport.allPassed & $usageReport.allPassed & $restrictionReport.allPassed & $pumpReport.allPassed & $cancelReport.allPassed & $documentReport.allPassed & $wrapReport.allPassed & $issuanceReport.allPassed & $report.priorDocumentRetained & $supplyReport.allPassed & $weatherReport.allPassed & $preferencesReport.allPassed & $searchReport.allPassed & $rightsReport.allPassed & $memberSaveReport.allPassed & $propertyReport.allPassed & $report.priorPropertyChangeRetained & $farmReport.allPassed & $report.priorCropChangeRetained & $report.priorAgreementChangeRetained & $tariffReport.allPassed & $report.priorTariffRetained
+$report.allPassed:=$report.allPassed & $report.priorChannelCorrectionRetained
 File("/PACKAGE/test-report.json").setText(JSON Stringify($report; *))
 QUIT 4D
