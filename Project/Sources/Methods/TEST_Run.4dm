@@ -51,6 +51,7 @@ var $priorAgreementChange : cs.AgreementChangesEntity
 var $priorAgreementRevocation : cs.AgreementRevocationsEntity
 var $priorChannelCorrection : cs.ChannelMeasurementCorrectionsEntity
 var $priorReservoirReading : cs.ReservoirReadingsEntity
+var $priorReservoirCorrection : cs.ReservoirReadingCorrectionsEntity
 var $priorSeasonRegistration : cs.SeasonRegistrationsEntity
 var $priorApproverEvent : cs.ApproverEventsEntity
 var $priorFieldID : Integer
@@ -71,6 +72,8 @@ var $priorAgreementTerms : Text
 var $priorChannelCorrectionID : Integer
 var $priorChannelInflow : Real
 var $priorReservoirReadingID : Integer
+var $priorReservoirCorrectionID : Integer
+var $priorReservoirCorrectionStorage : Real
 var $priorReservoirStorage : Real
 var $priorSeasonRegistrationID : Integer
 var $priorSeasonName : Text
@@ -91,6 +94,12 @@ If ($priorSeasonRegistration#Null)
 	$priorSeasonName:=$priorSeasonRegistration.season.seasonName
 End if
 $priorReservoirReading:=ds.ReservoirReadings.all().first()
+$priorReservoirCorrection:=ds.ReservoirReadingCorrections.all().first()
+$priorReservoirCorrectionID:=0
+If ($priorReservoirCorrection#Null)
+	$priorReservoirCorrectionID:=$priorReservoirCorrection.ID
+	$priorReservoirCorrectionStorage:=$priorReservoirCorrection.previousStorageKL
+End if
 $priorReservoirReadingID:=0
 $priorReservoirStorage:=0
 If ($priorReservoirReading#Null)
@@ -275,6 +284,16 @@ $supplyReport:=TEST_Supply()
 $report.supply:=$supplyReport
 $reservoirReport:=TEST_Reservoirs()
 $report.reservoirs:=$reservoirReport
+$report.priorReservoirCorrectionObserved:=($priorReservoirCorrectionID>0)
+$report.priorReservoirCorrectionRetained:=True
+If ($priorReservoirCorrectionID>0)
+	$priorReservoirCorrection:=ds.ReservoirReadingCorrections.get($priorReservoirCorrectionID)
+	If ($priorReservoirCorrection=Null)
+		$report.priorReservoirCorrectionRetained:=False
+	Else
+		$report.priorReservoirCorrectionRetained:=($priorReservoirCorrection.previousStorageKL=$priorReservoirCorrectionStorage)
+	End if
+End if
 $report.priorReservoirReadingObserved:=($priorReservoirReadingID>0)
 $report.priorReservoirReadingRetained:=True
 If ($priorReservoirReadingID>0)
@@ -398,6 +417,6 @@ If ($priorApproverEventID>0)
 		$report.priorApproverEventRetained:=($priorApproverEvent.eventType=$priorApproverEventType)
 	End if
 End if
-$report.allPassed:=$report.allPassed & $report.priorChannelCorrectionRetained & $capacityReport.allPassed & $reservoirReport.allPassed & $report.priorReservoirReadingRetained & $seasonReport.allPassed & $report.priorSeasonRegistrationRetained & $approverReport.allPassed & $report.priorApproverEventRetained & $agreementRevocationReport.allPassed & $report.priorAgreementRevocationRetained & $propertyTransferReport.allPassed & $report.priorPropertyTransferRetained
+$report.allPassed:=$report.allPassed & $report.priorChannelCorrectionRetained & $capacityReport.allPassed & $reservoirReport.allPassed & $report.priorReservoirReadingRetained & $report.priorReservoirCorrectionRetained & $seasonReport.allPassed & $report.priorSeasonRegistrationRetained & $approverReport.allPassed & $report.priorApproverEventRetained & $agreementRevocationReport.allPassed & $report.priorAgreementRevocationRetained & $propertyTransferReport.allPassed & $report.priorPropertyTransferRetained
 File("/PACKAGE/test-report.json").setText(JSON Stringify($report; *))
 QUIT 4D

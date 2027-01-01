@@ -79,6 +79,9 @@ self-reported. Neither crop nor agreement amendment attribution is authenticated
 reservoir inventories. `Reservoirs` and `ReservoirReadings` separately retain
 individual storage observations, bounded by the registered capacity; they do
 not automatically determine available supply or allocation.
+`ReservoirReadingCorrections` retain prior and revised storage, a reason,
+self-reported operator and timestamp; retrying the original observation checks
+its original storage, even after correction.
 `ChannelMeasurements` retain daily measured inflow,
 total outflow, observer and source note. Dated water-use reports show posted
 member deliveries separately from apparent inflow-minus-outflow balances,

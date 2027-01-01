@@ -1,6 +1,8 @@
 #DECLARE($code : Text; $observedOn : Date; $storageKL : Real; $observer : Text; $note : Text; $operationKey : Text) -> $result : Object
 var $reservoir : cs.ReservoirsEntity
 var $reading : cs.ReservoirReadingsEntity
+var $firstCorrection : cs.ReservoirReadingCorrectionsEntity
+var $originalStorage : Real
 var $status : Object
 var $reason : Text
 var $guardHeld; $locked : Boolean
@@ -20,7 +22,12 @@ Try
 	$guardHeld:=True
 	$reading:=ds.ReservoirReadings.query("operationKey === :1"; $operationKey).first()
 	If ($reading#Null)
-		If (($reading.reservoir.reservoirCode#$code) | ($reading.observedOn#$observedOn) | ($reading.storageKL#$storageKL) | ($reading.observer#$observer) | ($reading.readingNote#$note))
+		$originalStorage:=$reading.storageKL
+		$firstCorrection:=ds.ReservoirReadingCorrections.query("readingID = :1 order by ID asc"; $reading.ID).first()
+		If ($firstCorrection#Null)
+			$originalStorage:=$firstCorrection.previousStorageKL
+		End if
+		If (($reading.reservoir.reservoirCode#$code) | ($reading.observedOn#$observedOn) | ($originalStorage#$storageKL) | ($reading.observer#$observer) | ($reading.readingNote#$note))
 			$reason:="This operation identifier belongs to another reading."
 			throw(4603; $reason)
 		End if

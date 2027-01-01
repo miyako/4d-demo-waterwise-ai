@@ -1,0 +1,31 @@
+{
+  "$4d":{"version":"1","kind":"form"},
+  "windowSizingX":"fixed","windowSizingY":"fixed","windowMinWidth":900,"windowMinHeight":650,
+  "windowTitle":"Waterwise - correct reservoir reading","destination":"detailScreen",
+  "method":"method.4dm","events":["onLoad"],
+  "pages":[
+    {"objects":{}},
+    {"objects":{
+      "brand":{"type":"text","text":"WATERWISE   /   SUPPLY","left":30,"top":25,"width":830,"height":22,"fontSize":12,"fontWeight":"bold"},
+      "title":{"type":"text","text":"Correct reservoir reading","left":30,"top":62,"width":830,"height":38,"fontSize":27,"fontWeight":"bold"},
+      "context":{"type":"input","dataSource":"Form.context","dataSourceTypeHint":"text","enterable":false,"borderStyle":"none","left":30,"top":112,"width":830,"height":24},
+      "storageLabel":{"type":"text","text":"Storage kL","left":30,"top":160,"width":100,"height":22},
+      "storage":{"type":"input","dataSource":"Form.newStorage","dataSourceTypeHint":"number","left":130,"top":155,"width":150,"height":28},
+      "operatorLabel":{"type":"text","text":"Operator","left":30,"top":205,"width":100,"height":22},
+      "operator":{"type":"input","dataSource":"Form.operatorName","dataSourceTypeHint":"text","left":130,"top":200,"width":250,"height":28},
+      "reasonLabel":{"type":"text","text":"Reason","left":30,"top":250,"width":100,"height":22},
+      "reason":{"type":"input","dataSource":"Form.changeReason","dataSourceTypeHint":"text","left":130,"top":245,"width":500,"height":28},
+      "save":{"type":"button","text":"Save correction","left":680,"top":244,"width":180,"height":30,"method":"ObjectMethods/save.4dm","events":["onClick"]},
+      "heading":{"type":"text","text":"Previous corrections","left":30,"top":305,"width":650,"height":24,"fontSize":18,"fontWeight":"bold"},
+      "history":{"type":"listbox","listboxType":"collection","dataSource":"Form.history","selectionMode":"single","resizingMode":"legacy","rowHeight":"28px","verticalAlign":"middle","left":30,"top":345,"width":830,"height":180,"columns":[
+        {"name":"oldStorage","dataSource":"This.previousStorageKL","width":120,"minWidth":90,"enterable":false,"header":{"name":"oldStorageHeader","text":"Previous kL"}},
+        {"name":"newStorageColumn","dataSource":"This.newStorageKL","width":120,"minWidth":90,"enterable":false,"header":{"name":"newStorageHeader","text":"Corrected kL"}},
+        {"name":"operatorColumn","dataSource":"This.operatorName","width":150,"minWidth":100,"enterable":false,"header":{"name":"operatorHeader","text":"Operator"}},
+        {"name":"reasonColumn","dataSource":"This.changeReason","width":210,"minWidth":120,"enterable":false,"header":{"name":"reasonHeader","text":"Reason"}},
+        {"name":"time","dataSource":"This.changedAt","width":200,"minWidth":150,"enterable":false,"header":{"name":"timeHeader","text":"Recorded at"}}
+      ]},
+      "notice":{"type":"text","text":"Original storage is retained. Operator names are self-reported; supply and allocations do not change.","left":30,"top":550,"width":830,"height":22,"fontSize":12},
+      "close":{"type":"button","text":"Close","left":750,"top":595,"width":110,"height":28,"action":"cancel"}
+    }}
+  ]
+}

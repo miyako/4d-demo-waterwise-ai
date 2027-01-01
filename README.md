@@ -14,6 +14,7 @@ a light background. [Dark appearance](site/public/images/season-dark-runtime.png
 [delivery schedule](site/public/images/schedule-runtime.png),
 [channel capacity plan](site/public/images/capacityplan-runtime.png),
 [reservoir desk](site/public/images/reservoir-runtime.png),
+[reservoir correction](site/public/images/reservoircorrection-runtime.png),
 [season selector](site/public/images/seasonpicker-runtime.png),
 [approver accounts](site/public/images/approverdesk-runtime.png),
 [meter desk](site/public/images/meterdesk-runtime.png) and
@@ -49,7 +50,8 @@ approver has the same account-management authority.
    snapshots. **Policy history** displays earlier revisions.
 2. Record an observation in **Supply ledger** and copy it to a scenario.
    The ledger's **Reservoir readings** desk separately registers reservoirs
-   and records their measured storage. An individual reading is not treated
+   and records their measured storage. Correct a selected reading with an
+   operator and reason; the previous storage is retained. An individual reading is not treated
    as total available supply. Approval is a separate action. Use **Delivery schedule** to book against
    remaining allocation, concurrent channel and shared-pump capacity, pump
    outages and channel restrictions. **Capacity plan** shows the selected
@@ -95,7 +97,7 @@ endpoint is for non-commercial use under its [terms](https://open-meteo.com/en/t
 [Fresh-data](docs/evidence/acceptance-fresh.json) and
 [reopened-data](docs/evidence/acceptance-reopened.json) tests cover
 calculations, season registration and date bounds, approval and rollback, capacity and its interval plan, restrictions, meter correction,
-tariff approval and effective dates, supply and reservoir observations, cancellation, entitlement changes, field-event
+tariff approval and effective dates, supply and reservoir observations and corrections, cancellation, entitlement changes, field-event
 transitions, member and property registration, rename and transfer history, crop and
 agreement amendments and revocations and their retained histories,
 measured channel balances, channel corrections and latest-revision delivery totals,
@@ -192,10 +194,12 @@ capacity or establish member allocation; recalculate after operational changes.
 New season dates bound delivery bookings, total-supply observations and
 restrictions, but overlapping seasons are permitted and dates cannot yet be
 amended. The original demonstration season and older data have no date bounds.
-Reservoir readings retain storage observations and their self-reported observers,
-but do not calculate usable supply, reservoir loss or transfers. Reservoir
-capacity and readings cannot yet be amended or removed. Reservoirs are seeded
-only in new stores; register them manually in existing data files.
+Reservoir readings retain storage observations, their self-reported observers
+and correction histories, but do not calculate usable supply, reservoir loss
+or transfers. Corrections change storage only; the date, original observer and
+note cannot be amended. Reservoir capacity and readings cannot be removed,
+and capacity cannot be amended. Reservoirs are seeded only in new stores;
+register them manually in existing data files.
 
 Field-event times are submission timestamps, not independently verified
 occurrence times. Dispatch retains the booking's full capacity and allocation
@@ -227,10 +231,10 @@ rate would supersede it. Tariffs cannot yet be amended or withdrawn.
 
 ## Work measurement
 
-At 2027-01-01 17:53:53 JST, elapsed wall time since this session began at
-15:49:29 was 2 hours 4 minutes 24 seconds. The local session usage log at that
-boundary recorded 101,549,742 input tokens (including 100,473,430 cache-read
-and 1,074,080 cache-write tokens) and 459,309 output tokens across 744 model
+At 2027-01-01 17:57:54 JST, elapsed wall time since this session began at
+15:49:29 was 2 hours 8 minutes 25 seconds. The local session usage log at that
+boundary recorded 106,079,141 input tokens (including 104,977,185 cache-read
+and 1,099,649 cache-write tokens) and 471,653 output tokens across 769 model
 requests. These are cumulative request tokens, not unique context; later work
 and separate image-generation usage are excluded. This is a snapshot, not a
 complete final tally.

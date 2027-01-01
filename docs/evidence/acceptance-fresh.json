@@ -203,8 +203,15 @@
 		"sameDayHistoryAllowed": true,
 		"readingLinked": true,
 		"policyUnchanged": true,
+		"correctionValidation": true,
+		"corrected": true,
+		"correctionIdempotent": true,
+		"originalReadingRetry": true,
+		"correctionHistory": true,
 		"allPassed": true
 	},
+	"priorReservoirCorrectionObserved": false,
+	"priorReservoirCorrectionRetained": true,
 	"priorReservoirReadingObserved": false,
 	"priorReservoirReadingRetained": true,
 	"weatherParsing": {
