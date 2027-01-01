@@ -10,12 +10,13 @@
       "title":{"type":"text","text":"Crop plans & agreements","left":30,"top":62,"width":820,"height":38,"fontSize":27,"fontWeight":"bold"},
       "property":{"type":"input","dataSource":"Form.propertyLabel","dataSourceTypeHint":"text","enterable":false,"borderStyle":"none","left":30,"top":110,"width":820,"height":24},
       "cropHeading":{"type":"text","text":"Seasonal crop plans","left":30,"top":151,"width":500,"height":24,"fontSize":18,"fontWeight":"bold"},
+      "amendCrop":{"type":"button","text":"Amend selected","left":690,"top":148,"width":160,"height":30,"method":"ObjectMethods/amendCrop.4dm","events":["onClick"]},
       "cropLabel":{"type":"text","text":"Crop","left":30,"top":191,"width":65,"height":22},
       "crop":{"type":"input","dataSource":"Form.cropName","dataSourceTypeHint":"text","left":95,"top":186,"width":250,"height":28},
       "areaLabel":{"type":"text","text":"Area ha","left":370,"top":191,"width":75,"height":22},
       "area":{"type":"input","dataSource":"Form.areaHa","dataSourceTypeHint":"number","left":445,"top":186,"width":130,"height":28},
       "addCrop":{"type":"button","text":"Add crop plan","left":690,"top":185,"width":160,"height":30,"method":"ObjectMethods/addCrop.4dm","events":["onClick"]},
-      "crops":{"type":"listbox","listboxType":"collection","dataSource":"Form.crops","selectionMode":"single","resizingMode":"legacy","rowHeight":"26px","verticalAlign":"middle","left":30,"top":230,"width":820,"height":110,"columns":[
+      "crops":{"type":"listbox","listboxType":"collection","dataSource":"Form.crops","currentItemSource":"Form.selectedCrop","selectionMode":"single","resizingMode":"legacy","rowHeight":"26px","verticalAlign":"middle","left":30,"top":230,"width":820,"height":110,"columns":[
         {"name":"cropColumn","dataSource":"This.cropName","width":400,"minWidth":150,"enterable":false,"header":{"name":"cropHeader","text":"Crop"}},
         {"name":"areaColumn","dataSource":"This.areaHa","width":180,"minWidth":100,"enterable":false,"header":{"name":"areaHeader","text":"Hectares"}},
         {"name":"seasonColumn","dataSource":"This.season.seasonName","width":225,"minWidth":150,"enterable":false,"header":{"name":"seasonHeader","text":"Season"}}

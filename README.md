@@ -16,7 +16,8 @@ a light background. [Dark appearance](site/public/images/season-dark-runtime.png
 [field log](site/public/images/fieldlog-runtime.png),
 [property desk](site/public/images/propertydesk-runtime.png),
 [property name history](site/public/images/propertyhistory-runtime.png) and
-[crop plans and agreements](site/public/images/farmdesk-runtime.png), and
+[crop plans and agreements](site/public/images/farmdesk-runtime.png),
+[crop amendments](site/public/images/cropamend-runtime.png), and
 [water-use desk](site/public/images/channelbalance-runtime.png), and
 [issued-document history](site/public/images/documenthistory-runtime.png) and
 [tariff desk](site/public/images/tariffdesk-runtime.png)
@@ -50,7 +51,7 @@ are not implemented.
    dated report alongside actual member deliveries.
 4. Search the persisted **Members & reports** register, create or rename a
    member, register properties and their delivery points, rename properties
-   with retained name history, and record crop plans
+   with retained name history, and record or amend crop plans
    or service agreements. A new member begins with zero entitlement; an
    approver must change rights and approve a new allocation before booking.
    Issue an allocation certificate or member account with approver credentials;
@@ -76,7 +77,8 @@ endpoint is for non-commercial use under its [terms](https://open-meteo.com/en/t
 [reopened-data](docs/evidence/acceptance-reopened.json) tests cover
 calculations, approval and rollback, capacity, restrictions, meter correction,
 tariff approval and effective dates, supply observations, cancellation, entitlement changes, field-event
-transitions, member and property registration and rename history, crop and agreement records,
+transitions, member and property registration and rename history, crop amendments
+and agreement records,
 measured channel balances and latest-revision delivery totals,
 issued-document snapshots and reprints, report calculations, search and
 preference persistence. These are
@@ -152,8 +154,9 @@ occurrence times. Dispatch retains the booking's full capacity and allocation
 reservation until the actual reading is posted; dispatched bookings cannot be
 cancelled. Operator names are self-reported, not authenticated.
 Crop plans and agreements are informational and do not enforce eligibility or
-change allocations. They cannot yet be amended or revoked; new agreements for
-the same property cannot overlap. Older unlinked points can be linked when
+change allocations. Crop amendments retain their previous values and reason;
+agreements cannot yet be amended or revoked, and new agreements for the same
+property cannot overlap. Older unlinked points can be linked when
 registering a property, provided member and channel match. New properties
 currently have one point; member removal and property transfers are unavailable.
 Channel balances are apparent differences between operator-entered inflow and
@@ -167,10 +170,10 @@ rate would supersede it. Tariffs cannot yet be amended or withdrawn.
 
 ## Work measurement
 
-At 2027-01-01 17:09:23 JST, elapsed wall time since this session began at
-15:49:29 was 1 hour 19 minutes 54 seconds. The local session usage log at that
-boundary recorded 62,004,583 input tokens (including 61,281,757 cache-read
-and 721,467 cache-write tokens) and 299,391 output tokens across 453 model
+At 2027-01-01 17:12:57 JST, elapsed wall time since this session began at
+15:49:29 was 1 hour 23 minutes 28 seconds. The local session usage log at that
+boundary recorded 65,508,573 input tokens (including 64,768,153 cache-read
+and 739,004 cache-write tokens) and 312,552 output tokens across 472 model
 requests. These are cumulative request tokens, not unique context; later work
 and separate image-generation usage are excluded. This is a snapshot, not a
 complete final tally.

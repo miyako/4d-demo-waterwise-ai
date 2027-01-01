@@ -55,6 +55,8 @@ property to a season; `ServiceAgreements` retain non-overlapping effective
 periods and terms. These latter records are informational, not booking gates.
 `PropertyChanges` record old and new names; property registration retries
 compare against the original name even after subsequent renames.
+`CropPlanChanges` retain the old and new crop and area, reason and timestamp;
+recording retries compare against the original values after amendments.
 `SupplyObservations` are historical total supply measurements, not additive
 reservoir inventories. `ChannelMeasurements` retain daily measured inflow,
 total outflow, observer and source note. Dated water-use reports show posted

@@ -2,15 +2,17 @@
 var $property : cs.PropertiesEntity
 var $season : cs.SeasonsEntity
 var $crop : cs.CropPlansEntity
+var $firstChange : cs.CropPlanChangesEntity
 var $status : Object
-var $reason : Text
+var $reason; $originalName : Text
+var $originalArea : Real
 var $guardHeld; $locked : Boolean
 $result:=New object("ok"; False; "message"; "")
 $guardHeld:=False
 $locked:=False
 $reason:="The crop plan could not be saved."
 Try
-	If ((Length(Replace string($cropName; " "; ""))=0) | (Length($cropName)>80) | ($areaHa<=0) | ($areaHa>1000000) | (Abs(($areaHa*100)-Round($areaHa*100; 0))>0.00001) | ($operationKey="") | (Length($operationKey)>80))
+	If ((Not(Crop_Valid($cropName; $areaHa))) | ($operationKey="") | (Length($operationKey)>80))
 		$reason:="Enter a crop and a positive area to two decimal places."
 		throw(3401; $reason)
 	End if
@@ -21,7 +23,14 @@ Try
 	$guardHeld:=True
 	$crop:=ds.CropPlans.query("operationKey === :1"; $operationKey).first()
 	If ($crop#Null)
-		If (($crop.propertyID#$propertyID) | ($crop.seasonID#$seasonID) | ($crop.cropName#$cropName) | ($crop.areaHa#$areaHa))
+		$originalName:=$crop.cropName
+		$originalArea:=$crop.areaHa
+		$firstChange:=ds.CropPlanChanges.query("cropPlanID = :1 order by ID asc"; $crop.ID).first()
+		If ($firstChange#Null)
+			$originalName:=$firstChange.previousName
+			$originalArea:=$firstChange.previousAreaHa
+		End if
+		If (($crop.propertyID#$propertyID) | ($crop.seasonID#$seasonID) | ($originalName#$cropName) | ($originalArea#$areaHa))
 			$reason:="This operation identifier belongs to another crop plan."
 			throw(3403; $reason)
 		End if

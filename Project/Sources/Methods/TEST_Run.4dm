@@ -39,6 +39,7 @@ var $priorFieldEvent : cs.FieldEventsEntity
 var $priorDocument : cs.IssuedDocumentsEntity
 var $priorTariffApproval : cs.TariffApprovalsEntity
 var $priorPropertyChange : cs.PropertyChangesEntity
+var $priorCropChange : cs.CropPlanChangesEntity
 var $priorFieldID : Integer
 var $priorDocumentID : Integer
 var $priorSnapshot : Text
@@ -46,6 +47,8 @@ var $priorTariffID : Integer
 var $priorTariffRate : Real
 var $priorPropertyChangeID : Integer
 var $priorPropertyName : Text
+var $priorCropChangeID : Integer
+var $priorCropArea : Real
 $priorFieldEvent:=ds.FieldEvents.all().first()
 $priorFieldID:=0
 If ($priorFieldEvent#Null)
@@ -60,6 +63,13 @@ $priorTariffRate:=0
 $priorPropertyChange:=ds.PropertyChanges.all().first()
 $priorPropertyChangeID:=0
 $priorPropertyName:=""
+$priorCropChange:=ds.CropPlanChanges.all().first()
+$priorCropChangeID:=0
+$priorCropArea:=0
+If ($priorCropChange#Null)
+	$priorCropChangeID:=$priorCropChange.ID
+	$priorCropArea:=$priorCropChange.previousAreaHa
+End if
 If ($priorPropertyChange#Null)
 	$priorPropertyChangeID:=$priorPropertyChange.ID
 	$priorPropertyName:=$priorPropertyChange.previousName
@@ -201,6 +211,16 @@ If ($priorPropertyChangeID>0)
 End if
 $farmReport:=TEST_FarmRecords()
 $report.farmRecords:=$farmReport
+$report.priorCropChangeObserved:=($priorCropChangeID>0)
+$report.priorCropChangeRetained:=True
+If ($priorCropChangeID>0)
+	$priorCropChange:=ds.CropPlanChanges.get($priorCropChangeID)
+	If ($priorCropChange=Null)
+		$report.priorCropChangeRetained:=False
+	Else
+		$report.priorCropChangeRetained:=($priorCropChange.previousAreaHa=$priorCropArea)
+	End if
+End if
 If ($policyReport.allPassed)
 	$tariffReport:=TEST_Tariffs(ds.Seasons.all().first().ID)
 Else
@@ -217,6 +237,6 @@ If ($priorTariffID>0)
 		$report.priorTariffRetained:=($priorTariffApproval.tariff.centsPerML=$priorTariffRate)
 	End if
 End if
-$report.allPassed:=$ok & $seedLinksReport.allPassed & ($before=12) & $result.ok & ($result.available=600) & ($result.entitlement=1260) & (Not($invalid.ok)) & $report.simulationDidNotChangeMemberCount & $report.seedAgain & $report.proportionalExact & $report.priorityExact & $report.zeroAndAmple & $report.invalidPoliciesRejected & $policyReport.allPassed & $bookingReport.allPassed & $fieldReport.allPassed & $report.priorFieldHistoryRetained & $deliveryReport.allPassed & $usageReport.allPassed & $restrictionReport.allPassed & $pumpReport.allPassed & $cancelReport.allPassed & $documentReport.allPassed & $wrapReport.allPassed & $issuanceReport.allPassed & $report.priorDocumentRetained & $supplyReport.allPassed & $weatherReport.allPassed & $preferencesReport.allPassed & $searchReport.allPassed & $rightsReport.allPassed & $memberSaveReport.allPassed & $propertyReport.allPassed & $report.priorPropertyChangeRetained & $farmReport.allPassed & $tariffReport.allPassed & $report.priorTariffRetained
+$report.allPassed:=$ok & $seedLinksReport.allPassed & ($before=12) & $result.ok & ($result.available=600) & ($result.entitlement=1260) & (Not($invalid.ok)) & $report.simulationDidNotChangeMemberCount & $report.seedAgain & $report.proportionalExact & $report.priorityExact & $report.zeroAndAmple & $report.invalidPoliciesRejected & $policyReport.allPassed & $bookingReport.allPassed & $fieldReport.allPassed & $report.priorFieldHistoryRetained & $deliveryReport.allPassed & $usageReport.allPassed & $restrictionReport.allPassed & $pumpReport.allPassed & $cancelReport.allPassed & $documentReport.allPassed & $wrapReport.allPassed & $issuanceReport.allPassed & $report.priorDocumentRetained & $supplyReport.allPassed & $weatherReport.allPassed & $preferencesReport.allPassed & $searchReport.allPassed & $rightsReport.allPassed & $memberSaveReport.allPassed & $propertyReport.allPassed & $report.priorPropertyChangeRetained & $farmReport.allPassed & $report.priorCropChangeRetained & $tariffReport.allPassed & $report.priorTariffRetained
 File("/PACKAGE/test-report.json").setText(JSON Stringify($report; *))
 QUIT 4D
